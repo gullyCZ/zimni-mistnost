@@ -1,0 +1,40 @@
+{
+  "boxes": {
+    "L1": "K1",
+    "L2": "K2",
+    "L3": "K3",
+    "L4": "K4",
+    "L5": "K5",
+    "L6": "K6",
+    "L7": "K7",
+    "C1": "K8",
+    "C2": "K9",
+    "P5": "K10",
+    "P4": "K11",
+    "P3": "K12",
+    "P2": "K13",
+    "P1": "K14",
+    "P6": "K15"
+  },
+  "fittings": {
+    "L-V1": "V1",
+    "L-V2": "V2",
+    "P-V1": "V3",
+    "P-V2": "V4",
+    "L-Z1": "Z1",
+    "L-Z2": "Z2",
+    "L-Z3": "Z3",
+    "L-Z4": "Z4",
+    "P-Z1": "Z5",
+    "P-Z2": "Z6"
+  },
+  "devices": {
+    "svetlo-leve-predni": "S1",
+    "svetlo-leve-zadni": "S2",
+    "svetlo-prave-zadni": "S3",
+    "svetlo-prave-predni": "S4",
+    "klimatizace": "AC1",
+    "ventilace": "M1",
+    "tv": "TV1"
+  }
+}

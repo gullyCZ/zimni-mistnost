@@ -1,0 +1,170 @@
+{
+  "sourceSpecs": [
+    {
+      "source": "archive",
+      "under": [
+        [
+          165,
+          12
+        ],
+        [
+          225,
+          12
+        ],
+        [
+          425,
+          228
+        ],
+        [
+          397,
+          228
+        ]
+      ],
+      "side": [
+        [
+          930,
+          65
+        ],
+        [
+          980,
+          65
+        ],
+        [
+          879,
+          240
+        ],
+        [
+          855,
+          240
+        ]
+      ]
+    },
+    {
+      "source": "archive",
+      "under": [
+        [
+          151,
+          8
+        ],
+        [
+          227,
+          8
+        ],
+        [
+          496,
+          310
+        ],
+        [
+          478,
+          310
+        ]
+      ],
+      "side": [
+        [
+          218,
+          8
+        ],
+        [
+          247,
+          8
+        ],
+        [
+          503,
+          310
+        ],
+        [
+          496,
+          310
+        ]
+      ]
+    },
+    {
+      "source": "archive",
+      "under": [
+        [
+          937,
+          8
+        ],
+        [
+          1020,
+          8
+        ],
+        [
+          845,
+          310
+        ],
+        [
+          821,
+          310
+        ]
+      ],
+      "side": [
+        [
+          938,
+          8
+        ],
+        [
+          962,
+          8
+        ],
+        [
+          827,
+          310
+        ],
+        [
+          820,
+          310
+        ]
+      ]
+    },
+    {
+      "source": "archive",
+      "under": [
+        [
+          434,
+          8
+        ],
+        [
+          509,
+          8
+        ],
+        [
+          617,
+          310
+        ],
+        [
+          591,
+          310
+        ]
+      ],
+      "side": [
+        [
+          484,
+          8
+        ],
+        [
+          511,
+          8
+        ],
+        [
+          617,
+          310
+        ],
+        [
+          606,
+          310
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": {
+    "archive": "01-zaklad-8k.png from original 18-file archive; 7680×5120 existing design export; not necessarily native 8K",
+    "added": "Restored Brick Room with Added Beam.png, 1536×1024"
+  },
+  "mapping": "projective, exact source grain, no sharpening or generation",
+  "reference": "image(20261226-001354).webp approved appearance; image(20261226-001418).webp rejected texture",
+  "textureDimensions": [
+    512,
+    2048
+  ]
+}

@@ -1,0 +1,1 @@
+sourcesForZip(): 306 entries, 7 transverse guides. All 27 ceiling entries compare byte-identical to archive layers. Actual browser unavailable. Static DOM IDs unique; existing IDs preserved.
