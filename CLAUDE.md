@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 3 (28. 12. 2026)
+Verze instrukcí: 4 (28. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -14,6 +14,7 @@ Verze instrukcí: 3 (28. 12. 2026)
 - Prototyp a zdroje jsou v repozitáři https://github.com/gullyCZ/zimni-mistnost. Je veřejný, nepatří do něj adresa, hesla ani soukromé fotky.
 - Na GitHub nezapisuj bez mého souhlasu.
 - Nedělej klony repozitáře. Povolený je jen jeden mělký klon a po dokončení práce ho musíš smazat.
+- Po založení i po sloučení každého pull requestu zkontroluj, že je na GitHubu přesně to, co tam má být, a výsledek mi řekni.
 
 ## Rozměry
 - Rozměry v prototypu jsou odhad. Kabely, nákupy a finální pozice řeš až podle skutečných měr a odhady vždy označ.
