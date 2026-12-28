@@ -1,5 +1,5 @@
 # Model zimní místnosti
-Geometrický model podle naměřených rozměrů. Stav, míry a postup jsou v `dokumentace/predavka.md`.
+Geometrický model podle naměřených rozměrů. Stav, míry a postup jsou v předávce v projektu v Claude, soubor `claude/predavka-zimni-mistnost.md`.
 
 - `schvalene-obrazky`: aktuální podoba místnosti
 - `textury-schvalene`: zdi, podlaha, trámy, strop ze starého dřeva
