@@ -1,0 +1,17 @@
+# 3D modely
+Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, rozměry, odkazy na výrobek a technické listy.
+
+| Model | Stav |
+|---|---|
+| [Lavice k levé zdi](lavice/) | Schválená, je ve 3D stránce |
+| [Stůl](stul/) | Schválený, je ve 3D stránce |
+| [Židle](zidle/) | Schválená, ve 3D stránce jsou čtyři |
+| [Výčep Lindr Pygmy](vycep/) | Schválený, ve 3D stránce ještě není, čeká na stolek |
+| [Sud 50 litrů](sud/) | Schválený, je ve 3D stránce |
+| [Naražeč](narazec/) | Schválený, ve 3D stránce sedí na sudu |
+| [Nástěnné světlo Oslo 8271](svetlo-oslo-8271/) | Schválené, ve 3D stránce jsou čtyři |
+
+- Celá místnost je v `model/stranka-3d/mistnost-svetla.html`, po stažení ji otevři v prohlížeči.
+- Nový prvek dostane vlastní složku stejně jako tyhle, až bude schválený.
+- Fotky a obrázky z obchodů sem nepatří, stačí odkaz.
+- Soubory `.glb` vyrobil `export/export.js` a `export/export.py` ze stejných dat, jaká používá stránka. Před spuštěním k nim zkopíruj `lavice.js`, `stul.js`, `zidle.js`, `sud.js` a `narazec.js` z `model/stranka-3d/web` a `vycep.js` z `vycep/zdroj`, pak `npm install`, `npx esbuild export.js --bundle --outfile=out.js` a prázdnou stránku `i.html`, která načte `out.js`.
