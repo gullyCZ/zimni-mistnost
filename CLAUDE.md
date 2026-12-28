@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 4 (28. 12. 2026)
+Verze instrukcí: 5 (28. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -21,7 +21,7 @@ Verze instrukcí: 4 (28. 12. 2026)
 - Pracuj v celých centimetrech, na milimetrech nezáleží.
 - Výšky se měří od dnešní holé podlahy. Vrstvy nové podlahy odečti zvlášť.
 - Trám 1 je přímo na levé zdi. Vzdálenosti ostatních trámů měř od zdi.
-- Nový zateplený strop (palubky nebo sádrokarton) zakryje horní 2/3 výšky trámů, vidět zůstane spodní 1/3.
+- Nový zateplený strop (palubky nebo sádrokarton) zakryje horních 10 cm výšky trámů, vidět zůstane spodních 8 cm.
 
 ## Světla
 - Mají být rustikální a nesmí se o ně dát zavadit hlavou, hlavně v uličce u televize.
