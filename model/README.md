@@ -7,3 +7,4 @@ Geometrický model podle naměřených rozměrů. Stav, míry a postup jsou v p�
 - `zdroje`: podklady, ze kterých textury vznikly (fotky a výkres prken a palubek jsou od prodejců)
 - `skripty`: vytvoření textur a vykreslení
 - `textury`: sem skripty ukládají výsledky, do gitu nepatří
+- `stranka-3d`: interaktivní 3D stránka místnosti se světly a postavou, hotová je `mistnost-svetla.html`, postup sestavení je v `CTI-ME.md`
