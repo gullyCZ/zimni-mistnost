@@ -3,6 +3,11 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import D from './data.js';
 import POS from './chlap.js';
+import LAV from './lavice.js';
+import STU from './stul.js';
+import ZID from './zidle.js';
+import {sud as vyrobSud,studio} from './sud.js';
+import {narazec as vyrobNarazec} from './narazec.js';
 const $=q=>document.querySelector(q),meze=(v,a,b)=>Math.min(b,Math.max(a,Math.round(v)));
 /* ---- nastavení světel: každá lampa a každý její prvek zvlášť. top = horní okraj lampy nad dlažbou (cm), od = od zadní zdi (cm) */
 const TOPMAX=215,TOPMIN=165;
@@ -14,7 +19,8 @@ const lampy=[
 const Z={cira:'Obyčejná čirá',mlecna:'Obyčejná mléčná',eglo:'EGLO 12242',zadna:'Žádná'};
 const vyska=l=>l.zarovka==='eglo'?29:l.banka?26.5:l.zarovka==='zadna'?20.1:25.3;   // od horního okraje k nejnižšímu bodu
 const spodek=l=>Math.floor(l.top-vyska(l)+1e-6);
-let strop='drevo',vyb=0;
+let strop='drevo',vyb=0;const stropV={desky:true,get videt(){return this.desky},set videt(v){this.desky=v}};let tvyb=0;   // strop: desky jsou jedna vrstva, každý trám je samostatný objekt
+const tramy=['u levé zdi','druhý zleva','třetí zleva','poslední vpravo'].map((nazev,i)=>({id:i+1,nazev,videt:true}));
 /* ---- scéna, souřadnice místnosti v metrech: x zleva doprava, y od zadní zdi dopředu, z nahoru */
 const platno=$('#p');let R;
 try{R=new THREE.WebGLRenderer({canvas:platno,antialias:true,preserveDrawingBuffer:true})}catch(e){$('#chyba').hidden=false;throw e}
@@ -30,15 +36,16 @@ const DD=(()=>{const d=Math.hypot(CE,LV),a=(ZA*ZA-PR*PR+d*d)/(2*d),h=Math.sqrt(Z
 function plocha(p,uv,m){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p.flat(),3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv.flat(),2));g.setIndex([0,1,2,0,2,3]);const o=new THREE.Mesh(g,m);M.add(o);return o}
 const zak=(n)=>new THREE.MeshBasicMaterial({map:tex(n),side:THREE.DoubleSide});const U=[[0,0],[1,0],[1,1],[0,1]];
 const v3=(q,z)=>[q[0],q[1],z];
-plocha([v3(A,0),v3(B,0),v3(B,H),v3(A,H)],U,zak('leva'));plocha([v3(B,0),v3(C,0),v3(C,H),v3(B,H)],U,zak('celni'));plocha([v3(C,0),v3(DD,0),v3(DD,H),v3(C,H)],U,zak('prava'));
+const zdi=[plocha([v3(A,0),v3(B,0),v3(B,H),v3(A,H)],U,zak('leva')),plocha([v3(B,0),v3(C,0),v3(C,H),v3(B,H)],U,zak('celni')),plocha([v3(C,0),v3(DD,0),v3(DD,H),v3(C,H)],U,zak('prava'))];
 const uvp=[A,DD,C,B].map(k=>[k[0]/2.84,k[1]/4.03]);
 plocha([A,DD,C,B].map(k=>v3(k,.04)),uvp,zak('podlaha'));
 const mS={drevo:zak('drevo'),palubky:zak('palubky')};const oS=plocha([A,DD,C,B].map(k=>v3(k,2.30)),uvp,mS.drevo);
 const bin=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const TR=[];
 [0,.41,1.42,2.43].forEach((lx,i)=>{const b=D['b'+(i+1)],X=bin(b.X,Int16Array),Zz=bin(b.Z,Int16Array),y=bin(b.y,Int16Array),s=bin(b.s,Int16Array),sh=bin(b.sh,Uint8Array),p=[],u=[],c=[],ix=[];
  const ym=y[b.ny-1];for(let j=0;j<b.ny;j++)for(let k=0;k<b.ns;k++){const q=j*b.ns+k;p.push(X[q]/50000+lx+.08,y[j]/5000,Zz[q]/50000+2.22);u.push(s[k]/30000,y[j]/ym);const h=sh[q]/200;c.push(h,h,h);if(j&&k)ix.push(q,q-1,q-b.ns-1,q,q-b.ns-1,q-b.ns)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);
- M.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex('t'+(i+1)),vertexColors:true,side:THREE.DoubleSide})))});
+ const o=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex('t'+(i+1)),vertexColors:true,side:THREE.DoubleSide}));TR.push(o);M.add(o)});
 /* ---- lampa Rabalux Oslo 8271, rozměry v mm: od zdi 280, výška 265, klobouk 240 */
 S.add(new THREE.HemisphereLight(0xfff6ec,0x5a4a40,1.25));for(const[p,i]of[[[1.4,2.5,1.0],1.15],[[1.4,2.0,-3.4],.35]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(p[0],p[1],p[2]);l.target.position.set(1.4,1.7,-2);S.add(l,l.target)}
 const AX=160;
@@ -79,24 +86,77 @@ const uz=lampy.map(l=>{const g=new THREE.Group();g.userData.l=l;for(const[q,m,v]
  for(const[w,h,z,a]of[[.17,.17,.198,.75],[.34,.17,.062,.6]]){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:stin,transparent:true,opacity:a,depthWrite:false}));o.rotation.set(Math.PI/2,Math.PI/2,0,'YXZ');o.rotation.set(0,0,0);const b=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(1,0,0));o.setRotationFromMatrix(b);o.position.set(.0015,0,z);o.userData.v='teleso';o.renderOrder=1;g.add(o)}
  M.add(g);return g});
 /* ---- postava z MakeHumanu, 184 cm naboso, 188 cm v botách a s vlasy: samostatná vrstva, dá se přetáhnout. x = od levé zdi, y = od zadní zdi (cm) */
-const clovek={videt:true,x:200,y:200},POST=188;   // cm, nejvyšší člověk (184 cm naboso) v botách a s vlasy
+const clovek={videt:true,x:200,y:200,v:184},VMIN=150,VMAX=210,POST=()=>clovek.v+4;   // v = výška naboso (cm), boty a vlasy přidají 4 cm; model je vytvořený pro 184 cm a zvětšuje se celý
 const PG=new THREE.Group();M.add(PG);
 {for(const q of Object.values(POS)){const g=new THREE.BufferGeometry(),t=TL.load(q.t,kresli);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();
   g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(bin(q.v,Int16Array),x=>x/15000),3));g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(bin(q.n,Int8Array),x=>x/126),3));g.setAttribute('uv',new THREE.BufferAttribute(Float32Array.from(bin(q.u,Uint16Array),x=>x/65535),2));g.setIndex(new THREE.BufferAttribute(bin(q.i,Uint16Array),1));
   PG.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,color:new THREE.Color(1.4,1.4,1.4),roughness:q.r,metalness:0,side:THREE.DoubleSide,alphaTest:q.a?.5:0})))}
  const o=new THREE.Mesh(new THREE.PlaneGeometry(.75,.55),new THREE.MeshBasicMaterial({map:stin,transparent:true,opacity:.6,depthWrite:false}));o.position.z=.003;o.userData.stin=1;PG.add(o);PG.traverse(q=>q.frustumCulled=false)}
+/* ---- lavice k levé zdi: samostatná vrstva, výchozí surové dřevo jako palubky (bez barvy a laku). od = konec lavice od zadní zdi (cm), barva jen násobí neutrální kresbu dřeva */
+const lavice={videt:true,od:43,barva:'#ebd1a7',lak:0},LD=360,LH=50,ODMAX=403-LD;
+const BARVY={'Bez barvy':'#ebd1a7','Medová':'#bd7a42','Ořech':'#8a5a37','Jako trámy':'#6d4529','Tmavě zelená':'#5c6f4c'};
+/* ---- stůl: samostatná vrstva, surové dřevo. x = levý okraj desky od levé zdi, od = bližší konec od zadní zdi (cm) */
+const stul={videt:true,x:48,od:103,barva:'#ebd1a7',lak:0},SL=240,SS=80,SXMAX=280-SS,SODMAX=402-SL;
+/* ---- židle: se stolem jedou jen napříč (x). y = bližší bok od zadní zdi, každá zvlášť; chce = požadované vysunutí od úplně zasunuté polohy (cm), u nohou stolu se vysunou samy */
+const zidle=[126,175,225,274].map((y,i)=>({id:i+1,videt:true,y,chce:10,ven:10})),ZS=46,ZX=48,ZH=46,ZVEN=60,ZYMAX=402-46,zidleB={barva:'#ebd1a7',lak:0};let zvyb=0;
+const LG=new THREE.Group(),SG=new THREE.Group(),ZT=new THREE.Group();M.add(LG,SG);const zb={value:new THREE.Color()},zl={value:0};const lb={value:new THREE.Color()},ll={value:0},sb={value:new THREE.Color()},sl={value:0};
+{const t=(q,c)=>{const t=TL.load(q,kresli);t.colorSpace=c?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
+ const drevo=(Q,G,b,lak)=>Q.g.forEach((q,i)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(bin(q.v,Int16Array),x=>x/8000),3));g.setAttribute('uv',new THREE.BufferAttribute(Float32Array.from(bin(q.u,Uint16Array),x=>x/65535),2));g.setIndex(new THREE.BufferAttribute(bin(q.f,Uint32Array),1));g.computeVertexNormals();
+  G.add(new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{d:{value:t(Q.dil[i],1)},s:{value:t(Q.st[i],0)},b,lak},vertexShader:'varying vec2 u;varying vec3 n,p;void main(){u=uv;n=normalize(mat3(modelMatrix)*normal);vec4 q=modelMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
+   fragmentShader:`uniform sampler2D d,s;uniform vec3 b;uniform float lak;varying vec2 u;varying vec3 n,p;void main(){vec3 k=texture2D(d,u).rgb;float g=dot(k,vec3(.33)),l=.97*pow(pow(texture2D(s,u).r,2.2)*1.6/1.3,.5);vec3 N=normalize(n),V=normalize(cameraPosition-p),L=normalize(vec3(2.2,2.6,-.2)-p);float h=pow(max(dot(reflect(-L,N),V),0.),14.)*(.35+.65*g)*l;gl_FragColor=vec4(k*pow(b,vec3(1.+.55*(1.-g)))*l+lak*h,1.);\n#include <colorspace_fragment>\n}`})))});drevo(LAV,LG,lb,ll);drevo(STU,SG,sb,sl);drevo(ZID,ZT,zb,zl);
+ /* měkký stín lavice na dlažbě a na zdi, posouvá se s ní a končí u čelní stěny */
+ const st=(p,q,E,G=LG)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p.flat(),3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);const o=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{s:{value:t(q,0)}},vertexShader:'varying vec2 u;varying float y,x;void main(){u=uv;vec4 q=modelMatrix*vec4(position,1.);y=-q.z;x=q.x;gl_Position=projectionMatrix*viewMatrix*q;}',fragmentShader:`uniform sampler2D s;varying vec2 u;varying float y,x;void main(){if(y>4.03||y<0.||x<0.||x>2.8+.01*y)discard;float l=pow(texture2D(s,u).r,2.2)*1.6;vec2 e=min(u,1.-u);gl_FragColor=vec4(0.,0.,0.,clamp(1.-l*.86,0.,1.)*.8*smoothstep(0.,.12,${E}));}`}));o.userData.stin=1;o.renderOrder=1;G.add(o)};
+ st([[-.9,-.9,.005],[1.7,-.9,.005],[1.7,3.3,.005],[-.9,3.3,.005]],STU.st[1],'min(e.x,e.y)',SG);st([[-.7,-.7,.006],[1.3,-.7,.006],[1.3,1.2,.006],[-.7,1.2,.006]],ZID.st[1],'min(e.x,e.y)',ZT);
+ st([[0,-.8,.003],[2,-.8,.003],[2,4.4,.003],[0,4.4,.003]],LAV.st[2],'1.-u.x');st([[.002,4.4,0],[.002,-.8,0],[.002,-.8,1.7],[.002,4.4,1.7]],LAV.st[3],'1.-u.y')}
+const ZG=zidle.map(q=>{const g=ZT.clone();g.userData.z=q;M.add(g);return g});
+const vidZ=()=>zidle.filter(q=>q.videt),nohy=q=>stul.videt&&[[5,21],[SL-21,SL-5]].some(([a,b])=>q.y<stul.od+b&&q.y+ZS>stul.od+a)?30:0;      // krajní židle narazí na nohy stolu, musí zůstat aspoň 30 cm vysunutá
+const mezery=q=>{const o=vidZ().filter(p=>p!==q).map(p=>p.y).sort((a,b)=>a-b),m=[];let a=0;for(const y of[...o,ZYMAX+ZS]){if(y-ZS>=a)m.push([a,y-ZS]);a=y+ZS}return m};   // volná místa pro židli podél stolu
+const mezZ=q=>mezery(q).find(([a,b])=>q.y>=a&&q.y<=b)||[q.y,q.y];
+function posunZ(q,y){const[a,b]=mezZ(q);q.y=meze(y,a,b)}                          // zastaví se o sousední židli, nikoho netlačí
+function ukazZ(q){const m=mezery(q).map(([a,b])=>meze(q.y,a,b)).sort((a,b)=>Math.abs(a-q.y)-Math.abs(b-q.y));if(m.length){q.y=m[0];q.videt=true}else plno=true}
+let plno=false;
+const sxMax=()=>{const v=vidZ();return v.length?280-ZX-ZH-Math.max(...v.map(nohy)):SXMAX};
+const venMax=()=>Math.min(ZVEN,280-stul.x-ZX-ZH);
+function umistiZidle(){zidle.forEach((q,i)=>{q.chce=meze(q.chce,0,ZVEN);q.ven=Math.min(Math.max(q.chce,nohy(q)),venMax());const g=ZG[i];g.visible=q.videt;g.position.set((stul.x+ZX+q.ven)/100,q.y/100,.04)});zb.value.set(zidleB.barva);zl.value=zidleB.lak}
+/* ---- sud 50 l: samostatná vrstva. x, y = bližší kraje od levé a zadní zdi (cm); chx, chy = kam ho uživatel chce, když tam stojí nábytek, uhne na nejbližší volné místo a pak se vrátí */
+const sud={videt:true,x:224,y:352,chx:224,chy:352},KS=41,KYMAX=402-KS,OKOLI=studio(R),KG=vyrobSud(OKOLI,2048);M.add(KG);
+/* ---- naražeč: samostatná vrstva, sedí na hrdle sudu a jezdí s ním. Vršek hrdla je 51,9 cm nad dlažbou; hadice jdou zapnout zvlášť */
+const naraz={videt:true,hadice:false},NG=vyrobNarazec(OKOLI),HRDLO=51.9;M.add(NG);
+{NG.updateMatrixWorld(true);const m=[],hd=new Set();NG.traverse(o=>{if(o.isMesh)m.push(o)});NG.userData.hadice.traverse(o=>{if(o.isMesh)hd.add(o)});for(const o of m){NG.attach(o);o.matrixAutoUpdate=true;o.userData.hadice=hd.has(o)}for(const g of[...NG.children])if(!g.isMesh)NG.remove(g)}
+{const m=new Set();for(const G of[KG,NG])G.traverse(o=>{if(o.isMesh&&o.material.envMap)m.add(o.material)});for(const q of m){q.color.multiply(new THREE.Color(1,.975,.935));q.envMapIntensity*=.72}      // světlo v místnosti je slabší a teplejší než v ateliéru
+ const o=new THREE.Mesh(new THREE.PlaneGeometry(760,760),new THREE.MeshBasicMaterial({map:stin,transparent:true,opacity:.8,depthWrite:false}));o.position.z=3;o.userData.stin=1;o.renderOrder=1;KG.add(o)}
+const kxMax=y=>Math.floor(Math.min(sirka(y),sirka(y+KS)))-KS;
+function umistiSud(){sud.chy=meze(sud.chy,0,KYMAX);sud.chx=meze(sud.chx,0,kxMax(sud.chy));let x=sud.chx,y=sud.chy;
+ if(sud.videt){const ob=prekazky(false),v=(x,y)=>x>=0&&y>=0&&y<=KYMAX&&x<=kxMax(y)&&!ob.some(([a,b,c,d])=>{const X=x+KS/2,Y=y+KS/2,dx=Math.max(a-X,0,X-b),dy=Math.max(c-Y,0,Y-d);return dx*dx+dy*dy<KS*KS/4});
+  if(!v(x,y)){const x0=x,y0=y;h:for(let q=1;q<420;q++)for(let k=0,n=Math.max(8,Math.min(72,q*3));k<n;k++){const a=2*Math.PI*k/n,X=Math.round(x0+q*Math.cos(a)),Y=Math.round(y0+q*Math.sin(a));if(v(X,Y)){x=X;y=Y;break h}}}}
+ sud.x=x;sud.y=y;KG.visible=sud.videt;KG.position.set((x+KS/2)/100,(y+KS/2)/100,.04);
+ NG.visible=naraz.videt&&sud.videt;NG.position.set((x+KS/2)/100,(y+KS/2)/100,.04+HRDLO/100);NG.rotation.z=-2.8;for(const o of NG.children)o.visible=!o.userData.hadice||naraz.hadice}
+const uLavice=()=>lavice.videt&&clovek.y>lavice.od-28;            // postava vedle lavice nemůže stát v sedáku
 const sirka=y=>284-4*(403-y)/403;                      // vnitřní šířka místnosti v dané vzdálenosti od zadní zdi
-function mezeX(){clovek.y=meze(clovek.y,28,375);clovek.x=meze(clovek.x,18,Math.floor(sirka(clovek.y))-18)}
-function postava(){mezeX();PG.visible=clovek.videt;PG.position.set(clovek.x/100,clovek.y/100,.04);const v=sirka(clovek.y)-clovek.x;PG.rotation.z=clovek.x<36?Math.PI/2:v<36?-Math.PI/2:0}
+let opora='';
+function prekazky(iSud=true){const o=[];if(lavice.videt)o.push([-50,LH,lavice.od,lavice.od+LD]);if(stul.videt)o.push([stul.x,stul.x+SS,stul.od,stul.od+SL]);for(const q of vidZ())o.push([stul.x+ZX+q.ven-3,stul.x+ZX+q.ven+ZH,q.y,q.y+ZS]);if(iSud&&sud.videt)o.push([sud.x+2,sud.x+KS-2,sud.y+2,sud.y+KS-2]);return o}
+function mezeX(){const xm=y=>Math.floor(sirka(y))-18,T=18,ob=prekazky(),v=(x,y)=>x>=18&&x<=xm(y)&&y>=28&&y<=375&&!ob.some(([a,b,c,d])=>x>a-T&&x<b+T&&y>c-T&&y<d+T);
+ let y=meze(clovek.y,28,375),x=meze(clovek.x,18,xm(y));opora='';
+ if(!v(x,y)){hledej:for(let q=1;q<420;q+=1)for(let k=0,n=Math.max(8,Math.min(72,q*3));k<n;k++){const a=2*Math.PI*k/n,X=Math.round(x+q*Math.cos(a)),Y=Math.round(y+q*Math.sin(a));if(v(X,Y)){x=X;y=Y;opora='u nábytku';break hledej}}}   // nejbližší volné místo
+ clovek.x=x;clovek.y=y}
+function postava(){clovek.v=meze(clovek.v,VMIN,VMAX);PG.scale.setScalar(POST()/188);mezeX();PG.visible=clovek.videt;PG.position.set(clovek.x/100,clovek.y/100,.04);const v=sirka(clovek.y)-clovek.x;PG.rotation.z=clovek.x<(uLavice()?LH+36:36)?Math.PI/2:v<36?-Math.PI/2:0}
 const osa=l=>l.zed==='leva'?[16,l.od]:[sirka(l.od)-16,l.od];   // střed lampy v půdorysu
-function podLampou(){let t='';for(const l of lampy){if(!l.videt)continue;const o=osa(l),d=Math.hypot(o[0]-clovek.x,o[1]-clovek.y);if(d<20){const m=Math.floor(l.top-vyska(l)-POST+1e-6);t=m>=0?`Hlava je pod světlem ${l.id}, zbývá ${m} cm.`:`Pozor, hlavou narazí do světla ${l.id}, chybí ${-m} cm.`}}return t||'Hlava není pod žádným světlem.'}
-function umisti(){postava();lampy.forEach((l,i)=>{const g=uz[i];g.visible=l.videt;const s=l.od/100,z=l.top/100+.04-.265;
+function podLampou(){let t='';for(const l of lampy){if(!l.videt)continue;const o=osa(l),d=Math.hypot(o[0]-clovek.x,o[1]-clovek.y);if(d<20){const m=Math.floor(l.top-vyska(l)-POST()+1e-6);t=m>=0?`Hlava je pod světlem ${l.id}, zbývá ${m} cm.`:`Pozor, hlavou narazí do světla ${l.id}, chybí ${-m} cm.`}}return(t||'Hlava není pod žádným světlem.')+(opora?` Stojí těsně ${opora}, dál nemůže.`:'')}
+function umisti(){lavice.od=meze(lavice.od,0,ODMAX);LG.visible=lavice.videt;LG.position.set(.003,lavice.od/100,.04);lb.value.set(lavice.barva);ll.value=lavice.lak;stul.x=meze(stul.x,0,sxMax());stul.od=meze(stul.od,0,SODMAX);umistiZidle();SG.visible=stul.videt;SG.position.set(stul.x/100,stul.od/100,.04);sb.value.set(stul.barva);sl.value=stul.lak;umistiSud();postava();lampy.forEach((l,i)=>{const g=uz[i];g.visible=l.videt;const s=l.od/100,z=l.top/100+.04-.265;
  if(l.zed==='leva'){g.position.set(0,s,z);g.rotation.z=0}else{const t=(PR-s)/PR;g.position.set(C[0]+(DD[0]-C[0])*t,C[1]+(DD[1]-C[1])*t,z);g.rotation.z=Math.atan2(C[0]-DD[0],-(C[1]-DD[1]))}
- g.children.forEach(o=>{const v=o.userData.v;o.visible=v==='teleso'||(v==='banka'?l.banka:v===l.zarovka)})});oS.material=mS[strop];kresli()}
+ g.children.forEach(o=>{const v=o.userData.v;o.visible=v==='teleso'||(v==='banka'?l.banka:v===l.zarovka)})});oS.material=mS[strop];oS.visible=stropV.desky;TR.forEach((o,i)=>o.visible=tramy[i].videt);kresli()}
 /* ---- pohledy */
-function celek(){K.position.copy(sv(1.4,-1.5,1.36));O.target.copy(sv(1.4,2,1.36));K.setViewOffset(1800,1200,0,32,1800,1200);O.update();kresli()}
+function celek(){K.position.copy(sv(1.4,-1.5,1.36));O.target.copy(sv(1.4,2,1.36));K.setViewOffset(1800,1200,0,32,1800,1200);pomer();O.update();kresli()}
+function pomer(){const w=platno.clientWidth,h=platno.clientHeight;if(w&&h){K.aspect=w/h;K.zoom=Math.max(1,w/h/1.9);K.updateProjectionMatrix()}}
 function zblizka(){const l=lampy[vyb],s=l.od/100,z=l.top/100+.04-.13,L=l.zed==='leva';K.clearViewOffset();const x=L?.14:2.68;K.position.copy(sv(L?.80:2.02,s-.46,z-.18));O.target.copy(sv(x,s,z));O.update();kresli()}
-function uPostavy(){K.clearViewOffset();const x=clovek.x/100,y=clovek.y/100,s=x<1.4?1:-1;K.position.copy(sv(Math.min(2.6,Math.max(.2,x+s*1.25)),y-1.45,1.62));O.target.copy(sv(x,y,1.50));O.update();kresli()}
+function uPostavy(){K.clearViewOffset();const x=clovek.x/100,y=clovek.y/100,s=x<1.4?1:-1;K.position.copy(sv(Math.min(2.6,Math.max(.2,x+s*1.25)),y-1.45,1.62*POST()/188));O.target.copy(sv(x,y,1.50*POST()/188));O.update();kresli()}
+function kLavici(){K.clearViewOffset();K.position.copy(sv(2.62,.30,1.62));O.target.copy(sv(.42,2.45,.55));O.update();kresli()}
+/* ---- skupiny: zaškrtávátko u názvu skryje celou skupinu a po zapnutí vrátí, co v ní bylo vidět předtím */
+const SKUP={svetla:lampy,postava:[clovek],lavice:[lavice],stul:[stul],zidle,sud:[sud],narazec:[naraz],strop:[stropV,...tramy]},pamet={};
+const zapnuta=id=>SKUP[id].some(q=>q.videt);
+function ukaz(id,co){for(const q of SKUP[id])q.videt=false;plno=false;for(const q of co)if(id==='zidle')ukazZ(q);else q.videt=true}      // židle si najdou volné místo, kdyby jim ho mezitím něco zabralo
+function vypni(id){pamet[id]=SKUP[id].filter(q=>q.videt);ukaz(id,[])}
+function zapni(id){ukaz(id,pamet[id]?.length?pamet[id]:SKUP[id]);delete pamet[id]}
 /* ---- ovládání */
 const tl=(d,t,on,dis)=>`<button type="button" ${d} aria-pressed="${on}" ${dis?'disabled':''}>${t}</button>`;
 function panel(){const l=lampy[vyb],m=Math.floor(TOPMAX-vyska(l)+1e-6),n=Math.floor(TOPMIN-vyska(l)+1e-6),v=spodek(l);
@@ -105,23 +165,71 @@ function panel(){const l=lampy[vyb],m=Math.floor(TOPMAX-vyska(l)+1e-6),n=Math.fl
  $('#banka').innerHTML=tl('data-b="1"','Nasazená',l.banka,l.zarovka==='eglo')+tl('data-b="0"','Sundaná',!l.banka);
  $('#zarovka').innerHTML=Object.entries(Z).map(([k,t])=>tl(`data-z="${k}"`,t,l.zarovka===k)).join('');
  for(const e of[$('#vr'),$('#vn')]){e.min=n;e.max=m;if(document.activeElement!==e||e.type==='range')e.value=v}for(const e of[$('#or'),$('#on')])if(document.activeElement!==e||e.type==='range')e.value=l.od;
- const z=v-POST;$('#info').textContent=(z>=0?`Nad postavou (${POST} cm v botách a s vlasy) zbývá ${z} cm.`:`Je o ${-z} cm níž než hlava postavy (${POST} cm v botách a s vlasy).`)+(l.zarovka==='eglo'?' EGLO je na baňku moc dlouhá, proto je baňka sundaná.':'');
+ const z=v-POST();$('#info').textContent=(z>=0?`Nad postavou (${POST()} cm v botách a s vlasy) zbývá ${z} cm.`:`Je o ${-z} cm níž než hlava postavy (${POST()} cm v botách a s vlasy).`)+(l.zarovka==='eglo'?' EGLO je na baňku moc dlouhá, proto je baňka sundaná.':'');
  $('#postava').innerHTML=tl('data-c="1"','Zobrazená',clovek.videt)+tl('data-c="0"','Skrytá',!clovek.videt);
- for(const[r,n,k]of[['#xr','#xn','x'],['#yr','#yn','y']])for(const e of[$(r),$(n)]){if(k==='x')e.max=Math.floor(sirka(clovek.y))-18;if(document.activeElement!==e||e.type==='range')e.value=clovek[k]}
+ for(const[r,n,k]of[['#xr','#xn','x'],['#yr','#yn','y']])for(const e of[$(r),$(n)]){if(k==='x'){e.max=Math.floor(sirka(clovek.y))-18;e.min=uLavice()?LH+18:18}if(document.activeElement!==e||e.type==='range')e.value=clovek[k]}
+ for(const e of[$('#vyr'),$('#vyn')])if(document.activeElement!==e||e.type==='range')e.value=clovek.v;$('#vyinfo').textContent=`V botách a s vlasy měří ${POST()} cm.`;
  $('#cinfo').textContent=clovek.videt?podLampou():'';
+ $('#lavice').innerHTML=tl('data-q="1"','Zobrazená',lavice.videt)+tl('data-q="0"','Skrytá',!lavice.videt);$('#lbarva').innerHTML=Object.entries(BARVY).map(([n,h])=>tl(`data-h="${h}"`,`<i style="background:${h}"></i>${n}`,lavice.barva===h)).join('');if(document.activeElement!==$('#lv'))$('#lv').value=lavice.barva;
+ for(const e of[$('#lr'),$('#ln')]){e.max=ODMAX;if(document.activeElement!==e||e.type==='range')e.value=lavice.od}$('#linfo').textContent=`Lavice je dlouhá ${LD} cm. K zadní zdi zbývá ${lavice.od} cm, k čelní ${ODMAX-lavice.od} cm.`;
+ $('#stul').innerHTML=tl('data-t="1"','Zobrazený',stul.videt)+tl('data-t="0"','Skrytý',!stul.videt);$('#sbarva').innerHTML=Object.entries(BARVY).map(([n,h])=>tl(`data-g="${h}"`,`<i style="background:${h}"></i>${n}`,stul.barva===h)).join('');if(document.activeElement!==$('#sv'))$('#sv').value=stul.barva;
+ for(const[r,n,k,m]of[['#sxr','#sxn','x',sxMax()],['#syr','#syn','od',SODMAX]])for(const e of[$(r),$(n)]){e.max=m;if(document.activeElement!==e||e.type==='range')e.value=stul[k]}
+ $('#sinfo').textContent=`Stůl je ${SL} × ${SS} cm. Od desky k pravé zdi zbývá ${Math.floor(Math.min(sirka(stul.od),sirka(stul.od+SL)))-stul.x-SS} cm, k čelní ${403-stul.od-SL} cm.`;
+ {const z=zidle[zvyb],zv=vidZ(),[za,zc]=z.videt?mezZ(z):[0,ZYMAX];$('#zvyber').innerHTML=zidle.map((q,i)=>tl(`data-n="${i}"`,`${q.id}`,i===zvyb)).join('');$('#zidle').innerHTML=tl('data-m="1"','Zobrazená',z.videt)+tl('data-m="0"','Skrytá',!z.videt);
+ $('#zbarva').innerHTML=Object.entries(BARVY).map(([n,h])=>tl(`data-f="${h}"`,`<i style="background:${h}"></i>${n}`,zidleB.barva===h)).join('');if(document.activeElement!==$('#zv'))$('#zv').value=zidleB.barva;
+ for(const[r,n,k,a,b]of[['#zyr','#zyn','y',za,zc],['#zxr','#zxn','ven',nohy(z),venMax()]])for(const e of[$(r),$(n)]){e.min=a;e.max=b;if(document.activeElement!==e||e.type==='range')e.value=z[k]}
+ $('#zinfo').textContent=(plno?'Mezi židlemi není místo, nejdřív některou posuň. ':'')+(nohy(z)&&z.videt?'Stojí u nohy stolu, úplně zasunout nejde. ':'')+(zv.length?`Za židlemi zbývá k pravé zdi ${Math.min(...zv.map(q=>Math.floor(Math.min(sirka(q.y),sirka(q.y+ZS)))-stul.x-ZX-ZH-q.ven))} cm.`:'Všechny židle jsou skryté.');}
+ $('#sud').innerHTML=tl('data-j="1"','Zobrazený',sud.videt)+tl('data-j="0"','Skrytý',!sud.videt);for(const[r,n,k,m]of[['#kxr','#kxn','x',kxMax(sud.y)],['#kyr','#kyn','y',KYMAX]])for(const e of[$(r),$(n)]){e.max=m;if(document.activeElement!==e||e.type==='range')e.value=sud[k]}
+ $('#kinfo').textContent=(sud.videt&&(sud.x!==sud.chx||sud.y!==sud.chy)?'Tam stojí nábytek, sud je na nejbližším volném místě. ':'')+`K pravé zdi zbývá ${kxMax(sud.y)-sud.x} cm, k čelní ${KYMAX-sud.y} cm.`;
+ $('#narazec').innerHTML=tl('data-k="1"','Zobrazený',naraz.videt)+tl('data-k="0"','Skrytý',!naraz.videt);$('#hadice').innerHTML=tl('data-w="1"','Zobrazené',naraz.hadice)+tl('data-w="0"','Skryté',!naraz.hadice);$('#ninfo').textContent=(naraz.videt&&!sud.videt?'Sud je skrytý, naražeč se ukáže až s ním. ':'')+`Závit na pivo je asi ${Math.round(HRDLO+11)} cm nad dlažbou, nejvyšší místo páky asi ${Math.round(HRDLO+13.2)} cm.`;
+ $('#desky').innerHTML=tl('data-d="1"','Zobrazené',stropV.desky)+tl('data-d="0"','Skryté',!stropV.desky);{const t=tramy[tvyb],n=tramy.filter(q=>q.videt).length;$('#tvyber').innerHTML=tramy.map((q,i)=>tl(`data-i="${i}"`,`T${q.id}`,i===tvyb)).join('');$('#tnazev').textContent=`Trám T${t.id}: ${t.nazev}`;$('#tramy').innerHTML=tl('data-r="1"','Zobrazený',t.videt)+tl('data-r="0"','Skrytý',!t.videt);$('#tvse').innerHTML=tl('data-a="1"','Zobrazené',n===4)+tl('data-a="0"','Skryté',n===0)}
  $('#strop').innerHTML=tl('data-s="drevo"','Staré dřevo',strop==='drevo')+tl('data-s="palubky"','Palubky',strop==='palubky')}
-const vse=()=>{umisti();panel()};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,l=lampy[vyb];if(d.l)vyb=+d.l;if(d.v)l.videt=d.v==='1';if(d.b)l.banka=d.b==='1';if(d.z){l.zarovka=d.z;if(d.z==='eglo')l.banka=false}if(d.s)strop=d.s;if(d.c)clovek.videt=d.c==='1';if(d.p==='pod'){const o=osa(l);clovek.videt=true;clovek.x=Math.round(o[0]);clovek.y=o[1]}if(d.p==='celek')celek();if(d.p==='blizko')zblizka();if(d.p==='postava')uPostavy();const q=b.outerHTML.match(/data-[a-z]="[^"]*"/);vse();if(q&&!d.p){const n=document.querySelector(`button[${q[0]}]`);n&&n.focus({preventScroll:true})}});
+const vse=()=>{umisti();panel();for(const k of document.querySelectorAll('#panel .k[data-id]')){const z=zapnuta(k.dataset.id);if(z)delete pamet[k.dataset.id];k.classList.toggle('vyp',!z);k.querySelector('.zap input').checked=z}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,l=lampy[vyb];if([d.v,d.c,d.q,d.t,d.m,d.j,d.k,d.d,d.r].includes('1')){const id=b.closest('.k')?.dataset.id;if(id&&pamet[id])zapni(id)}if(d.l)vyb=+d.l;if(d.v)l.videt=d.v==='1';if(d.b)l.banka=d.b==='1';if(d.z){l.zarovka=d.z;if(d.z==='eglo')l.banka=false}if(d.s)strop=d.s;if(d.d)stropV.desky=d.d==='1';if(d.i)tvyb=+d.i;if(d.r)tramy[tvyb].videt=d.r==='1';if(d.a)for(const t of tramy)t.videt=d.a==='1';if(d.q)lavice.videt=d.q==='1';if(d.h)lavice.barva=d.h;if(d.t)stul.videt=d.t==='1';if(d.g)stul.barva=d.g;if(d.n)zvyb=+d.n;if(d.m){plno=false;if(d.m==='1')ukazZ(zidle[zvyb]);else zidle[zvyb].videt=false}if(d.f)zidleB.barva=d.f;if(d.j)sud.videt=d.j==='1';if(d.k)naraz.videt=d.k==='1';if(d.w)naraz.hadice=d.w==='1';if(d.p==='lavice')kLavici();if(d.c)clovek.videt=d.c==='1';if(d.p==='pod'){const o=osa(l);clovek.videt=true;clovek.x=Math.round(o[0]);clovek.y=o[1]}if(d.p==='celek')celek();if(d.p==='blizko')zblizka();if(d.p==='postava')uPostavy();const q=b.outerHTML.match(/data-[a-z]="[^"]*"/);vse();if(q&&!d.p){const n=document.querySelector(`button[${q[0]}]`);n&&n.focus({preventScroll:true})}});
+for(const[r,n,k,c]of[['#kxr','#kxn','x','chx'],['#kyr','#kyn','y','chy']])for(const e of[$(r),$(n)])e.addEventListener(e.type==='range'?'input':'change',()=>{if(e.value!==''&&!isNaN(e.value)){sud.chx=sud.x;sud.chy=sud.y;sud[c]=+e.value}vse();if(e.type!=='range')e.value=sud[k]});
+$('#zv').addEventListener('input',e=>{zidleB.barva=e.target.value;vse()});
+for(const[r,n,k]of[['#zyr','#zyn','y'],['#zxr','#zxn','chce']])for(const e of[$(r),$(n)])e.addEventListener(e.type==='range'?'input':'change',()=>{const q=zidle[zvyb];if(e.value!==''&&!isNaN(e.value)){plno=false;if(k!=='y')q[k]=+e.value;else if(q.videt)posunZ(q,+e.value);else q.y=meze(e.value,0,ZYMAX)}vse();e.value=k==='y'?q.y:q.ven});
+$('#sv').addEventListener('input',e=>{stul.barva=e.target.value;vse()});for(const[r,n,k]of[['#sxr','#sxn','x'],['#syr','#syn','od']])for(const e of[$(r),$(n)])e.addEventListener(e.type==='range'?'input':'change',()=>{if(e.value!==''&&!isNaN(e.value))stul[k]=+e.value;vse();e.value=stul[k]});
+$('#lv').addEventListener('input',e=>{lavice.barva=e.target.value;vse()});for(const e of[$('#lr'),$('#ln')])e.addEventListener(e.type==='range'?'input':'change',()=>{if(e.value!==''&&!isNaN(e.value))lavice.od=+e.value;vse();e.value=lavice.od});
 for(const e of[$('#vr'),$('#vn')])e.addEventListener(e.type==='range'?'input':'change',()=>{const l=lampy[vyb];if(e.value!==''&&!isNaN(e.value))l.top=meze(meze(e.value,+e.min,+e.max)+Math.ceil(vyska(l)-1e-6),TOPMIN,TOPMAX);vse();e.value=spodek(l)});
 for(const e of[$('#or'),$('#on')])e.addEventListener(e.type==='range'?'input':'change',()=>{const l=lampy[vyb];if(e.value!==''&&!isNaN(e.value))l.od=meze(e.value,15,385);vse();e.value=l.od});
-for(const[r,n,k]of[['#xr','#xn','x'],['#yr','#yn','y']])for(const e of[$(r),$(n)])e.addEventListener(e.type==='range'?'input':'change',()=>{if(e.value!==''&&!isNaN(e.value))clovek[k]=+e.value;vse();e.value=clovek[k]});
+for(const[r,n,k]of[['#xr','#xn','x'],['#yr','#yn','y'],['#vyr','#vyn','v']])for(const e of[$(r),$(n)])e.addEventListener(e.type==='range'?'input':'change',()=>{if(e.value!==''&&!isNaN(e.value))clovek[k]=+e.value;vse();e.value=clovek[k]});
 /* přetažení postavy po podlaze: chodidla sledují myš */
 const paprsek=e=>{const r=platno.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),K);return q};
-let tah=null;platno.addEventListener('pointerdown',e=>{if(!clovek.videt||e.button)return;const q=paprsek(e),h=q.intersectObjects([...PG.children.filter(o=>!o.userData.stin),...uz.filter(g=>g.visible).flatMap(g=>g.children.filter(o=>o.visible))])[0];if(!h||h.object.parent!==PG)return;
+let tahZ=null;const telesa=g=>g.children.filter(o=>o.visible&&!o.userData.stin),telSud=()=>[...(KG.visible?telesa(KG):[]),...(NG.visible?telesa(NG):[])];
+platno.addEventListener('pointerdown',e=>{if(e.button||tah)return;const q=paprsek(e),h=q.intersectObjects([...ZG.filter(g=>g.visible).flatMap(telesa),...(SG.visible?telesa(SG):[]),...(LG.visible?telesa(LG):[]),...telSud(),...(PG.visible?telesa(PG):[])])[0];if(!h||!ZG.includes(h.object.parent))return;
+ const z=h.object.parent.userData.z,b=q.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-h.point.y),new THREE.Vector3());zvyb=zidle.indexOf(z);tahZ={z,v:h.point.y,d:z.y+b.z*100};O.enabled=false;platno.setPointerCapture(e.pointerId);platno.style.cursor='grabbing';e.stopImmediatePropagation();vse()},true);
+platno.addEventListener('pointermove',e=>{if(!tahZ)return;const b=paprsek(e).ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-tahZ.v),new THREE.Vector3());if(!b||b.distanceTo(K.position)>12)return;posunZ(tahZ.z,tahZ.d-b.z*100);vse()});
+for(const t of['pointerup','pointercancel'])platno.addEventListener(t,()=>{if(tahZ){tahZ=null;O.enabled=true;platno.style.cursor=''}});
+let tah=null;platno.addEventListener('pointerdown',e=>{if(!clovek.videt||e.button)return;const q=paprsek(e),h=q.intersectObjects([...PG.children.filter(o=>!o.userData.stin),...ZG.filter(g=>g.visible).flatMap(telesa),...telSud(),...uz.filter(g=>g.visible).flatMap(g=>g.children.filter(o=>o.visible))])[0];if(!h||h.object.parent!==PG)return;
  const r=platno.getBoundingClientRect(),n=sv(clovek.x/100,clovek.y/100,.04).project(K);tah={dx:r.left+(n.x+1)/2*r.width-e.clientX,dy:r.top+(1-n.y)/2*r.height-e.clientY};O.enabled=false;platno.setPointerCapture(e.pointerId);platno.style.cursor='grabbing';e.stopImmediatePropagation()},true);
 const podlaha=new THREE.Plane(new THREE.Vector3(0,1,0),-.04);
 platno.addEventListener('pointermove',e=>{if(!tah)return;const b=paprsek({clientX:e.clientX+tah.dx,clientY:e.clientY+tah.dy}).ray.intersectPlane(podlaha,new THREE.Vector3());if(!b)return;clovek.x=b.x*100;clovek.y=-b.z*100;vse()});
 for(const t of['pointerup','pointercancel'])platno.addEventListener(t,()=>{if(tah){tah=null;O.enabled=true;platno.style.cursor=''}});
-let st=null;platno.addEventListener('pointerdown',e=>st=[e.clientX,e.clientY]);platno.addEventListener('pointerup',e=>{if(!st||Math.hypot(e.clientX-st[0],e.clientY-st[1])>5)return;const r=platno.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),K);const h=q.intersectObjects(uz.filter(g=>g.visible).flatMap(g=>g.children.filter(o=>o.visible)))[0];if(h){vyb=lampy.indexOf(h.object.parent.userData.l);panel()}});
-new ResizeObserver(()=>{const w=platno.clientWidth,h=platno.clientHeight;if(w&&h){R.setSize(w,h,false);K.aspect=w/h;K.updateProjectionMatrix();R.render(S,K)}}).observe(platno);
-celek();vse();window.__t={clovek,K,oci:(x,y,z)=>{O.target.copy(sv(x,y,z));O.update();kresli()},mer:()=>{S.updateMatrixWorld(true);const m=o=>{const b=new THREE.Box3();o.traverse(q=>{if(q.isMesh&&q.visible&&!q.material.map?.isCanvasTexture)b.expandByObject(q,true)});const v=b.getSize(new THREE.Vector3());return[v.x,v.z,v.y,b.min.y,b.max.y].map(a=>+(a*100).toFixed(1))};return{lampy:uz.map(m),postava:m(PG)}},bod:(x,y,z)=>{const v=sv(x,y,z).project(K),r=platno.getBoundingClientRect();return[r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]},lampy,vse,celek,zblizka,set:i=>{vyb=i}};
+/* sud se chytí stejně jako postava, klouže po podlaze a nábytek obejde */
+let tahS=null;platno.addEventListener('pointerdown',e=>{if(!KG.visible||e.button||tah||tahZ)return;const h=paprsek(e).intersectObjects([...telSud(),...ZG.filter(g=>g.visible).flatMap(telesa),...(SG.visible?telesa(SG):[]),...(LG.visible?telesa(LG):[]),...(PG.visible?telesa(PG):[])])[0];if(!h||h.object.parent!==KG&&h.object.parent!==NG)return;
+ const r=platno.getBoundingClientRect(),n=sv((sud.x+KS/2)/100,(sud.y+KS/2)/100,.04).project(K);tahS={dx:r.left+(n.x+1)/2*r.width-e.clientX,dy:r.top+(1-n.y)/2*r.height-e.clientY};O.enabled=false;platno.setPointerCapture(e.pointerId);platno.style.cursor='grabbing';e.stopImmediatePropagation()},true);
+platno.addEventListener('pointermove',e=>{if(!tahS)return;const b=paprsek({clientX:e.clientX+tahS.dx,clientY:e.clientY+tahS.dy}).ray.intersectPlane(podlaha,new THREE.Vector3());if(!b||b.distanceTo(K.position)>12)return;sud.chx=b.x*100-KS/2;sud.chy=-b.z*100-KS/2;vse()});
+for(const t of['pointerup','pointercancel'])platno.addEventListener(t,()=>{if(tahS){tahS=null;sud.chx=sud.x;sud.chy=sud.y;O.enabled=true;platno.style.cursor='';vse()}});
+new ResizeObserver(()=>{const w=platno.clientWidth,h=platno.clientHeight;if(w&&h){R.setSize(w,h,false);pomer();R.render(S,K)}}).observe(platno);
+/* ---- celá obrazovka: panel zmizí, zpátky klávesou Escape nebo stejnou ikonou. Kde to prohlížeč nedovolí, roztáhne se pohled aspoň přes celé okno */
+{const obal=$('.s'),bt=$('#cela'),stav=z=>{obal.classList.toggle('plna',z);document.body.style.overflow=z?'hidden':'';const t=z?'Zpět z celé obrazovky':'Celá obrazovka';bt.title=t;bt.setAttribute('aria-label',t);$('#sipky').setAttribute('d',z?'M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7':'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7')};
+ const zpet=()=>{if(document.fullscreenElement)document.exitFullscreen();stav(false)};
+ bt.addEventListener('click',()=>{if(obal.classList.contains('plna'))return zpet();stav(true);try{obal.requestFullscreen?.()?.catch(()=>{})}catch(e){}});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)stav(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&obal.classList.contains('plna'))zpet()})}
+/* ---- panel: skupiny jdou sbalit a rozbalit, klik na předmět v místnosti skočí na jeho skupinu */
+const holy=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),SLOVA={svetla:'světlo lampa lampy svítidlo baňka žárovka oslo eglo',postava:'člověk chlap osoba výška velikost',lavice:'nábytek dřevo barva sezení',stul:'stolu nábytek dřevo barva deska',zidle:'židlí nábytek dřevo barva sezení',sud:'sudu keg bečka pivo padesátka nerez',narazec:'naražeče naražení hadice pivo plyn páka',strop:'desky trámy palubky staré dřevo prkna'},karty={};
+for(const k of document.querySelectorAll('#panel .k')){const h=k.querySelector('h1,h2'),n=h.textContent,id=holy(n).split(' ')[0],t=document.createElement('div'),bt=document.createElement('button');t.className='telo';t.id='telo-'+id;while(h.nextSibling)t.append(h.nextSibling);k.append(t);bt.type='button';bt.className='hl';bt.textContent=n;bt.setAttribute('aria-controls',t.id);k.dataset.id=id;const zp=document.createElement('label'),ch=document.createElement('input');zp.className='zap';zp.title='Zobrazit nebo skrýt celou skupinu';ch.type='checkbox';ch.checked=true;ch.setAttribute('aria-label',`${n}: zobrazit celou skupinu`);zp.append(ch);ch.addEventListener('change',()=>{ch.checked?zapni(id):vypni(id);vse()});const hr=document.createElement('div');hr.className='hr';h.replaceWith(hr);hr.append(zp,h);h.style.cssText='flex:1;display:flex;min-width:0';h.replaceChildren(bt);
+ const c=karty[id]={k,slova:holy(n+' '+SLOVA[id]).split(/\s+/),otevri:o=>{t.hidden=!o;bt.setAttribute('aria-expanded',o)}};c.otevri(false);bt.addEventListener('click',()=>c.otevri(t.hidden))}
+/* hledání: stačí začátek slova, na háčky, čárky a velikost písmen se nehledí; jediná nalezená skupina se rovnou rozbalí */
+const pole=$('#hledej');
+function filtr(){const h=holy(pole.value).split(/\s+/).filter(Boolean),n=Object.values(karty).filter(c=>{const ok=h.every(t=>c.slova.some(x=>x.startsWith(t)));c.k.hidden=!ok;return ok});$('#nic').hidden=n.length>0;if(h.length&&n.length===1)n[0].otevri(true)}
+pole.addEventListener('input',filtr);pole.addEventListener('keydown',e=>{if(e.key==='Escape'&&pole.value){pole.value='';filtr();e.preventDefault()}});
+function skoc(id){const c=karty[id];if(c.k.hidden){pole.value='';filtr()}c.otevri(true);for(const x of Object.values(karty))x.k.classList.toggle('sviti',x===c);clearTimeout(skoc.t);skoc.t=setTimeout(()=>c.k.classList.remove('sviti'),1600);if(!$('.s').classList.contains('plna'))c.k.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+let klik=null;addEventListener('pointerdown',e=>{klik=e.target===platno&&!e.button&&e.isPrimary?[e.clientX,e.clientY]:null},true);
+addEventListener('pointerup',e=>{if(!klik||Math.hypot(e.clientX-klik[0],e.clientY-klik[1])>5)return;klik=null;
+ const co=[[LG,'lavice'],[SG,'stul'],[PG,'postava'],[KG,'sud'],[NG,'narazec'],...ZG.map(g=>[g,'zidle']),...uz.map(g=>[g,'svetla'])].filter(([g])=>g.visible),m=new Map();for(const[g,n]of co)for(const o of g.children)if(o.visible&&!o.userData.stin)m.set(o,[g,n]);for(const o of[oS,...TR])if(o.visible)m.set(o,[null,'strop']);
+ const h=paprsek(e).intersectObjects([...m.keys(),...zdi],false)[0],v=h&&m.get(h.object);if(!v)return;const[g,n]=v;if(n==='svetla')vyb=lampy.indexOf(g.userData.l);if(n==='zidle')zvyb=zidle.indexOf(g.userData.z);if(TR.includes(h.object))tvyb=TR.indexOf(h.object);panel();skoc(n)});
+$('#reset').addEventListener('click',()=>celek());
+celek();vse();window.__t={vyber:()=>[vyb+1,zvyb+1],tramy,clovek,lavice,stul,zidle,sud,naraz,kLavici,K,oci:(x,y,z)=>{O.target.copy(sv(x,y,z));O.update();kresli()},mer:()=>{S.updateMatrixWorld(true);const m=o=>{const b=new THREE.Box3();o.traverse(q=>{if(q.isMesh&&q.visible&&!q.material.map?.isCanvasTexture)b.expandByObject(q,true)});const v=b.getSize(new THREE.Vector3());return[v.x,v.z,v.y,b.min.y,b.max.y].map(a=>+(a*100).toFixed(1))};return{lampy:uz.map(m),postava:m(PG)}},bod:(x,y,z)=>{const v=sv(x,y,z).project(K),r=platno.getBoundingClientRect();return[r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]},lampy,vse,celek,zblizka,set:i=>{vyb=i}};
