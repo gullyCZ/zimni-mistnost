@@ -1,9 +1,9 @@
-"""Vykreslí místnost bez světla. Spuštění: python mistnost.py strop=drevo|palubky vyska=228 out=obrazek.png"""
+"""Vykreslí místnost bez světla. Spuštění: python mistnost.py strop=drevo|palubky vyska=230 out=obrazek.png"""
 import os
 KOREN=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZD=os.path.join(KOREN,'zdroje','');TX=os.path.join(KOREN,'textury','')
 import sys
-ARG=dict(strop='drevo',vyska='228',out='mistnost.png');ARG.update(a.split('=') for a in sys.argv[1:] if '=' in a)
+ARG=dict(strop='drevo',vyska='230',out='mistnost.png');ARG.update(a.split('=') for a in sys.argv[1:] if '=' in a)
 import bpy,math,json,os
 from mathutils import Vector as V
 from bpy_extras.object_utils import world_to_camera_view as w2c
@@ -31,7 +31,7 @@ quad('prava',[p(C,0),p(D,0),p(D,VYSKA),p(C,VYSKA)],mat('p',tex=TX+'zed-prava.png
 FZ=4
 f=quad('podlaha',[p(A,FZ),p(D,FZ),p(C,FZ),p(B,FZ)],mat('f',tex=TX+'podlaha.png'))
 for i,k in enumerate((A,D,C,B)):f.data.uv_layers[0].data[i].uv=(k.x/284,k.y/403)
-NS=float(ARG['vyska'])   # nový strop: zakryje horní 2/3 z 18 cm
+NS=float(ARG['vyska'])   # nový strop: zakryje horních 10 z 18 cm trámu, vidět zůstane 8
 f=quad('strop',[p(A,NS),p(D,NS),p(C,NS),p(B,NS)],mat('s',tex=TX+'strop-'+ARG['strop']+'.png'))
 for i,k in enumerate((A,D,C,B)):f.data.uv_layers[0].data[i].uv=(k.x/284,k.y/403)
 import numpy as np
