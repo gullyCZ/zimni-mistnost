@@ -5,10 +5,12 @@ Hotová stránka je `mistnost-svetla.html`, stačí ji otevřít v prohlížeči
 ```
 cd web && npm ci && cd ..
 python3 web/build.py        # web/main.js + data.js + chlap.js -> mistnost-svetla.html
-python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk13
+python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk22
 ```
 ## Co je co
 - `web/main.js` stránka: pole `lampy` (poloha, výška, baňka, žárovka), `clovek` (postava), `strop`
+- `web/start.js` načte knihovnu Rapier a pak stránku; `web/kolize.js` společné kolize: každý předmět je těleso složené ze skutečných dílů modelu, pohyb se zastaví o první překážku. Nový předmět se přidá v `web/main.js` mezi tělesa (`telo({...})`)
+- Rapier (`@dimforge/rapier3d-compat`) je pod licencí Apache-2.0
 - `web/build.py` HTML, styly a složení do jednoho souboru
 - `web/data.js` textury zdí, stropů, trámů a kovu; vyrábí ho `web/data.py` (jen když se změní textury)
 - `web/chlap.js` postava; vyrábí ho `web/chlap.py` z `chlap.zip` rozbaleného do složky `chlap/`
@@ -16,11 +18,12 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk1
 - `oslo.py` model lampy Oslo 8271 pro Blender (`bpy`), `html.py` a `list.py` z něj skládají náhledy; `schema.py` schéma kabelů
 - `oslo-8271-vykres.png` kótovaný výkres lampy
 - Nábytek: `lavice.py`, `stul.py` a `zidle.py` vyrobí tvar a dřevo (společné funkce v `drevo_nabytek.py`), `pec.py`, `pec-stul.py` a `pec-zidle.py` v Blenderu (`bpy`) dopočítají stíny a `web/lavice-data.py`, `web/stul-data.py` a `web/zidle-data.py` z toho složí `web/lavice.js`, `web/stul.js` a `web/zidle.js`
-- `web/sud.js` a `web/narazec.js` sud a naražeč, tvar je přímo v kódu
-- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč. `zk3` je starší, z doby před sbalovacím panelem.
+- Stolek pod výčep: `stolek.py` tvar a dřevo, `pec-stolek.py` stíny, `pec-stolek-mistnost.py` stín na dlažbě, `web/stolek-data.py` z toho složí `web/stolek.js`
+- `web/sud.js`, `web/narazec.js` a `web/vycep.js` sud, naražeč a výčep, tvar je přímo v kódu
+- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů. `zk3` je starší, z doby před sbalovacím panelem.
 - Samostatné modely s odkazy a technickými listy jsou ve složce `3d-modely` v kořeni repozitáře
 - `nahledy/` schválený náhled lampy, schéma kabelů, postava pod světlem
 
 `data.py` a `oslo.py` berou textury z `model/textury-schvalene` a trámy z `model/textury/T1.npz` až `T4.npz`, které vyrobí `model/skripty/tramy.py`. Pro samotnou úpravu stránky potřeba nejsou.
 
-Polohy lamp, sudu a nábytku jsou odhad podle vzoru.
+Polohy lamp, sudu, stolku, výčepu a nábytku jsou odhad podle vzoru.

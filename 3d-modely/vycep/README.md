@@ -1,7 +1,7 @@
 # Výčep Lindr Pygmy
 ![Výčep Lindr Pygmy](nahled.png)
 
-- **Stav:** Schválený, ve 3D stránce ještě není, čeká na stolek. Skutečný výčep už doma je.
+- **Stav:** Schválený, ve 3D stránce stojí na stolku a jde natáčet. Skutečný výčep už doma je.
 - **Rozměry (cm):** skříň 18,1 x 31,1 x 33,4 (šířka x hloubka x výška), s madlem 37,6, s odkapávačem hloubka 45,8, hubice 22,8 nad deskou stolku
 - **Vzhled:** Bez loga a bez samolepky. Rozměry jsou z kótovaného výkresu, drobné detaily podle fotky.
 

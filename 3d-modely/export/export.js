@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import LAV from './lavice.js';import STU from './stul.js';import ZID from './zidle.js';
+import LAV from './lavice.js';import STU from './stul.js';import ZID from './zidle.js';import STO from './stolek.js';
 import {sud} from './sud.js';import {narazec} from './narazec.js';import {vycep} from './vycep.js';
 const bin=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer),lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,srgb=v=>255*(v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055);
 const obr=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
@@ -15,7 +15,7 @@ async function drevo(Q){const G=new THREE.Group();for(let i=0;i<Q.g.length;i++){
 /* GLB neumí samostatnou masku průhlednosti, otvory proto jdou do základní textury */
 function priprav(G){G.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(m.alphaMap){const s=m.alphaMap.image,c=document.createElement('canvas');c.width=2048;c.height=Math.max(64,Math.round(2048*s.height/s.width));const q=c.getContext('2d');q.drawImage(s,0,0,c.width,c.height);const d=q.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){d.data[i+3]=d.data[i];d.data[i]=d.data[i+1]=d.data[i+2]=255}q.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;m.map=t;m.alphaMap=null;m.alphaTest=.5}m.envMap=null});return G}
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(700,560);document.body.append(R.domElement);const pm=new THREE.PMREMGenerator(R),env=pm.fromScene(new RoomEnvironment(),.03).texture;
-const VYR={lavice:()=>drevo(LAV),stul:()=>drevo(STU),zidle:()=>drevo(ZID),vycep:()=>priprav(vycep(env)),sud:()=>priprav(sud(env)),narazec:()=>{const g=narazec(env);g.userData.hadice.visible=true;return priprav(g)}};
+const VYR={lavice:()=>drevo(LAV),stul:()=>drevo(STU),zidle:()=>drevo(ZID),stolek:()=>drevo(STO),vycep:()=>priprav(vycep(env)),sud:()=>priprav(sud(env)),narazec:()=>{const g=narazec(env);g.userData.hadice.visible=true;return priprav(g)}};
 window.vyrob=async n=>{const G=await VYR[n](),P=new THREE.Group();G.userData={};G.name=n;P.name=n;P.rotation.x=-Math.PI/2;P.add(G);P.updateMatrixWorld(true);const b=await new GLTFExporter().parseAsync(P,{binary:true,onlyVisible:false,maxTextureSize:4096});const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 /* kontrola: načte hotový soubor zpátky, změří ho a vykreslí */
 window.over=async b=>{const g=await new GLTFLoader().parseAsync(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'');const S=new THREE.Scene();S.background=new THREE.Color(0xdfe1e3);S.environment=env;S.add(g.scene);const B=new THREE.Box3().setFromObject(g.scene,true),v=B.getSize(new THREE.Vector3()),c=B.getCenter(new THREE.Vector3()),r=v.length();const K=new THREE.PerspectiveCamera(30,700/560,.01,50);K.position.copy(c).add(new THREE.Vector3(-.75,.6,1.4).normalize().multiplyScalar(r*2.05));K.lookAt(c);R.render(S,K);let n=0;g.scene.traverse(o=>{if(o.isMesh)n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3});return{cm:[v.x,v.z,v.y].map(a=>+(a*100).toFixed(1)),spodek:+(B.min.y*100).toFixed(1),trojuhelniku:n}};
