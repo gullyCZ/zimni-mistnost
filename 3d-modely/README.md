@@ -9,7 +9,7 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Stolek pod výčep](stolek/) | Schválený, je ve 3D stránce |
 | [Výčep Lindr Pygmy](vycep/) | Schválený, ve 3D stránce stojí na stolku |
 | [Sud 50 litrů](sud/) | Schválený, je ve 3D stránce |
-| [Naražeč](narazec/) | Schválený, ve 3D stránce sedí na sudu |
+| [Naražeč](narazec/) | Schválený, ve 3D stránce sedí na sudu, po vytažení sudu visí pod stolkem |
 | [Nástěnné světlo Oslo 8271](svetlo-oslo-8271/) | Schválené, ve 3D stránce jsou čtyři |
 
 - Celá místnost je v `model/stranka-3d/mistnost-svetla.html`, po stažení ji otevři v prohlížeči.
