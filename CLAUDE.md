@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 10 (29. 12. 2026)
+Verze instrukcí: 11 (29. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -22,6 +22,7 @@ Verze instrukcí: 10 (29. 12. 2026)
 - Hned po stažení klonu ověř příkazem `pwd`, že pracovní složka chatu není v klonu, a napiš mi výsledek. Po smazání klonu ověř, že je opravdu pryč, a taky mi to napiš.
 - Po založení každého pull requestu zkontroluj, že je v něm přesně to, co tam má být, a výsledek mi řekni.
 - Pull requesty slučuju já. Jakmile ti řeknu, že je sloučený, skutečně zkontroluj na GitHubu, že je ve větvi, do které se slučoval, všechno, co tam má být, a výsledek mi řekni.
+- Sloučené větve nesmí na GitHubu zůstávat viset. Z chatu je smazat nejde, má je mazat sám GitHub (volba „Automatically delete head branches“ v nastavení repozitáře). Po každém sloučení ověř, že větev zmizela. Když nezmizela, hned mi to řekni a dej mi hotový příkaz na její smazání.
 - Úkoly jsou v issues na GitHubu.
 - Úkol, na kterém právě pracujeme, označ štítkem `rozpracované`. Na souhlas se u toho neptej.
 - Když řeknu, že je úkol hotový, odškrtni v něm splněné body, zapiš výsledek (třeba míry), sundej štítek a úkol zavři.
@@ -41,6 +42,8 @@ Verze instrukcí: 10 (29. 12. 2026)
 ## Výstupy
 - Plánky dělej jednoduché, schematické a srozumitelné, na jednu černobílou A4.
 - Piš česky, stručně a tykej mi.
+- Každý příkaz pro PowerShell musí nejdřív správně nastavit cestu ke složce, ve které se má provést (`Set-Location`), aby se omylem neprovedl někde jinde. Když se cestu nastavit nepodaří, nesmí se provést nic dalšího.
+- Na konci každého příkazu pro PowerShell musí být `Set-Clipboard`, který uloží výsledek do schránky. Něco se tam musí uložit i tehdy, když je výstup prázdný (třeba „Hotovo, bez výstupu“).
 
 ## Hlasový hovor
 - Neumlčuj se, dokud neřeknu slovo „ticho“ nebo nějakou jeho formu (třeba „buď zticha“).
