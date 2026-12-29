@@ -5,7 +5,7 @@ Hotová stránka je `mistnost-svetla.html`, stačí ji otevřít v prohlížeči
 ```
 cd web && npm ci && cd ..
 python3 web/build.py        # web/main.js + data.js + chlap.js -> mistnost-svetla.html
-python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk23
+python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk24
 ```
 ## Co je co
 - `web/main.js` stránka: pole `lampy` (poloha, výška, baňka, žárovka), `clovek` (postava), `strop`
@@ -19,8 +19,8 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk2
 - `oslo-8271-vykres.png` kótovaný výkres lampy
 - Nábytek: `lavice.py`, `stul.py` a `zidle.py` vyrobí tvar a dřevo (společné funkce v `drevo_nabytek.py`), `pec.py`, `pec-stul.py` a `pec-zidle.py` v Blenderu (`bpy`) dopočítají stíny a `web/lavice-data.py`, `web/stul-data.py` a `web/zidle-data.py` z toho složí `web/lavice.js`, `web/stul.js` a `web/zidle.js`
 - Stolek pod výčep: `stolek.py` tvar a dřevo, `pec-stolek.py` stíny, `pec-stolek-mistnost.py` stín na dlažbě, `web/stolek-data.py` z toho složí `web/stolek.js`
-- `web/sud.js`, `web/narazec.js` a `web/vycep.js` sud, naražeč a výčep, tvar je přímo v kódu
-- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů, `zk23` odpojení naražeče od sudu. `zk3` je starší, z doby před sbalovacím panelem.
+- `web/sud.js`, `web/narazec.js`, `web/vycep.js` a `web/mrizka.js` sud, naražeč, výčep a větrací mřížka, tvar je přímo v kódu
+- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů, `zk23` odpojení naražeče od sudu, `zk24` větrací mřížka a srovnání pohledu. `zk3` je starší, z doby před sbalovacím panelem.
 - Samostatné modely s odkazy a technickými listy jsou ve složce `3d-modely` v kořeni repozitáře
 - `nahledy/` schválený náhled lampy, schéma kabelů, postava pod světlem
 
