@@ -46,9 +46,9 @@ Verze instrukcí: 14 (29. 12. 2026)
 - Hned po `cls` musí každý příkaz pro PowerShell správně nastavit cestu ke složce, ve které se má provést (`Set-Location`), aby se omylem neprovedl někde jinde. Když se cestu nastavit nepodaří, nesmí se provést nic dalšího.
 - Na konci každého příkazu pro PowerShell musí být `Set-Clipboard`, který uloží výsledek do schránky. Něco se tam musí uložit i tehdy, když je výstup prázdný (třeba „Hotovo, bez výstupu“).
 
-## Zkoušky
-- Zkoušky pouštěj bez vykreslování, jen ty, kterých se změna týká, a nikdy víc najednou.
-- Ke každé zkoušce udělej jeden rychlý kontrolní obrázek, aby se ověřil i vzhled.
+## Testování
+- Testy pouštěj bez vykreslování, jen ty, kterých se změna týká, a nikdy víc najednou.
+- Ke každému testu udělej jeden rychlý kontrolní obrázek, aby se ověřil i vzhled.
 - Kontrolní obrázek mi hned pošli do chatu ve vysokém rozlišení (4K, 3840 x 2160), ať na něm všechno pořádně vidím.
 - Náhled mi pošli hned po rychlé kontrole.
 
