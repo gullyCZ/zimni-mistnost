@@ -17,7 +17,7 @@ Verze instrukcí: 7 (29. 12. 2026)
 - Nedělej klony repozitáře. Povolený je jen jeden mělký klon a po dokončení práce ho musíš smazat.
 - Mělký klon nenastavuj jako pracovní složku chatu, jinak ho nepůjde smazat.
 - Po založení každého pull requestu zkontroluj, že je v něm přesně to, co tam má být, a výsledek mi řekni.
-- Pull requesty slučuju já. Jakmile ti řeknu, že je sloučený, skutečně zkontroluj na GitHubu, že je v `main` všechno, co tam má být, a výsledek mi řekni.
+- Pull requesty slučuju já. Jakmile ti řeknu, že je sloučený, skutečně zkontroluj na GitHubu, že je ve větvi, do které se slučoval, všechno, co tam má být, a výsledek mi řekni.
 
 ## Rozměry
 - Rozměry v prototypu jsou odhad. Kabely, nákupy a finální pozice řeš až podle skutečných měr a odhady vždy označ.
