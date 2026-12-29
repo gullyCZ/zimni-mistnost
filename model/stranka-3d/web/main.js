@@ -17,10 +17,12 @@ const $=q=>document.querySelector(q),meze=(v,a,b)=>Math.min(b,Math.max(a,Math.ro
 /* ---- nastavení světel: každá lampa a každý její prvek zvlášť. top = horní okraj lampy nad dlažbou (cm), od = od zadní zdi (cm) */
 const TOPMAX=215,TOPMIN=165;
 const lampy=[
- {id:1,nazev:'levá zeď, bližší',zed:'leva',od:155,top:215,videt:true,banka:false,zarovka:'eglo'},
- {id:2,nazev:'levá zeď, vzdálenější',zed:'leva',od:320,top:215,videt:true,banka:false,zarovka:'eglo'},
- {id:3,nazev:'pravá zeď, bližší',zed:'prava',od:155,top:215,videt:true,banka:false,zarovka:'eglo'},
- {id:4,nazev:'pravá zeď, vzdálenější',zed:'prava',od:320,top:215,videt:true,banka:false,zarovka:'eglo'}];
+ {id:1,nazev:'levá zeď, nejbližší',zed:'leva',od:109,top:215,videt:true,banka:false,zarovka:'eglo'},
+ {id:2,nazev:'levá zeď, prostřední',zed:'leva',od:226,top:215,videt:true,banka:false,zarovka:'eglo'},
+ {id:3,nazev:'levá zeď, nejvzdálenější',zed:'leva',od:343,top:215,videt:true,banka:false,zarovka:'eglo'},
+ {id:4,nazev:'pravá zeď, nejbližší',zed:'prava',od:109,top:215,videt:true,banka:false,zarovka:'eglo'},
+ {id:5,nazev:'pravá zeď, prostřední',zed:'prava',od:226,top:215,videt:true,banka:false,zarovka:'eglo'},
+ {id:6,nazev:'pravá zeď, nejvzdálenější',zed:'prava',od:343,top:215,videt:true,banka:false,zarovka:'eglo'}];
 const Z={cira:'Obyčejná čirá',mlecna:'Obyčejná mléčná',eglo:'EGLO 12242',zadna:'Žádná'};
 const vyska=l=>l.zarovka==='eglo'?29:l.banka?26.5:l.zarovka==='zadna'?20.1:25.3;   // od horního okraje k nejnižšímu bodu
 const spodek=l=>Math.floor(l.top-vyska(l)+1e-6);

@@ -19,7 +19,7 @@ with P() as p:
         g.wait_for_timeout(250)
     zk('zeď',B(1.9,4.0,1.6),40,0);zk('postava',B(.98,.63,1.3),60,0);skryj.append(1);g.evaluate('__t.vid(__t.clovek,false)')
     zk('stůl doprava',B(.9,1.3,.76),80,0);zk('stůl k sobě',B(.9,1.3,.76),0,40);zk('lavice',B(.04,1.5,.8),60,60);zk('židle',B(1.5,1.4,.9),60,80);zk('stolek',B(2.1,3.36,.9),-60,0);zk('výčep',B(2.40,3.53,1.16),40,0);zk('sud',B(2.405,3.45,.3),-20,25)
-    zk('světlo 1 podél',B(.16,1.55,2.03),60,30);zk('světlo 3 dolů',B(2.66,1.55,2.03),0,60);zk('světlo 3 podél i dolů',B(2.66,1.55,2.03),-60,40);zk('trám',B(1.5,1.2,2.2),30,0)
+    zk('světlo 1 podél',B(.16,1.09,2.03),60,30);zk('světlo 4 dolů',B(2.66,1.09,2.03),0,60);zk('světlo 4 podél i dolů',B(2.66,1.09,2.03),-60,40);zk('trám',B(1.5,1.2,2.2),30,0)
     g.evaluate('__t.K.clearViewOffset();__t.K.position.set(1.4,3.2,-1.9)');g.evaluate('__t.oci(1.4,2.0,.5)');g.wait_for_timeout(300)
     for n,q in(('stůl shora',B(.9,1.5,.76)),('lavice shora',B(.3,1.5,.44)),('stolek shora',B(2.1,3.4,.96))):
         g.mouse.move(*q);g.wait_for_timeout(350);print(n,druh());obr.append((n,R()))
