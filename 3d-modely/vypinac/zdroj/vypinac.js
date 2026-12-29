@@ -18,21 +18,29 @@ export function vypinac(env){
  const polomer=(O,a)=>{const c=Math.cos(a),q=Math.sin(a);for(let i=0;i<O.length;i++){const A=O[i],B=O[(i+1)%O.length],ex=B[0]-A[0],ey=B[1]-A[1],d=c*ey-q*ex;if(Math.abs(d)<1e-12)continue;const t=(A[0]*ey-A[1]*ex)/d,u=(A[0]*q-A[1]*c)/d;if(t>0&&u>=-1e-7&&u<=1+1e-7)return t}return 0};
  const R=32.5,SY=[29.8,-30.7],VIC=d=>[[0,0,R-d],[0,29.6,6.5-d],[0,-31.9,6.7-d]],SP=36.6,VR=41.4;                            // SP = spára mezi spodkem a víčkem, VR = plocha oušek
  const tvar=O=>{const q=new THREE.Shape();O.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();return q};
- /* spodek: vzadu kosočtvercová deska s patkami, dopředu přechází do válce; nad patkami je vybrání na šroubovák */
- const DES=d=>[[34.5,0,5.5-d],[-34.5,0,5.5-d],[14.5,25.5,2-d*.6],[-14.5,25.5,2-d*.6],[0,-33,4.6-d]],PAT=9.5;
- {const N=576,V=obalK(VIC(1)),H=obalK(VIC(1.9)),D=obalK(DES(0)),hl=t=>t<=0?0:t>=1?1:t*t*(3-2*t),z=[[2,0,1.1],[2.35,0,.45],[3,0,0]];for(let i=1;i<=6;i++)z.push([3+(PAT-4.2)*i/6,0,0]);z.push([PAT-.6,0,.25],[PAT-.15,0,.8],[PAT,0,1.5]);const n0=z.length;for(let i=0;i<=56;i++)z.push([PAT+(SP-.8-PAT)*i/56,1,0]);z.push([SP-.2,2,0]);
-  const rD=[],rV=[],rH=[];for(let j=0;j<=N;j++){const a=2*PI*j/N;rD.push(polomer(D,a));rV.push(polomer(V,a));rH.push(polomer(H,a))}
-  const p=[],ix=[];z.forEach(([h,typ,d],i)=>{for(let j=0;j<=N;j++){const a=2*PI*j/N,x=Math.cos(a),y=Math.sin(a);let r=rD[j]-d;if(typ===2)r=rH[j];if(typ===1){const t=hl((h-PAT)/15);r=Math.min(rV[j],rD[j]+(rV[j]-rD[j])*t);if(rD[j]>rV[j])r=rV[j];const w=Math.abs(y*r)/5.2;if(Math.abs(x)>.8&&w<1){const k=Math.sqrt(1-w*w),st=PAT+6+7*k;r-=3.6*Math.min(1,k*1.5)*(1-hl((h-st+1)/3))}}p.push(r*x,r*y,h);if(i&&j){const q=i*(N+1)+j;ix.push(q,q-1,q-N-1,q-1,q-N-2,q-N-1)}}});
+ /* spodek: vzadu plný kosočtverec, jeho boky přecházejí asi v půlce vývodky do válce; v rozích je šikmá plocha a v ní otvor pro šroub */
+ const DES=d=>[[34.5,0,5.5-d],[-34.5,0,5.5-d],[14.5,25.5,2-d*.6],[-14.5,25.5,2-d*.6],[0,-33,4.6-d]],PAT=10,HR=19.6,OT=[34.9,3,7.5],LEM=[-1.36,1.03];     // PAT = tloušťka rohu, HR = kde začíná hladký válec, OT = otvor pro šroub [x, poloměr, dno]
+ {const N=800,V=obalK(VIC(1)),H=obalK(VIC(1.9)),D=obalK(DES(0)),hl=t=>t<=0?0:t>=1?1:t*t*(3-2*t),K=8.6/(HR-PAT);
+  const pol=(O,a)=>polomer(O,a),tvarR=(d,v,h)=>{if(h<=PAT)return d;if(d<=v)return d+(v-d)*hl((h-PAT)/(21.5-PAT));const f=v+Math.max(0,K*(HR-h)),k=.8;return Math.max(v,Math.min(d,f)-Math.max(0,k-Math.abs(d-f))**2/(4*k))};
+  const z=[-1];for(let i=1;i<=6;i++)z.push(2+(PAT-2)*i/6);for(let i=1;i<=48;i++)z.push(PAT+(HR-PAT)*i/48);for(let i=1;i<=24;i++)z.push(HR+(SP-.8-HR)*i/24);z.push(SP-.2);
+  const rD=[],rV=[],rH=[],lem=[];for(let j=0;j<=N;j++){const a=2*PI*j/N,b=a>PI?a-2*PI:a,c=Math.cos(b)<0?(b>0?PI-b:-PI-b):b;rD.push(pol(D,a));rV.push(pol(V,a));rH.push(pol(H,a));lem.push(c>LEM[0]&&c<LEM[1])}
+  /* výřez sítě kolem otvoru v obou rozích */
+  const J=Math.round(.128*N/(2*PI)),I0=8,I1=6+47,vyr=(i,j)=>i>I0&&i<=I1&&[0,N/2].some(m=>{let q=j-1-m;if(q>N/2)q-=N;return q>=-J&&q<J});
+  const p=[],ix=[];z.forEach((h0,i)=>{for(let j=0;j<=N;j++){const a=2*PI*j/N,h=i?h0:lem[j]?0:2,r=i===z.length-1?rH[j]:tvarR(rD[j],rV[j],h);p.push(r*Math.cos(a),r*Math.sin(a),h);if(i&&j&&!vyr(i,j)){const q=i*(N+1)+j;ix.push(q,q-1,q-N-1,q-1,q-N-2,q-N-1)}}});
+  for(const m of[0,PI]){const o=[],da=2*PI/N;for(let j=-J;j<J;j++)o.push([j*da,z[I0]]);for(let i=I0;i<I1;i++)o.push([J*da,z[i]]);for(let j=J;j>-J;j--)o.push([j*da,z[I1]]);for(let i=I1;i>I0;i--)o.push([-J*da,z[i]]);
+   const v0=pol(V,0),zs=HR-(OT[0]-v0)/K,kru=o.map(([a,h])=>{const u=Math.atan2(a/.128,(zs-h)/((z[I1]-z[I0])/2)),x=OT[0]+OT[1]*Math.cos(u),y=OT[1]*Math.sin(u),b=Math.atan2(y,x);return[b,HR-(Math.hypot(x,y)-pol(V,b))/K,x,y]}),n=o.length,T=10,f=p.length/3,sg=m?-1:1;
+   for(let t=0;t<=T;t++)o.forEach(([a,h],k)=>{const w=t/T,b=a+(kru[k][0]-a)*w,g=h+(kru[k][1]-h)*w,r=t===T?Math.hypot(kru[k][2],kru[k][3]):tvarR(pol(D,b),pol(V,b),g);p.push(sg*r*Math.cos(b),sg*r*Math.sin(b),g);if(t){const e=f+t*n+k,l=f+t*n+(k+n-1)%n;ix.push(l,l-n,e,e,l-n,e-n)}});
+   /* stěna otvoru a jeho dno, stejný bakelit */
+   const q=[],iq=[];kru.forEach(([,g,x,y])=>q.push(sg*x,sg*y,g));kru.forEach(([,,x,y])=>q.push(sg*x,sg*y,OT[2]));for(let k=0;k<n;k++){const e=k,l=(k+n-1)%n;iq.push(l,e,l+n,e,e+n,l+n)}add(sit(q,iq,.6),BD);
+   const d=add(new THREE.RingGeometry(1.7,OT[1]+.02,48),BD);d.position.set(sg*OT[0],0,OT[2]);const c=add(new THREE.CircleGeometry(1.75,32),TMA);c.position.set(sg*OT[0],0,OT[2]-.05);const c2=add(new THREE.CircleGeometry(1.7,32),TMA);c2.rotation.y=PI;c2.position.set(sg*OT[0],0,-.03)}
   add(sit(p,ix,.6),B);
   /* zadní strana: vyvýšený okraj, uvnitř zapuštěné dno se dvěma kruhy a čtyřmi důlky */
-  const dno=add(new THREE.ShapeGeometry(tvar(obalK(DES(1)))),BD);dno.rotation.y=PI;dno.position.z=2;
-  const O=obalK(DES(.5)),I=obalK(DES(3.4)),A=[];for(let i=0;i<=400;i++)A.push(-PI+2*PI*i/400);
-  for(const s of[1,-1]){const bod=(Q,a)=>{const r=polomer(Q,a);return[r*Math.cos(a),r*Math.sin(a)]},a0=-1.36,a1=1.03,n=90,V1=[];for(let i=0;i<=n;i++)V1.push(bod(O,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)V1.push(bod(I,a0+(a1-a0)*i/n));const o=vytah(tvar(s>0?V1:V1.map(([x,y])=>[-x,y]).reverse()),0,2.5,.35,B,G,2)}
+  const dno=add(new THREE.ShapeGeometry(tvar(obalK(DES(.02)))),BD);dno.rotation.y=PI;dno.position.z=2;
+  const O=obalK(DES(.04)),I=obalK(DES(3.4)),A=[];for(let i=0;i<=400;i++)A.push(-PI+2*PI*i/400);
+  for(const s of[1,-1]){const bod=(Q,a)=>{const r=polomer(Q,a);return[r*Math.cos(a),r*Math.sin(a)]},[a0,a1]=LEM,n=90,V1=[];for(let i=0;i<=n;i++)V1.push(bod(O,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)V1.push(bod(I,a0+(a1-a0)*i/n));const o=vytah(tvar(s>0?V1:V1.map(([x,y])=>[-x,y]).reverse()),0,2.5,0,B,G,2)}
   const kr=(x,y,r0,r1,h)=>{const o=add(new THREE.LatheGeometry([[r1,0],[r1-.35,h],[r0,h],[r0,0]].map(q=>new V2(...q)),48),BD);o.rotation.x=-PI/2;o.position.set(x,y,2.02);return o};
   for(const x of[-18.6,18.6]){kr(x,0,0,6.1,.55);kr(x,0,6.7,7.2,.18)}
-  for(const[x,y]of[[-6.6,21.5],[6.2,21.5],[-6.4,-22.6],[6.4,-22.6]]){const o=add(new THREE.CircleGeometry(2.3,32),TMA);o.rotation.y=PI;o.position.set(x,y,1.97);kr(x,y,2.3,2.6,.2)}
-  /* otvory na přišroubování v patkách */
-  for(const s of[1,-1]){const o=add(new THREE.CircleGeometry(2.1,32),TMA);o.position.set(s*33.4,0,PAT+.04);const q=add(new THREE.CircleGeometry(2.1,32),TMA);q.rotation.y=PI;q.position.set(s*33.4,0,-.03);const l=add(new THREE.RingGeometry(2.1,2.5,32),BD);l.position.set(s*33.4,0,PAT+.03)}}
+  for(const[x,y]of[[-6.6,21.5],[6.2,21.5],[-6.4,-22.6],[6.4,-22.6]]){const o=add(new THREE.CircleGeometry(2.3,32),TMA);o.rotation.y=PI;o.position.set(x,y,1.97);kr(x,y,2.3,2.6,.2)}}
  /* víčko: spára, deska s oušky na šrouby */
  vytah(tvar(obalK(VIC(1.7))),SP-.6,SP+.4,0,TMA);
  {const s=tvar(obalK(VIC(0)));for(const y of SY){const h=new THREE.Path();h.absarc(0,y,3.9,0,2*PI,true);s.holes.push(h)}vytah(s,SP,VR,1,B)}
@@ -45,15 +53,16 @@ export function vypinac(env){
   l([[16.15,46],[16.1,46.9],[15.9,47.2],[15.5,47.3],[9,47.1],[0,47]],BD);l([[6,46.9],[6,49.5]],TMA,48);
   /* šrouby s rovnou drážkou */
   SY.forEach((y,i)=>{const S=new THREE.Group();S.position.set(0,y,0);S.rotation.z=[-.95,-.35][i];G.add(S);const m=(pr,mt)=>{const o=add(new THREE.LatheGeometry(pr.map(q=>new V2(...q)),48),mt,S);o.rotation.x=PI/2;return o},h=VR-1.9;m([[4,h-2.1],[0,h-2.1]],TMA);m([[3.15,h-2.2],[3.15,h-.7],[2.85,h-.3],[1.7,h-.05],[0,h]],SR);const o=add(new THREE.BoxGeometry(6.2,.75,.5),TMA,S);o.position.z=h-.14;o.castShadow=false})}
- /* hrdlo pro kabel, nahoře zúžené ústí */
- {const VZ=18.4,N=96,prst=(L,m,par=G)=>{const p=[],ix=[];L.forEach(([y,r],i)=>{for(let j=0;j<=N;j++){const a=2*PI*j/N;p.push(r*Math.cos(a),y,VZ+r*Math.sin(a));if(i&&j){const q=i*(N+1)+j;ix.push(q,q-N-1,q-1,q-1,q-N-1,q-N-2)}}});return add(sit(p,ix,.6),m,par)};
-  prst([[18,13.2],[39.9,13.1],[40.7,12.7],[41,12.1],[42.7,12],[43.2,11.7],[43.4,11.2],[43.4,8]],B);
-  /* matice z hnědého bakelitu je samostatný díl: závitem jde zašroubovat a vyšroubovat */
-  const MA=new THREE.Group();G.add(MA);const h=new THREE.Shape(Array.from({length:6},(_,i)=>new V2(12*Math.cos(i*PI/3),12*Math.sin(i*PI/3)))),d=new THREE.Path();d.absarc(0,0,7,0,2*PI,true);h.holes.push(d);const A=new THREE.Group();A.position.set(0,0,VZ);A.rotation.x=-PI/2;MA.add(A);vytah(h,44.6,50.2,.6,MT,A,3);prst([[43.45,8],[43.45,12.1],[43.8,12.5],[44.4,12.5],[44.75,12.1],[44.8,9]],MT,MA);
-  const zv=[];for(let y=33;y<43.5;y+=.75)zv.push([y,8.7],[y+.38,9.15]);prst(zv,MT,MA);const t=add(new THREE.CircleGeometry(7.1,40),TMA,A);t.position.z=44.6;
+ /* vývodka pro kabel se svislými žebry po stranách, stejná jako u zásuvky */
+ {const VZ=21,N=128,prst=(L,m,par=G)=>{const p=[],ix=[];L.forEach(([y,r],i)=>{for(let j=0;j<=N;j++){const a=2*PI*j/N;p.push(r*Math.cos(a),y,VZ+r*Math.sin(a));if(i&&j){const q=i*(N+1)+j;ix.push(q,q-N-1,q-1,q-1,q-N-1,q-N-2)}}});return add(sit(p,ix,.6),m,par)};
+  prst([[18,13],[42.4,13],[42.9,12.85],[43.25,12.5],[43.4,12],[43.4,8]],B);
+  {const Z=new THREE.Group();Z.position.set(0,0,VZ);Z.rotation.x=-PI/2;G.add(Z);vytah(tvar(obalK([[0,0,12.9],[12.5,8.7,.8],[-12.5,8.7,.8]])),18,42.5,.5,B,Z,4)}
+  /* matice z hnědého bakelitu je samostatný díl: závitem jde zašroubovat a vyšroubovat; je užší než vývodka */
+  const MA=new THREE.Group();G.add(MA);const h=new THREE.Shape(Array.from({length:6},(_,i)=>new V2(11.7*Math.cos(i*PI/3),11.7*Math.sin(i*PI/3)))),d=new THREE.Path();d.absarc(0,0,7.4,0,2*PI,true);h.holes.push(d);const A=new THREE.Group();A.position.set(0,0,VZ);A.rotation.x=-PI/2;MA.add(A);vytah(h,45.5,50.2,.5,MT,A,4);prst([[43.75,8],[43.75,11.3],[44,11.7],[45.3,11.7],[45.6,11.4],[45.65,10],[45.8,8]],MT,MA);
+  const zv=[];for(let y=33;y<43.5;y+=.75)zv.push([y,9.6],[y+.38,10.05]);prst(zv,MT,MA);const t=add(new THREE.CircleGeometry(7.5,40),TMA,A);t.position.z=46.5;
   G.userData.matice=mm=>{MA.position.y=mm};
   /* vystouplá značka kapky */
-  const k=new THREE.Shape();k.moveTo(0,2.7);k.bezierCurveTo(.35,1.1,1,.1,1,-.8);k.bezierCurveTo(1,-1.6,.55,-2,0,-2);k.bezierCurveTo(-.55,-2,-1,-1.6,-1,-.8);k.bezierCurveTo(-1,.1,-.35,1.1,0,2.7);const kp=vytah(k,VZ+12.6,VZ+13.55,.28,B,G,3);kp.position.y=38.4;kp.scale.set(.75,.75,1)}
+  const k=new THREE.Shape();k.moveTo(0,2.7);k.bezierCurveTo(.35,1.1,1,.1,1,-.8);k.bezierCurveTo(1,-1.6,.55,-2,0,-2);k.bezierCurveTo(-.55,-2,-1,-1.6,-1,-.8);k.bezierCurveTo(-1,.1,-.35,1.1,0,2.7);const kp=vytah(k,VZ+12.45,VZ+13.4,.28,B,G,3);kp.position.y=38.4;kp.scale.set(.75,.75,1)}
  /* knoflík: čočkovitá páčka z hnědočerného bakelitu */
  {const c=document.createElement('canvas');c.width=512;c.height=256;const q=c.getContext('2d');q.fillStyle='#120a07';q.fillRect(0,0,512,256);let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;q.filter='blur(7px)';for(let i=0;i<46;i++){q.strokeStyle=['rgba(46,22,13,.55)','rgba(8,5,4,.7)','rgba(34,17,11,.6)','rgba(70,34,19,.3)'][i%4];q.lineWidth=5+r()*20;const y=r()*256,x=r()*512-120;q.beginPath();q.moveTo(x,y);q.bezierCurveTo(x+90,y+r()*70-35,x+180,y+r()*90-45,x+300,y+r()*60-30);q.stroke()}
   const T=new THREE.CanvasTexture(c);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;const HM=lesk(0xffffff,.3,.55,{map:T,clearcoat:.5});
@@ -65,7 +74,7 @@ export function vypinac(env){
   const PR=66,rez=(w,top,x)=>{const rr=Math.min(1.1,w*.5),o=[[w+.9,DN],[w+.75,DN+1.5],[w+.5,DN+4],[w+.2,top-rr-1.2]];for(let i=0;i<=6;i++){const a=PI/2*i/6;o.push([w-rr+rr*Math.cos(a),top-rr+rr*Math.sin(a)])}const v=[...o],kr=.5*w/7.2,q=w-rr;for(let i=1;i<2*PR;i++){const y=q*(1-i/PR);v.push([y,top+kr*(1-(y/q)**2)-sipka(x,y)])}return[...v,...o.slice().reverse().map(([y,z])=>[-y,z])]};
   let n=0;const US2=[];{const pr=t=>.5-.5*Math.cos(PI*t);for(let i=0;i<=26;i++)US2.push(-1+.94*pr(i/26));for(let i=1;i<=170;i++)US2.push(-.06+.82*i/170);for(let i=1;i<=26;i++)US2.push(.76+.24*Math.sin(PI/2*i/26))}
   const M=US2.length-1;for(let i=0;i<=M;i++){const u=US2[i],e=Math.abs(u),k=e>.965?Math.sqrt(Math.max(0,1-((e-.965)/.035)**2)):1,w=sir(e)*(.45+.55*k),top=62.55-5*e**2.5-(1-k)*.9,z=rez(w,top,u*L);n=z.length;z.forEach(([y,h],j)=>{p.push(u*L,y,h);uv.push(.5+u*.48,.5+y/30+(h-DN)/60);if(i&&j){const q=i*n+j;ix.push(q,q-n-1,q-n,q,q-1,q-n-1)}})}
-  for(const[o,f]of[[0,1],[M*n,-1]])for(let j=1;j<n-1;j++)f>0?ix.push(o,o+j,o+j+1):ix.push(o,o+j+1,o+j);
+  for(const[o,f]of[[0,1],[M*n,-1]])for(let j=1;j<n-1;j++)f<0?ix.push(o,o+j,o+j+1):ix.push(o,o+j+1,o+j);
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);add(toCreasedNormals(g,.8),HM,K);G.userData.knoflik=K;G.userData.barvaKnofliku=b=>{HM.map=b?null:T;HM.color.set(b||'#ffffff');HM.needsUpdate=true}}
  /* barva těla i s kruhovou deskou; bez hodnoty se vrátí výchozí černá */
  const CB=B.color.clone(),CD=BD.color.clone();G.userData.barva=b=>{b?(B.color.set(b),BD.color.set(b)):(B.color.copy(CB),BD.color.copy(CD))};
