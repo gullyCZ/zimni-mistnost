@@ -12,6 +12,7 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Naražeč](narazec/) | Schválený, ve 3D stránce sedí na sudu, po vytažení sudu visí pod stolkem |
 | [Nástěnné světlo Oslo 8271](svetlo-oslo-8271/) | Schválené, ve 3D stránce jsou čtyři |
 | [Rozvodná krabice](krabice/) | Schválená, ve 3D stránce zatím není |
+| [Vypínač](vypinac/) | Schválený, ve 3D stránce zatím není |
 
 - Celá místnost je v `model/stranka-3d/mistnost-svetla.html`, po stažení ji otevři v prohlížeči.
 - Nový prvek dostane vlastní složku stejně jako tyhle, až bude schválený.
