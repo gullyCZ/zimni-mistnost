@@ -22,7 +22,7 @@ Verze instrukcí: 11 (29. 12. 2026)
 - Hned po stažení klonu ověř příkazem `pwd`, že pracovní složka chatu není v klonu, a napiš mi výsledek. Po smazání klonu ověř, že je opravdu pryč, a taky mi to napiš.
 - Po založení každého pull requestu zkontroluj, že je v něm přesně to, co tam má být, a výsledek mi řekni.
 - Pull requesty slučuju já. Jakmile ti řeknu, že je sloučený, skutečně zkontroluj na GitHubu, že je ve větvi, do které se slučoval, všechno, co tam má být, a výsledek mi řekni.
-- Když je po sloučení v cílové větvi opravdu všechno, smaž na GitHubu větev, ze které se slučovalo, ověř, že je pryč, a řekni mi to. Na souhlas se u toho neptej. Větev, ve které je ještě rozpracovaná práce, nemaž.
+- Sloučené větve nesmí na GitHubu zůstávat viset. Z chatu je smazat nejde, má je mazat sám GitHub (volba „Automatically delete head branches“ v nastavení repozitáře). Po každém sloučení ověř, že větev zmizela. Když nezmizela, hned mi to řekni a dej mi hotový příkaz na její smazání.
 - Úkoly jsou v issues na GitHubu.
 - Úkol, na kterém právě pracujeme, označ štítkem `rozpracované`. Na souhlas se u toho neptej.
 - Když řeknu, že je úkol hotový, odškrtni v něm splněné body, zapiš výsledek (třeba míry), sundej štítek a úkol zavři.
