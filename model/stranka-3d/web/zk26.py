@@ -7,8 +7,8 @@ with P() as p:
     def ok(n,a):print('OK ' if a else 'CHYBA',n);assert a,n
     F=lambda n:(g.mouse.move(5,5),g.wait_for_timeout(500),g.locator('#p').screenshot(path=f'web/{n}.png'));B=lambda:g.evaluate('__t.DREVO.map(q=>q.barva)');I=lambda:g.inner_text('#binfo');T=lambda:g.evaluate('__t.tramyB.barva');SUR='#ebd1a7'
     SEK=lambda:g.evaluate("[...document.querySelectorAll('.sek')].filter(q=>!q.hidden).map(q=>[q.querySelector('.sn').textContent,[...q.querySelectorAll('.k')].filter(k=>!k.hidden).map(k=>k.querySelector('.hl').textContent)])")
-    OBJ=['Světla','Postava','Lavice','Stůl','Židle','Stolek pod výčep','Výčep','Sud 50 litrů','Naražeč','Mřížka','Strop'];ok('panel má sekce Objekty a Nástroje',SEK()==[['Objekty',OBJ],['Nástroje',['Barva dřeva']]]);g.screenshot(path='web/p1.png')
-    g.fill('#hledej','sud');ok('hledání schová prázdnou sekci Nástroje',SEK()==[['Objekty',['Sud 50 litrů']]]);g.fill('#hledej','kapatko');ok('hledání schová prázdnou sekci Objekty',SEK()==[['Nástroje',['Barva dřeva']]]);g.fill('#hledej','xyz');ok('nic nenalezeno, žádná sekce',SEK()==[] and g.is_visible('#nic'));g.fill('#hledej','');ok('po smazání zase obě',len(SEK())==2)
+    OBJ=['Světla','Postava','Lavice','Stůl','Židle','Stolek pod výčep','Výčep','Sud 50 litrů','Naražeč','Mřížka','Strop'];ok('panel má sekce Objekty a Vzhled',SEK()==[['Objekty',OBJ],['Vzhled',['Barva dřeva']]]);g.screenshot(path='web/p1.png')
+    g.fill('#hledej','sud');ok('hledání schová prázdnou sekci Vzhled',SEK()==[['Objekty',['Sud 50 litrů']]]);g.fill('#hledej','kapatko');ok('hledání schová prázdnou sekci Objekty',SEK()==[['Vzhled',['Barva dřeva']]]);g.fill('#hledej','xyz');ok('nic nenalezeno, žádná sekce',SEK()==[] and g.is_visible('#nic'));g.fill('#hledej','');ok('po smazání zase obě',len(SEK())==2)
     g.click('.k[data-id=barva] .hl')if g.is_visible('#vbarva') else 0
     s0=g.evaluate('__t.stav()');ok('po otevření surové dřevo a lakované trámy',B()==[SUR]*4 and T()=='lak');F('b0')
     g.fill('#hledej','barva dreva');g.wait_for_timeout(300);ok('hledání skupinu najde a rozbalí',g.is_visible('#vbarva'));ok('skupina nemá zaškrtávátko, šipku ano',g.locator('.k[data-id=barva] .zap').count()==0 and g.locator('.k[data-id=barva] .res').count()==1)
@@ -23,7 +23,7 @@ with P() as p:
     # kapátko: vybrané body v místnosti, nejdřív ověřit, co pod nimi opravdu je
     g.evaluate('__t.vid(__t.clovek,false)');kap=lambda:g.click('#kapatko button');zap=lambda:g.get_attribute('#kapatko button','aria-pressed')=='true'
     # body v místnosti (m), kde má předmět být; kapátko musí říct, že je to opravdu on
-    MISTA={'lavice':(.05,2.6,.8),'stul':(.75,1.9,.81),'zidle':(1.50,1.28,.92),'stolek':(2.1,3.36,.95),'tramy':(1.5,1.6,2.22),'desky':(1.05,2.2,2.34),'lampa':(2.64,1.10,2.125),'banka':(2.64,1.10,1.98),'zarovka':(2.65,1.10,1.95),'vycep':(2.40,3.60,1.2),'sud':(2.30,3.45,.3),'mrizka':(2.55,4.02,1.89),'postava':(.98,.63,1.3),'zed':(1.6,4.03,1.5),'podlaha':(2.0,2.0,.04),'narazec':(2.405,3.645,.62),'hadice':(2.4,3.8,.75)}
+    MISTA={'lavice':(.05,2.6,.8),'stul':(.75,1.9,.81),'zidle':(1.50,1.28,.92),'stolek':(2.1,3.36,.95),'tramy':(1.5,1.6,2.22),'desky':(1.05,2.2,2.34),'lampa':(2.66,2.27,2.125),'banka':(2.66,2.27,1.98),'zarovka':(2.66,2.27,1.95),'vycep':(2.40,3.60,1.2),'sud':(2.30,3.45,.3),'mrizka':(2.55,4.02,1.89),'postava':(2.38,2.0,1.3),'zed':(1.6,4.03,1.5),'podlaha':(2.0,2.0,.04),'narazec':(2.405,3.645,.62),'hadice':(2.4,3.8,.75)}
     CO=lambda q:g.evaluate('q=>__t.podKapatkem({clientX:q[0],clientY:q[1]})',q)
     def najdi(co,_=0):
         x,y=g.evaluate('q=>__t.bod(...q)',list(MISTA[co]));v=[]

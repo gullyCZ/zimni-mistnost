@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_timeout(11000)
+    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)')
     J=lambda:g.evaluate('[__t.clovek.x,__t.clovek.y,document.querySelector("#cinfo").textContent]')
     def dej(x,y,v=184):g.evaluate(f'(()=>{{const c=__t.clovek;c.v={v};__t.prenes(c,{{x:200,y:60}});__t.jed(c,{{x:{x},y:{y}}})}})()');return J()
     for t in[(200,200),(200,250),(262,155),(262,155,205),(30,155,205),(225,345),(175,240),(160,200),(100,200),(20,60),(275,380)]:print(t,dej(*t))
