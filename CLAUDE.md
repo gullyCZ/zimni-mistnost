@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 11 (29. 12. 2026)
+Verze instrukcí: 12 (29. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -42,7 +42,9 @@ Verze instrukcí: 11 (29. 12. 2026)
 ## Výstupy
 - Plánky dělej jednoduché, schematické a srozumitelné, na jednu černobílou A4.
 - Piš česky, stručně a tykej mi.
-- Každý příkaz pro PowerShell musí nejdřív správně nastavit cestu ke složce, ve které se má provést (`Set-Location`), aby se omylem neprovedl někde jinde. Když se cestu nastavit nepodaří, nesmí se provést nic dalšího.
+- Zkoušky pouštěj bez vykreslování, jen ty, kterých se změna týká, a nikdy víc najednou. Náhled mi pošli hned po rychlé kontrole.
+- Každý příkaz pro PowerShell musí začínat příkazem `cls`.
+- Hned po `cls` musí každý příkaz pro PowerShell správně nastavit cestu ke složce, ve které se má provést (`Set-Location`), aby se omylem neprovedl někde jinde. Když se cestu nastavit nepodaří, nesmí se provést nic dalšího.
 - Na konci každého příkazu pro PowerShell musí být `Set-Clipboard`, který uloží výsledek do schránky. Něco se tam musí uložit i tehdy, když je výstup prázdný (třeba „Hotovo, bez výstupu“).
 
 ## Hlasový hovor
