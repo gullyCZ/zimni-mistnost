@@ -12,15 +12,15 @@ const M=kamna(env),OH=M.userData.ohen;S.add(M);
 /* oheň: běží jen když hoří a stránka je vidět, stíny se přepočítají jen po posunutí dílu */
 R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
 {const z=new THREE.Mesh(new THREE.PlaneGeometry(4,4),OH.zem);z.rotation.x=-Math.PI/2;z.position.y=.001;S.add(z)}
-const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;let smy=0;OH.cas(3);
-function hor(t){smy=0;if(!OH.hori()||document.hidden)return;OH.cas(t/1000);R.render(S,K);if(!klid)smy=requestAnimationFrame(hor)}
+const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;let smy=0;OH.cas(3,R);
+function hor(t){smy=0;if(!OH.hori()||document.hidden)return;OH.cas(t/1000,R);R.render(S,K);if(!klid)smy=requestAnimationFrame(hor)}
 const zapal=()=>{if(!smy&&OH.hori()&&!document.hidden)smy=requestAnimationFrame(hor)};document.addEventListener('visibilitychange',zapal);
 {const z=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.ShadowMaterial({opacity:.3}));z.rotation.x=-Math.PI/2;z.position.y=-.0005;z.receiveShadow=true;S.add(z);
  const k=document.createElement('canvas');k.width=k.height=256;const q=k.getContext('2d');q.filter='blur(16px)';q.fillStyle='rgba(0,0,0,.6)';q.fillRect(48,48,160,160);const o=new THREE.Mesh(new THREE.PlaneGeometry(.72,.62),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(k),transparent:true,depthWrite:false}));o.rotation.x=-Math.PI/2;o.position.set(0,.0004,.195);S.add(o)}
 const PO={sikmo:[[1.32,.92,2.33],[0,.475,.2]],predek:[[0,.6,2.75],[0,.485,.2]],shora:[[1.25,2.1,2.1],[0,.5,.2]],zbok:[[2.7,.7,.2],[0,.485,.2]],zezadu:[[-1.5,1.1,-2.3],[0,.47,.2]],blizko:[[.42,.75,1.45],[0,.5,.38]]};
 function pohled(n){const[a,b]=PO[n],k=K.aspect<1?1.12:1,t=new THREE.Vector3(...b);K.up.set(0,1,0);K.position.set(...a).sub(t).multiplyScalar(k).add(t);O.target.copy(t);O.update();kresli()}
 /* otevírání je plynulé, posuvník i tlačítko */
-for(const[id,f]of[['dv',M.userData.dvirka],['po',M.userData.popelnik]]){const r=$('#'+id),o=$('#'+id+'o');r.addEventListener('input',()=>{f(+r.value);OH.cas(performance.now()/1000);R.shadowMap.needsUpdate=true;o.textContent=r.value+(id==='dv'?'°':' cm');kresli()})}
+for(const[id,f]of[['dv',M.userData.dvirka],['po',M.userData.popelnik]]){const r=$('#'+id),o=$('#'+id+'o');r.addEventListener('input',()=>{f(+r.value);OH.cas(performance.now()/1000,R);R.shadowMap.needsUpdate=true;o.textContent=r.value+(id==='dv'?'°':' cm');kresli()})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)pohled(b.dataset.p);if(b.id==='oh'){const v=!OH.hori();OH.zapni(v);b.setAttribute('aria-pressed',v);R.shadowMap.needsUpdate=true;kresli();zapal()}if(b.id==='dr'){const v=b.getAttribute('aria-pressed')!=='true';M.userData.drevo(v);b.setAttribute('aria-pressed',v);R.shadowMap.needsUpdate=true;kresli()}});
 new ResizeObserver(()=>{const W=c.clientWidth,H=c.clientHeight;if(W&&H){R.setSize(W,H,false);K.aspect=W/H;K.updateProjectionMatrix();R.render(S,K)}}).observe(c);
 pohled('sikmo');zapal();window.__t={K,O,pohled,M,kresli,S,THREE,R};
