@@ -9,7 +9,7 @@ with P() as p:
     g.click('text=Židle >> nth=0');print('sbaleno klikem',V())
     B=lambda x,y,z:g.evaluate(f'__t.bod({x},{y},{z})')
     def K(n,x,y,z):q=B(x,y,z);g.mouse.click(*q);g.wait_for_timeout(700);print('klik',n,V(),'svetlo/zidle',g.evaluate('__t.vyber()'),'scroll',g.evaluate('Math.round(scrollY)'))
-    K('stul',.9,1.8,.80);K('lavice',.05,2.5,.8);K('zidle 1',1.50,1.28,.9);K('svetlo 3',2.64,1.55,2.05);K('postava',2.0,2.0,1.3);K('strop',1.0,2.5,2.30);K('zed',1.4,4.03,1.3)
+    K('stul',.9,1.8,.80);K('lavice',.05,2.5,.8);K('zidle 1',1.50,1.28,.9);K('svetlo 4',2.64,1.09,2.05);K('postava',2.0,2.0,1.3);K('strop',1.0,2.5,2.30);K('zed',1.4,4.03,1.3)
     g.fill('#hledej','strop');K('stul pri hledani',.9,1.8,.80);print('pole',repr(g.input_value('#hledej')));g.screenshot(path='web/v2.png')
     k=lambda:[round(x,3) for x in g.evaluate('__t.K.position.toArray()')];k0=k();g.evaluate('scrollTo(0,0)');g.wait_for_timeout(300);g.mouse.move(900,300);g.mouse.down();g.mouse.move(1000,340,steps=5);g.mouse.up();k1=k();g.click('#reset');print('reset: kamera zustala',k()==k1,'predtim otoceno',k1!=k0);g.click('[data-p=celek]');print('cela mistnost: pohled vracen',k()==k0)
     R=lambda:g.evaluate("(()=>{const c=document.querySelector('#p');return [c.clientWidth,c.clientHeight,!!document.fullscreenElement,document.querySelector('.s').classList.contains('plna')]})()")

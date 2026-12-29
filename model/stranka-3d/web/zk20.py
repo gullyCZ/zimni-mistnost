@@ -13,7 +13,7 @@ with P() as p:
         for k in g.query_selector_all('.res'):k.click()
     j('__t.stul','{x:0}');j('__t.stul','{x:204}');zpet()
     j('__t.stul','{od:0}');zpet();j('__t.stul','{od:160}');zpet()
-    j('__t.lampy[0]','{od:385}');j('__t.lampy[1]','{od:15}');zpet();j('__t.lampy[2]','{od:385}');j('__t.lampy[3]','{top:165}');zpet()
+    j('__t.lampy[0]','{od:385}');j('__t.lampy[1]','{od:15}');zpet();j('__t.lampy[3]','{od:385}');j('__t.lampy[5]','{top:165}');zpet()
     j('__t.stolek','{x:0}');j('__t.stolek','{y:0}');zpet();j('__t.lavice','{od:0}');zpet()
     j('__t.sud','{x:0,y:344}');j('__t.sud','{x:220,y:0}');j('__t.sud','{x:0,y:200}');zpet()
     j('__t.zidle[0]','{y:300}');j('__t.zidle[0]','{y:0}');j('__t.zidle[0]','{ven:0}');zpet();j('__t.zidle[1]','{ven:0}');j('__t.zidle[1]','{ven:60}');zpet()
