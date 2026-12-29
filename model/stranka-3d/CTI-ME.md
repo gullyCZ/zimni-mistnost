@@ -5,7 +5,7 @@ Hotová stránka je `mistnost-svetla.html`, stačí ji otevřít v prohlížeči
 ```
 cd web && npm ci && cd ..
 python3 web/build.py        # web/main.js + data.js + chlap.js -> mistnost-svetla.html
-python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk29
+python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk30
 ```
 ## Co je co
 - `web/main.js` stránka: pole `lampy` (poloha, výška, baňka, žárovka), `clovek` (postava), `strop`
@@ -25,7 +25,8 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk2
 - Zadní zeď: texturu `model/textury-schvalene/zed-zadni.jpg` vyrobil `model/skripty/zadni-zed.py`, zatím je bez dveří
 - Kamera je v `web/main.js` (`hlidej`, `popojed`, `volno`): kolečko jede tam, kam se kamera dívá, a zastaví se 10 cm před vším, co je vidět
 - Barva desek na stropě je v `deskyB`, každý druh má svou, bez barvy je přesně podle textury
-- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů, `zk23` odpojení naražeče od sudu, `zk24` větrací mřížka a srovnání pohledu, `zk25` tři světla na každé zdi, `zk26` sekce panelu, společná barva dřeva a kapátko, `zk27` kamera uvnitř místnosti a záběr, `zk28` kamna, pilíř a zadní zeď, `zk29` kolečko a kamera u předmětů. `zk26` až `zk29` běží bez vykreslování a na konci udělají přes `web/obrazek.py` jeden kontrolní obrázek ve 4K. `zk3` je starší, z doby před sbalovacím panelem.
+- Uložení pohledu do obrázku PNG je v `web/main.js` (`foto`, `vyfot`): obrázek se skládá z dílů velkých jako plátno, kvalita je 2x, 4x nebo 8x. Nejvyšší bezpečnou nabídne stránka sama (`bezpecne`), co prohlížeč nezvládne, je zašedlé (`unese`)
+- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů, `zk23` odpojení naražeče od sudu, `zk24` větrací mřížka a srovnání pohledu, `zk25` tři světla na každé zdi, `zk26` sekce panelu, společná barva dřeva a kapátko, `zk27` kamera uvnitř místnosti a záběr, `zk28` kamna, pilíř a zadní zeď, `zk29` kolečko a kamera u předmětů, `zk30` uložení pohledu do obrázku (potřebuje `numpy` a `Pillow`). `zk26` až `zk29` běží bez vykreslování a na konci udělají přes `web/obrazek.py` jeden kontrolní obrázek ve 4K, `zk30` ho uloží přímo novým tlačítkem. `zk3` je starší, z doby před sbalovacím panelem.
 - Samostatné modely s odkazy a technickými listy jsou ve složce `3d-modely` v kořeni repozitáře
 - `nahledy/` schválený náhled lampy, schéma kabelů, postava pod světlem
 
