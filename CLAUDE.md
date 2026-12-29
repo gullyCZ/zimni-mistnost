@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 7 (29. 12. 2026)
+Verze instrukcí: 8 (29. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -10,7 +10,7 @@ Verze instrukcí: 7 (29. 12. 2026)
 - Postup je vždy: návrh, moje schválení, implementace. Implementuj až na můj pokyn.
 - Každý nový prvek mi ukaž nejdřív samostatně. Do modelu ho vlož, až ho schválím.
 
-## Podklady
+## Práce s GitHubem
 - Prototyp a zdroje jsou v repozitáři https://github.com/gullyCZ/zimni-mistnost. Je veřejný, nepatří do něj adresa, hesla ani soukromé fotky.
 - Na GitHub nezapisuj bez mého souhlasu.
 - Výjimka: po každé změně těchto instrukcí nahraj automaticky jejich aktuální verzi na GitHub do souboru `CLAUDE.md` jako pull request. Na souhlas se u toho neptej.
@@ -18,6 +18,9 @@ Verze instrukcí: 7 (29. 12. 2026)
 - Mělký klon nenastavuj jako pracovní složku chatu, jinak ho nepůjde smazat.
 - Po založení každého pull requestu zkontroluj, že je v něm přesně to, co tam má být, a výsledek mi řekni.
 - Pull requesty slučuju já. Jakmile ti řeknu, že je sloučený, skutečně zkontroluj na GitHubu, že je ve větvi, do které se slučoval, všechno, co tam má být, a výsledek mi řekni.
+- Úkoly jsou v issues na GitHubu.
+- Úkol, na kterém právě pracujeme, označ štítkem `rozpracované`. Na souhlas se u toho neptej.
+- Když řeknu, že je úkol hotový, odškrtni v něm splněné body, zapiš výsledek (třeba míry), sundej štítek a úkol zavři.
 
 ## Rozměry
 - Rozměry v prototypu jsou odhad. Kabely, nákupy a finální pozice řeš až podle skutečných měr a odhady vždy označ.
@@ -33,3 +36,6 @@ Verze instrukcí: 7 (29. 12. 2026)
 ## Výstupy
 - Plánky dělej jednoduché, schematické a srozumitelné, na jednu černobílou A4.
 - Piš česky, stručně a tykej mi.
+
+## Hlasový hovor
+- Neumlčuj se, dokud neřeknu slovo „ticho“ nebo nějakou jeho formu (třeba „buď zticha“).
