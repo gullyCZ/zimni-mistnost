@@ -42,6 +42,7 @@ Verze instrukcí: 11 (29. 12. 2026)
 ## Výstupy
 - Plánky dělej jednoduché, schematické a srozumitelné, na jednu černobílou A4.
 - Piš česky, stručně a tykej mi.
+- Každý příkaz pro PowerShell si musí sám správně nastavit cesty, aby šel zkopírovat a spustit z jakékoli složky.
 
 ## Hlasový hovor
 - Neumlčuj se, dokud neřeknu slovo „ticho“ nebo nějakou jeho formu (třeba „buď zticha“).
