@@ -13,7 +13,7 @@ with P() as p:
     obr=[]
     def zk(n,q,dx,dy):
         g.mouse.move(*q);g.wait_for_timeout(350);d=druh();obr.append((n,R()));a=g.evaluate(ST);k=K();g.mouse.down();g.mouse.move(q[0]+dx,q[1]+dy,steps=8);g.wait_for_timeout(100);g.mouse.up();g.wait_for_timeout(150);z=g.evaluate(ST);print(f'{n}: kurzor {d} | tah {dx},{dy} ->',{i:(a[i],z[i]) for i in a if a[i]!=z[i]},'pohled',k!=K())
-        for r in('svetla','postava','lavice','stul','zidle','stolek','vycep','sud'):g.click(f'.k[data-id={r}] .res')
+        for r in('postava','svetla','lavice','stul','zidle','stolek','vycep','sud'):g.click(f'.k[data-id={r}] .res')
         g.evaluate('__t.celek()')
         g.evaluate(f"__t.vid(__t.clovek,{'false' if skryj else 'true'})")
         g.wait_for_timeout(250)

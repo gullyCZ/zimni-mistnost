@@ -1,7 +1,7 @@
 # Krbová kamna BLIST B10 EKO
 ![Krbová kamna](nahled.png)
 
-- **Stav:** Schválená, ve 3D stránce zatím nejsou. Skutečná kamna jsou koupená.
+- **Stav:** Schválená, jsou ve 3D stránce. Skutečná kamna jsou koupená.
 - **Rozměry (cm):** šířka 46,5, výška 97, hloubka 39, trubka 12 (podle obchodu, návod uvádí přípojku na komín 118 mm). Dvířka, sklo, klika, popelník, oblouk se štěrbinami a hrdlo jsou odměřené z fotek výrobku. Zadní strana a vnitřek jsou odhad.
 - **Hrdlo na trubku:** Míří nahoru, střed je 12 cm od zadní strany a konec 81 cm nad zemí (odhad z fotek).
 - **Vzhled:** Antracit, bez značky výrobce. Dvířka jdou otevřít a popelník vysunout.

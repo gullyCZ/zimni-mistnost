@@ -4407,7 +4407,8 @@ float ohP(vec3 P,vec3 F){
  if(P.z<368.)return abs(P.x)<218.&&P.y>408.&&P.y<708.?1.:0.;
  vec3 c=mix(P,F,(369.-P.z)/(F.z-P.z));float m=ohB(c.xy,vec4(-141.,462.,141.,644.),4.);
  vec3 p=(uDi*vec4(P,1.)).xyz,f=(uDi*vec4(F,1.)).xyz;
- if((p.z-399.)*(f.z-399.)<0.){c=mix(p,f,(399.-p.z)/(f.z-p.z));m*=1.-ohB(c.xy,vec4(-149.,412.,149.,676.),2.)*(1.-.8*ohB(c.xy,vec4(-87.,470.,87.,620.),3.));}
+ /* rovina uprost\u0159ed plechu dv\xED\u0159ek: p\u0159esn\u011B v jejich l\xEDci (399) rozhodovalo zaokrouhlen\xED a na dv\xED\u0159k\xE1ch byla m\u0159\xED\u017Eka */
+ if((p.z-397.75)*(f.z-397.75)<0.){c=mix(p,f,(397.75-p.z)/(f.z-p.z));m*=1.-ohB(c.xy,vec4(-149.,412.,149.,676.),2.)*(1.-.8*ohB(c.xy,vec4(-87.,470.,87.,620.),3.));}
  return m;}
 vec3 ohZ(vec3 P,vec3 N){vec3 s=vec3(0.);
  for(int i=0;i<3;i++){vec3 F=i==0?vec3(-62.,515.,215.):i==1?vec3(4.,560.,170.):vec3(66.,505.,205.);float k=i==0?uM.x:i==1?uM.y:uM.z;

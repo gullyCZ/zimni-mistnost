@@ -34,3 +34,7 @@ export const dorovnej=t=>{for(const x of t)x.srovnej();svet.propagateModifiedBod
 export function zasah(T,p,s){let naj=null,d0=1e9;const ray=new RAPIER.Ray({x:p[0]*CM,y:p[1]*CM,z:p[2]*CM},{x:s[0],y:s[1],z:s[2]});
  const kvadr=o=>{let a=0,b=d0;for(let j=0;j<3;j++){if(Math.abs(s[j])<1e-9){if(p[j]<o[j]||p[j]>o[j+3])return false;continue}let u=(o[j]-p[j])/s[j],v=(o[j+3]-p[j])/s[j];if(u>v)[u,v]=[v,u];a=Math.max(a,u);b=Math.min(b,v)}return a<=b};
  for(const t of T){if(!t.videt()||!kvadr(t.o))continue;for(const k of t.k){if(!t.plati(k.v)||!kvadr(k.o))continue;const h=k.c.castRay(ray,20,true);if(h>=0&&h/CM<d0){d0=h/CM;naj=t}}}return naj?[naj,d0]:null}
+/* nejmenší vzdálenost bodu od viditelných těles; p a výsledek v cm, uvnitř tělesa je záporná; n = směr ven. Co je dál než max, se nepočítá přesně */
+export function odstup(T,p,max=30){let d0=max,n=null;const b={x:p[0]*CM,y:p[1]*CM,z:p[2]*CM};
+ const kv=o=>{let s=0;for(let j=0;j<3;j++){const q=Math.max(o[j]-p[j],0,p[j]-o[j+3]);s+=q*q}return Math.sqrt(s)};
+ for(const t of T){if(!t.videt()||kv(t.o)>=d0)continue;for(const k of t.k){if(!t.plati(k.v)||kv(k.o)>=d0)continue;const q=k.c.projectPoint(b,false);if(!q)continue;const v=[q.point.x-b.x,q.point.y-b.y,q.point.z-b.z],l=Math.hypot(...v)/CM,d=q.isInside?-l:l;if(d<d0){d0=d;const s=(q.isInside?1:-1)/Math.max(l*CM,1e-9);n=l>1e-6?v.map(x=>x*s):null}}}return{d:d0,n}}
