@@ -10,13 +10,13 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Výčep Lindr Pygmy](vycep/) | Schválený, ve 3D stránce stojí na stolku |
 | [Sud 50 litrů](sud/) | Schválený, je ve 3D stránce |
 | [Naražeč](narazec/) | Schválený, ve 3D stránce sedí na sudu, po vytažení sudu visí pod stolkem |
-| [Nástěnné světlo Oslo 8271](svetlo-oslo-8271/) | Schválené, ve 3D stránce jsou čtyři |
+| [Nástěnné světlo Oslo 8271](svetlo-oslo-8271/) | Schválené, ve 3D stránce jich je šest |
 | [Rozvodná krabice](krabice/) | Schválená, ve 3D stránce zatím není |
 | [Vypínač](vypinac/) | Schválený, ve 3D stránce zatím není |
 | [Zásuvka](zasuvka/) | Schválená, ve 3D stránce zatím není |
 | [Větrací mřížka](mrizka/) | Schválená, ve 3D stránce je na čelní stěně |
-| [Krbová kamna BLIST B10 EKO](kamna/) | Schválená, ve 3D stránce zatím nejsou |
-| [Pilíř s trubkou](pilir/) | Schválený, ve 3D stránce zatím není |
+| [Krbová kamna BLIST B10 EKO](kamna/) | Schválená, jsou ve 3D stránce |
+| [Pilíř s trubkou](pilir/) | Schválený, je ve 3D stránce |
 
 - Celá místnost je v `model/stranka-3d/mistnost-svetla.html`, po stažení ji otevři v prohlížeči.
 - Nový prvek dostane vlastní složku stejně jako tyhle, až bude schválený.

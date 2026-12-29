@@ -1,7 +1,7 @@
 # Cihlový pilíř s trubkou
 ![Pilíř s trubkou a kamny](nahled.png)
 
-- **Stav:** Schválený, ve 3D stránce zatím není. Pilíř se teprve bude stavět.
+- **Stav:** Schválený, je ve 3D stránce. Pilíř se teprve bude stavět.
 - **Pilíř (cm):** 50 podél pravé zdi od zadní zdi (změřeno na dnešním pilíři), 37 od pravé zdi do místnosti (dopočet: stěna lícuje s levou hranou trámu T4, 243 od levé zdi). Líc s trámem má přednost před naměřenými 41.
 - **Cihly:** Stejný vzhled, rozměr i odstín jako schválené zdi, vazba jde přes roh.
 - **Trám T4:** Vchází nahoře do pilíře. Spodek je 218 nad novou dlažbou, v modelu je jen kus.

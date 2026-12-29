@@ -7,7 +7,7 @@ with P() as p:
     Z=lambda i:(g.click(f'.k[data-id={i}] .zap'),g.wait_for_timeout(250))
     print('zacatek',V());g.screenshot(path='web/w1.png')
     g.evaluate("__t.lampy[1].videt=false;__t.zidle[2].videt=false;__t.tramy[0].videt=false;__t.vse()");print('neco skryto',V())
-    ids=['svetla','postava','lavice','stul','zidle','sud','strop']
+    ids=['postava','svetla','lavice','stul','zidle','sud','strop']
     for i in ids:Z(i)
     print('vse vypnuto',V());print('sbalene',g.evaluate("[...document.querySelectorAll('.telo')].map(t=>+t.hidden).join('')"));g.screenshot(path='web/w2.png')
     for i in ids:Z(i)
