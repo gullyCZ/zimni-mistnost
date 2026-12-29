@@ -4,7 +4,7 @@ import os
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
     g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_timeout(12000);C=lambda:g.evaluate("document.querySelector('#p').style.cursor.slice(0,24)");U=lambda:g.evaluate('__t.vycep.uhel')
-    print('postava',g.evaluate('[__t.clovek.x,__t.clovek.y,__t.opora()]'));g.locator('#p').screenshot(path='web/w1.png')
+    print('postava',g.evaluate('[__t.clovek.x,__t.clovek.y]'));g.locator('#p').screenshot(path='web/w1.png')
     q=g.evaluate('__t.bod(2.40,3.53,1.16)');k0=g.evaluate('__t.K.position.toArray()');g.mouse.move(400,500);g.wait_for_timeout(300);print('kurzor jinde',repr(C()));g.mouse.move(*q);g.wait_for_timeout(400);print('kurzor na vycepu',C())
     for d in(40,300,-400):
         g.mouse.move(*q);g.mouse.down();g.mouse.move(q[0]+d,q[1],steps=6);print('tah',d,'uhel',U(),'kurzor',C());g.mouse.up();g.wait_for_timeout(200)
