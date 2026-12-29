@@ -6,7 +6,7 @@ with P() as p:
     V=lambda:g.evaluate("[...document.querySelectorAll('#panel .k')].filter(k=>!k.hidden).map(k=>k.querySelector('.hl').textContent+(k.querySelector('.telo').hidden?'':' +'))")
     print('start',V());g.mouse.move(700,400);g.wait_for_timeout(300);g.screenshot(path='web/v1.png')
     for t in('žid','zid','své','sve','st','nabytek','xyz',''):g.fill('#hledej',t);print(repr(t),V(),'nic' if g.is_visible('#nic') else '')
-    g.click('text=Židle >> nth=0');print('sbaleno klikem',V())
+    g.click('.k[data-id=zidle] .hl');print('sbaleno klikem',V())
     B=lambda x,y,z:g.evaluate(f'__t.bod({x},{y},{z})')
     def K(n,x,y,z):q=B(x,y,z);g.mouse.click(*q);g.wait_for_timeout(700);print('klik',n,V(),'svetlo/zidle',g.evaluate('__t.vyber()'),'scroll',g.evaluate('Math.round(scrollY)'))
     K('stul',.9,1.8,.80);K('lavice',.05,2.5,.8);K('zidle 1',1.50,1.28,.9);K('svetlo 4',2.64,1.09,2.05);K('postava',2.0,2.0,1.3);K('strop',1.0,2.5,2.30);K('zed',1.4,4.03,1.3)
