@@ -23,10 +23,11 @@ export function kamna(env){
  const SRO=mat({color:0xc9c9c6,roughness:.32,metalness:1});SRO.name='sroub';
  const SNU=mat({color:0x4a4540,roughness:1,metalness:0});SNU.name='snura';
  const LIT=mat({color:0x2a2a2b,roughness:.8,metalness:.4,envMapIntensity:.6});LIT.name='litina';
- /* začouzené sklo: okraje a rohy hnědočerné, uprostřed jen slabý závoj a svislé šmouhy */
+ /* začouzené sklo: okraje a rohy hnědočerné, uprostřed jen slabý závoj a svislé šmouhy, dole tmavý pás */
  const kour=(()=>{const W=384,H=336,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),d=q.createImageData(W,H),g=(w,h)=>{const a=Array.from({length:(w+1)*(h+1)},nah);return(x,y)=>{x*=w;y*=h;const i=Math.min(w-1,x|0),j=Math.min(h-1,y|0),S=t=>t*t*(3-2*t),u=S(x-i),v=S(y-j),k=j*(w+1)+i;return(a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+w+1]*(1-u)+a[k+w+2]*u)*v}},n1=g(6,5),n2=g(17,14),n3=g(52,44),sm=g(46,3);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x/W,Y=y/H,n=n1(X,Y)*.55+n2(X,Y)*.3+n3(X,Y)*.15,ex=Math.min(X,1-X)-.045,ey=Math.min(Y,1-Y)-.05,o=1/(1+Math.exp((Math.min(ex*1.05,ey*.95)+ex*ey*2.2-.035-(n-.5)*.17)*34)),r=Math.exp(-(ex*ex*1.2+ey*ey)*42)*(Y>.5?.5:.32);
-   const a=.13+.12*n+.07*(sm(X,Y)-.5)+.68*o+r*.5,i=(y*W+x)*4,t=Math.max(0,1-a*1.1);d.data.set([20+52*t,14+34*t,9+18*t,255*Math.min(.93,Math.max(.08,a))],i)}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x/W,Y=y/H,n=n1(X,Y)*.55+n2(X,Y)*.3+n3(X,Y)*.15,ex=Math.min(X,1-X)-.045,ey=Math.min(Y,1-Y)-.05,o=1/(1+Math.exp((Math.min(ex*1.05,ey*.95)+ex*ey*2.2-.05-(n-.5)*.19)*30)),r=Math.exp(-(ex*ex*1.2+ey*ey)*42)*(Y>.5?.5:.32);
+   /* dole u žhavých uhlíků je sklo zakouřené nejvíc: nerovný tmavý pás, který se nahoru ztrácí */
+   const v=1-Y-.054,z=Math.exp(-Math.max(0,v)/(.06+.12*n2(X*.8,.3)+.05*n1(X,.7)))*(.72+.5*n),a=.17+.14*n+.10*(sm(X,Y)-.5)+.74*o+r*.55+.62*z*(1-.3*o),i=(y*W+x)*4,t=Math.max(0,1-a*1.1);d.data.set([15+50*t,10+31*t,6+15*t,255*Math.min(.97,Math.max(.1,a))],i)}
   q.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
  const SKL=mat({color:0xffffff,map:kour,roughness:.38,metalness:0,transparent:true,envMapIntensity:.45,depthWrite:false});SKL.name='sklo';
  /* ---------- pomůcky ---------- */
@@ -56,7 +57,7 @@ export function kamna(env){
  /* ---------- topeniště ---------- */
  const z0=19,z1=ZD-4,y0=440,y1=690;
  kv(-B+3,B-3,y0-30,y0-26,z0-8,z1,CER,'dno-pece');
- {const w=380/3;for(let i=0;i<3;i++)kv(i?-190+i*w+.4:-215,i<2?-190+(i+1)*w-.4:215,y0,y1,z0-8,z0+17,SAM,'samot-zada',G,1.2)}
+ {const w=380/3;for(let i=0;i<3;i++)kv(i?-190+i*w+.04:-215,i<2?-190+(i+1)*w-.04:215,y0,y1,z0-8,z0+17,SAM,'samot-zada',G,1.2)}
  for(const S of[-1,1])for(let i=0;i<2;i++){const l=(z1-z0-17)/2,a=z0+17+i*l;kv(Math.min(S*190,S*215),Math.max(S*190,S*215),y0,y1,a+.4,a+l-.4,SAM,'samot-bok',G,1.2)}
  for(const[a,b,c,d]of[[-215,-95,z0-8,z1],[95,215,z0-8,z1],[-95,95,z0-8,z0+85],[-95,95,z1-85,z1]])kv(a+.4,b-.4,y0-25,y0,c+.4,d-.4,SAM,'samot-dno',G,1.2);
  for(let i=0;i<11;i++)kv(-91+i*16.6,-81+i*16.6+4,y0-14,y0-3,z0+86,z1-86,LIT,'rost',G,1);
@@ -108,7 +109,7 @@ export function kamna(env){
   val(5,5,LAK,'regulace-cep',PO,-6,321,f+4,'z',6);for(const x of[-37,25])val(3.2,5,LAK,'regulace-doraz',PO,x,321,f+2,'z',16);
   {const y=288,z=f+31,c=new THREE.CurvePath(),A=V(-72,y,f),A1=V(-72,y,z-9),A2=V(-63,y,z),B2=V(43,y,z),B1=V(52,y,z-9),E=V(52,y,f);c.add(new THREE.LineCurve3(A,A1));c.add(new THREE.QuadraticBezierCurve3(A1,V(-72,y,z),A2));c.add(new THREE.LineCurve3(A2,B2));c.add(new THREE.QuadraticBezierCurve3(B2,V(52,y,z),B1));c.add(new THREE.LineCurve3(B1,E));add(new THREE.TubeGeometry(c,120,4.5,14),LAK,'madlo',PO)}
   kv(-103,103,276,278,45,f-20,CER,'zasuvka-dno',PO);kv(-103,103,278,338,45,47,CER,'zasuvka-zada',PO);kv(-103,103,278,338,f-24,f-22,CER,'zasuvka-predek',PO);for(const S of[-1,1])kv(S<0?-105:103,S<0?-103:105,276,338,45,f-22,CER,'zasuvka-bok',PO)}
- const OH=ohen(G,DVZ);for(const m of[LAT,CER,LIT,SNU])OH.zare(m);OH.zare(LAK,1,'saLak');OH.zare(SAM,1.5,'saSam');
+ const OH=ohen(G,DVZ);for(const m of[LAT,CER,LIT,SNU])OH.zare(m);OH.zare(LAK,1,'saLak');OH.zare(SAM,1.6,'saSam');
  G.traverse(o=>{if(o.name==='sklo')o.renderOrder=2});
  const DR=drevo(env,366);G.add(DR);
  G.userData={ohen:OH,drevo:v=>{DR.visible=v},dvirka:u=>{DV.rotation.y=-u*PI/180},popelnik:d=>{PO.position.z=d*10},lak:LAK};

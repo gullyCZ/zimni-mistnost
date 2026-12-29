@@ -16,8 +16,10 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Zásuvka](zasuvka/) | Schválená, ve 3D stránce zatím není |
 | [Větrací mřížka](mrizka/) | Schválená, ve 3D stránce je na čelní stěně |
 | [Krbová kamna BLIST B10 EKO](kamna/) | Schválená, ve 3D stránce zatím nejsou |
+| [Pilíř s trubkou](pilir/) | Schválený, ve 3D stránce zatím není |
 
 - Celá místnost je v `model/stranka-3d/mistnost-svetla.html`, po stažení ji otevři v prohlížeči.
 - Nový prvek dostane vlastní složku stejně jako tyhle, až bude schválený.
 - Fotky a obrázky z obchodů sem nepatří, stačí odkaz.
 - Soubory `.glb` vyrobil `export/export.js` a `export/export.py` ze stejných dat, jaká používá stránka. Před spuštěním k nim zkopíruj `lavice.js`, `stul.js`, `zidle.js`, `stolek.js`, `vycep.js`, `sud.js` a `narazec.js` z `model/stranka-3d/web`, pak `npm install`, `npx esbuild export.js --bundle --outfile=out.js` a prázdnou stránku `i.html`, která načte `out.js`.
+- Soubory `.glb` kamen a pilíře vyrobil jejich vlastní `zdroj/export.js`, potom je zmenšil `export/zmensi.py`.
