@@ -14,7 +14,7 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Rozvodná krabice](krabice/) | Schválená, ve 3D stránce zatím není |
 | [Vypínač](vypinac/) | Schválený, ve 3D stránce zatím není |
 | [Zásuvka](zasuvka/) | Schválená, ve 3D stránce zatím není |
-| [Větrací mřížka](mrizka/) | Schválená, ve 3D stránce zatím není |
+| [Větrací mřížka](mrizka/) | Schválená, ve 3D stránce je na čelní stěně |
 
 - Celá místnost je v `model/stranka-3d/mistnost-svetla.html`, po stažení ji otevři v prohlížeči.
 - Nový prvek dostane vlastní složku stejně jako tyhle, až bude schválený.

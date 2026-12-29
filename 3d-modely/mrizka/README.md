@@ -1,10 +1,10 @@
 # Větrací mřížka HACO NVM 300 x 300 K
 ![Větrací mřížka](nahled.png)
 
-- **Stav:** Schválená, ve 3D stránce zatím není. Koupená není.
+- **Stav:** Schválená, je ve 3D stránce. Koupená není.
 - **Rozměry (cm):** 30,5 x 30,5 x 0,7 (podle technického listu). Počet, poloha a tvar lamel, žebro, prolis a dírky jsou odměřené z fotky výrobku, rozdělení hloubky a tloušťka plechu jsou odhad.
 - **Vzhled:** Kartáčovaný nerez, dva sloupce po 24 lamelách, uprostřed svislé žebro, v rozích čtyři dírky na vruty. Bez značky výrobce a bez vrutů.
-- **Umístění:** Na čelní stěně, posouvat půjde jen po ní, nahoru, dolů i do stran. Nejníž smí být spodním okrajem v polovině výšky stěny, tedy asi 113 cm nad novou dlažbou.
+- **Umístění:** Na čelní stěně, výchozí místo je levým okrajem 240 cm od levé zdi a spodkem 170 cm nad dlažbou. Posouvat jde jen po čelní stěně, nahoru, dolů i do stran. Nejníž smí být spodním okrajem v polovině výšky stěny, tedy asi 113 cm nad novou dlažbou.
 - **Otvor ve zdi:** Zatím není, udělá se až podle mřížky. Musí být menší než mřížka.
 
 ## Parametry podle výrobce
