@@ -22,6 +22,7 @@ with P() as p:
     g.fill('#hledej','')
     for i,q in enumerate(V0):
         if i in(2,):g.evaluate('__t.vid(__t.clovek,false)')
+        lx=.16 if q[1]=='leva' else 2.64;g.evaluate(f'__t.postav([1.4,{max(.2,q[2]/100-1.1)},1.6],[{lx},{q[2]/100},1.95])');g.wait_for_timeout(150)
         x,y=g.evaluate(f"__t.bod({.16 if q[1]=='leva' else 2.80-.16+.04*q[2]/402},{q[2]/100},2.0)");g.mouse.click(x,y);g.wait_for_timeout(300);v=g.evaluate('__t.vyber()[0]');ok(f'klik v místnosti na světlo {i+1} (vybráno {v})',v==i+1)
     g.evaluate("for(const l of __t.lampy){l.od-=10;l.top=200;l.videt=false}__t.vse()");g.click('.k[data-id=svetla] .res');ok('reset vrátí všech šest',L()==V0)
     print('narazi do souseda:',g.evaluate("__t.jed(__t.lampy[3],{od:385})"),L()[3][2]);ok('světlo se zastaví o sousední',L()[3][2]<226-20);g.click('.k[data-id=svetla] .res')

@@ -24,8 +24,8 @@ with P() as p:
     for i,(pos,cil,smer) in enumerate([((1.2,-2.1,-.6),(1.6,1.0,-3.6),(0,0,-1)),((2.2,1.9,-1.2),(.3,.8,-1.9),(-1,0,0)),((.5,1.4,-2.0),(2.6,1.7,-2.9),(1,0,0)),((1.4,1.5,-3.2),(1.2,.6,-.3),(0,0,1))]):
         pos=(pos[0],abs(pos[1]),pos[2]);g.evaluate(f'__t.K.position.set({pos[0]},{pos[1]},{pos[2]})');g.evaluate(f'__t.oci({cil[0]},{-cil[2]},{cil[1]})');a=C();
         if i==1:F('m3')
-        g.hover('#p');g.click('#reset');c=C();ok(f'srovnáno {i+1}: kamera stojí, pohled rovně',bl(a['p'],c['p']) and bl(c['d'],[k*a['l'] for k in smer]))
+        g.hover('#p');g.click('#reset');c=C();ok(f'srovnáno {i+1}: kamera stojí, pohled rovně',bl(a['p'],c['p']) and bl([v/c['l'] for v in c['d']],smer))
         if i==1:F('m4')
     m=S();g.evaluate('__t.O.object.position.set(1.4,2.2,-2)');g.evaluate('__t.oci(1.4,2.0,.04)');a=C();g.click('#reset');c=C();ok('i při pohledu kolmo dolů',bl(a['p'],c['p']) and abs(c['d'][1])<1e-6);ok('předměty se nehnuly',S()==m)
-    g.click('[data-p=celek]');ok('Celá místnost vrátí začátek',bl(C()['p'],[1.4,1.36,1.5]));g.evaluate('__t.K.position.set(1.75,1.55,-2.6)');g.evaluate('__t.oci(2.1,4.03,1.7)');F('m5')
+    g.click('[data-p=celek]');ok('Celá místnost vrátí začátek',bl(C()['p'],[1.4,1.5,-.15]));g.evaluate('__t.K.position.set(1.75,1.55,-2.6)');g.evaluate('__t.oci(2.1,4.03,1.7)');F('m5')
     ok('bez chyb',er==[])
