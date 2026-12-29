@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 8 (29. 12. 2026)
+Verze instrukcí: 9 (29. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -21,6 +21,7 @@ Verze instrukcí: 8 (29. 12. 2026)
 - Úkoly jsou v issues na GitHubu.
 - Úkol, na kterém právě pracujeme, označ štítkem `rozpracované`. Na souhlas se u toho neptej.
 - Když řeknu, že je úkol hotový, odškrtni v něm splněné body, zapiš výsledek (třeba míry), sundej štítek a úkol zavři.
+- Po implementaci každého úkolu zvaž, jestli se týká konfigurace prototypu, tedy jestli je potřeba s ním zároveň něco ukládat.
 
 ## Rozměry
 - Rozměry v prototypu jsou odhad. Kabely, nákupy a finální pozice řeš až podle skutečných měr a odhady vždy označ.
