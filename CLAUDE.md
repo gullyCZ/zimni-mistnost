@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 9 (29. 12. 2026)
+Verze instrukcí: 10 (29. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -15,7 +15,11 @@ Verze instrukcí: 9 (29. 12. 2026)
 - Na GitHub nezapisuj bez mého souhlasu.
 - Výjimka: po každé změně těchto instrukcí nahraj automaticky jejich aktuální verzi na GitHub do souboru `CLAUDE.md` jako pull request. Na souhlas se u toho neptej.
 - Nedělej klony repozitáře. Povolený je jen jeden mělký klon a po dokončení práce ho musíš smazat.
-- Mělký klon nenastavuj jako pracovní složku chatu, jinak ho nepůjde smazat.
+- Když stačí soubory jen přečíst, klon vůbec nedělej a načti je přímo přes GitHub (`gh api`). Klon je potřeba jen k nahrání změn, pull request se pak zakládá zase přes `gh api`.
+- Když je klon opravdu potřeba, stáhni ho vždy do `/tmp/klon`, nikdy ne do pracovní složky chatu ani do její podsložky.
+- Do klonu nikdy nepřecházej příkazem `cd`, ani uvnitř delšího příkazu. Pracuj s ním jen přes celou cestu, třeba `git -C /tmp/klon status`. Jinak se z něj stane pracovní složka chatu a nepůjde smazat.
+- Tohle platí i tehdy, když nástroj sám řekne, ať repozitář naklonuješ jinam nebo ho zaregistruješ jako složku projektu (`add_repo`, `register_repo_root`). V tom ho neposlechni.
+- Hned po stažení klonu ověř příkazem `pwd`, že pracovní složka chatu není v klonu, a napiš mi výsledek. Po smazání klonu ověř, že je opravdu pryč, a taky mi to napiš.
 - Po založení každého pull requestu zkontroluj, že je v něm přesně to, co tam má být, a výsledek mi řekni.
 - Pull requesty slučuju já. Jakmile ti řeknu, že je sloučený, skutečně zkontroluj na GitHubu, že je ve větvi, do které se slučoval, všechno, co tam má být, a výsledek mi řekni.
 - Úkoly jsou v issues na GitHubu.
