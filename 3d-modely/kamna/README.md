@@ -1,0 +1,35 @@
+# Krbová kamna BLIST B10 EKO
+![Krbová kamna](nahled.png)
+
+- **Stav:** Schválená, ve 3D stránce zatím nejsou. Skutečná kamna jsou koupená.
+- **Rozměry (cm):** šířka 46,5, výška 97, hloubka 39, trubka 12 (podle obchodu, návod uvádí přípojku na komín 118 mm). Dvířka, sklo, klika, popelník, oblouk se štěrbinami a hrdlo jsou odměřené z fotek výrobku. Zadní strana a vnitřek jsou odhad.
+- **Hrdlo na trubku:** Míří nahoru, střed je 12 cm od zadní strany a konec 81 cm nad zemí (odhad z fotek).
+- **Vzhled:** Antracit, bez značky výrobce. Dvířka jdou otevřít a popelník vysunout.
+- **Oheň:** Jde zapnout a vypnout. Topeniště a sklo jsou začouzené.
+- **Polínka:** Sedm štípaných polen pod popelníkem, jdou skrýt.
+
+## Parametry podle obchodu
+- Výkon 8 kW, regulovatelný od 4 do 10,4 kW
+- Vytápěný prostor 80 až 210 m3
+- Hmotnost 41 kg
+- Palivo dřevo a dřevěné brikety, délka polen 35 cm
+
+## Vzdálenosti podle návodu
+- Od hořlavých věcí 65 cm do stran, 50 cm dozadu a 80 cm dopředu
+- Komín od hořlavých věcí aspoň 40 cm
+- Ve stejné místnosti nemá být ventilátor, který odvádí vzduch ven
+- Umístění a připojení posoudí kominík
+
+## Odkazy na výrobek
+- [EkoFlam](https://www.ekoflam.cz/produkt/krbova-kamna-blist-b10-eko-8-kw-antracit)
+
+## Technické listy a návody
+- [Návod ke kamnům BLIST](navod-blist.pdf)
+- [Tentýž návod na webu](https://pub-6f27b861840f480482bbb98fa843b077.r2.dev/vario/eko/Horkovzdusna_krbova_kamna_blist_CZ_navod.pdf)
+
+## Soubory
+- `kamna.glb` 3D model pro Blender a jiné programy, v metrech, bez ohně a sazí
+- `nahled.html` otáčecí náhled, po stažení ho otevři v prohlížeči
+- `nahled.png` obrázek
+- `navod-blist.pdf` návod ke kamnům
+- `zdroj/` z čeho je model vyrobený
