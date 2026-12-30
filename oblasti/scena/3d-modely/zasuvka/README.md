@@ -8,12 +8,15 @@
 - **Matice:** Je z hnědého bakelitu a je to samostatný díl, jde vyšroubovat a zašroubovat.
 - **Zadní strana:** Plocha u zdi je rovná, boky jsou šikmé. V rozích jsou otvory na přišroubování.
 
+<a id="k3637dd"></a>
 ## Odkazy na výrobek
 - Renovovaný originál, nekupuje se.
 
+<a id="kb02cbe"></a>
 ## Technické listy a návody
 - Zatím nejsou.
 
+<a id="kdc6142"></a>
 ## Soubory
 - `zasuvka.glb` 3D model pro Blender a jiné programy, v metrech
 - `nahled.html` otáčecí náhled s volbou barvy a otevíráním víčka, po stažení ho otevři v prohlížeči

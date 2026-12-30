@@ -7,12 +7,15 @@
 - **Matice:** Je z hnědého bakelitu, o kousek užší než vývodka, a je to samostatný díl, jde vyšroubovat a zašroubovat.
 - **Spodek a vývodka:** Jsou stejné jako u [zásuvky](../zasuvka/) ze stejné řady. Bok je hladký, v rozích jsou v šikmé ploše otvory na přišroubování, vývodka má po stranách svislá žebra.
 
+<a id="k03c306"></a>
 ## Odkazy na výrobek
 - Renovovaný originál, nekupuje se.
 
+<a id="k7596c6"></a>
 ## Technické listy a návody
 - Zatím nejsou.
 
+<a id="k639802"></a>
 ## Soubory
 - `vypinac.glb` 3D model pro Blender a jiné programy, v metrech
 - `nahled.html` otáčecí náhled s volbou barvy, po stažení ho otevři v prohlížeči

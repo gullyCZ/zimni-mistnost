@@ -1,6 +1,7 @@
 # 3D modely
 Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, rozměry, odkazy na výrobek a technické listy.
 
+<a id="tbl-962dad"></a>
 | Model | Stav |
 |---|---|
 | [Lavice k levé zdi](lavice/) | Schválená, je ve 3D stránce |
