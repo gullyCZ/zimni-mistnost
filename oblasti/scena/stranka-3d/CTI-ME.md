@@ -1,12 +1,14 @@
 # 3D stránka místnosti – rozpracované soubory (30. 12. 2026)
 Hotová stránka je `index.html`, stačí ji otevřít v prohlížeči.
 
+<a id="kd72673"></a>
 ## Sestavení (spouštět z téhle složky)
 ```
 cd web && npm ci && cd ..
 python3 web/build.py        # web/main.js + data.js + chlap.js -> index.html
 python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk35
 ```
+<a id="k06d0f2"></a>
 ## Co je co
 - `web/main.js` stránka: pole `lampy` (poloha, výška, baňka, žárovka), `clovek` (postava), `strop`
 - `web/start.js` načte knihovnu Rapier a pak stránku; `web/kolize.js` společné kolize: každý předmět je těleso složené ze skutečných dílů modelu, pohyb se zastaví o první překážku. Nový předmět se přidá v `web/main.js` mezi tělesa (`telo({...})`)

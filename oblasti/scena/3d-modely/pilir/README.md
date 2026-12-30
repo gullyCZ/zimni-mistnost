@@ -11,22 +11,27 @@
 - **Barva trubky:** Antracit jako kamna, jde změnit na černou, holý plech nebo vlastní.
 - **Kamna:** V náhledu stojí [BLIST B10 EKO](../kamna/) z vedlejší složky.
 
+<a id="kcc70ee"></a>
 ## Posoudí kominík
 - Dřevěný trám T4 zazděný do pilíře s komínem
 - Vzdálenost trubky od trámu a stropu
 - Vzdálenost průduchu od trámu
 
+<a id="kbbef2d"></a>
 ## Odkazy na výrobek
 - Pilíř je vlastní návrh, nekupuje se. Trubka zatím není vybraná.
 
+<a id="k203b85"></a>
 ## Technické listy a návody
 - [Návod ke kamnům BLIST](../kamna/navod-blist.pdf)
 
+<a id="kaaa089"></a>
 ## Soubory
 - `pilir.glb` 3D model pro Blender a jiné programy, v metrech, bez kamen (ta mají vlastní). Počátek je v levém zadním rohu místnosti u podlahy.
 - `nahled.html` otáčecí náhled, po stažení ho otevři v prohlížeči
 - `nahled.png` obrázek
 - `zdroj/` z čeho je model vyrobený
 
+<a id="k4f5085"></a>
 ## Sestavení náhledu
 Složky `kamna` a `pilir` musí být vedle sebe. V `kamna/zdroj` spusť `npm install three@0.188.0 esbuild@0.28.2`, potom ve složce `pilir/zdroj` nejdřív `python3 data.py` a nakonec `NODE_PATH=../../kamna/zdroj/node_modules python3 build.py`.
