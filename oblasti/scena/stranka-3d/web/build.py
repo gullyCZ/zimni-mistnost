@@ -1,7 +1,7 @@
 import subprocess
 subprocess.run('cd web && npx esbuild start.js --bundle --minify --format=iife --outfile=out.js --log-level=error',shell=True,check=True)
 js=open('web/out.js').read().replace('</script','<\\/script')
-H='''<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Místnost se světly</title><style>
+H='''<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Místnost pro zimní posezení</title><style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#1b1410;color:#f3e9de;font:16px/1.4 system-ui,sans-serif}.o{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;padding:16px;align-items:start;max-width:1700px;margin:auto}
 .s{position:sticky;top:16px}canvas{width:100%;aspect-ratio:3/2;display:block;border-radius:8px;touch-action:none;cursor:grab}h1{font-size:19px;margin:0 0 10px}h2{font-size:17px;margin:0 0 6px}.k{background:#30241c;border-radius:10px;padding:14px}.k+.k{margin-top:12px}
 fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}legend{padding:0 0 6px;color:#d2bfad}.r{display:flex;flex-wrap:wrap;gap:8px}.r.c{align-items:center;flex-wrap:nowrap}
