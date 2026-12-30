@@ -1,8 +1,8 @@
-"""Cihly pilíře: stejný postup, odstíny i omítání jako u schválených zdí (model/skripty/zdi.py), jen s vazbou přes roh.
+"""Cihly pilíře: stejný postup, odstíny i omítání jako u schválených zdí (textury/skripty/zdi.py), jen s vazbou přes roh.
 Vyrobí boční stěnu (50 cm, od zadní zdi k rohu) a čelní stěnu (37 cm, od rohu k pravé zdi), výška 236 cm nad dlažbou, a výšky povrchu."""
 import cv2,numpy as np,sys,os
 from scipy.ndimage import gaussian_filter as gf0, distance_transform_edt as edt
-VZOR=sys.argv[1] if len(sys.argv)>1 else '../../../model/zdroje/cihly-vyrez.png'
+VZOR=sys.argv[1] if len(sys.argv)>1 else '../../../textury/zdroje/cihly-vyrez.png'
 rng=np.random.default_rng(77);C=14;K=C/16;VYS=236;M=3*C;TH=VYS*C+2*M
 BOK,CELO=50,37;ROURA=(25,196,6.1)                      # střed trubky na boční stěně: od zadní zdi, výška, poloměr
 gf=lambda a,s:gf0(a,s*K)

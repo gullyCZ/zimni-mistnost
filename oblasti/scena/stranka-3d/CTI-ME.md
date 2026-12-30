@@ -24,7 +24,7 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - `web/spojka.js` rychlospojka a dutá hadice na pivo a na vzduch, používá ji výčep i naražeč; vedení hadic je v `web/main.js` (`trasa`, `vedHadice`)
 - Kamna: `web/kamna.js`, `web/drevo.js`, `web/ohen.js`, `web/plameny.js`, `web/plamen-barva.js`, `web/polena-tvar.js` a `web/polena-poloha.js` jsou stejné soubory jako v `oblasti/scena/3d-modely/kamna/zdroj`, změnu udělej na obou místech
 - Pilíř s trubkou: `web/pilir.js` a `web/pilir-zarez.js` (tvar vybrání pro trám T4) jsou stejné jako v `oblasti/scena/3d-modely/pilir/zdroj`, `web/pilir-data.js` vyrábí `web/pilir-data.py` (textury pilíře a zadní zdi)
-- Zadní zeď: texturu `oblasti/scena/model/textury-schvalene/zed-zadni.jpg` vyrobil `oblasti/scena/model/skripty/zadni-zed.py`, zatím je bez dveří
+- Zadní zeď: texturu `oblasti/scena/textury/textury-schvalene/zed-zadni.jpg` vyrobil `oblasti/scena/textury/skripty/zadni-zed.py`, zatím je bez dveří
 - Kamera je v `web/main.js` (`hlidej`, `popojed`, `volno`): kolečko jede tam, kam se kamera dívá, a zastaví se 10 cm před vším, co je vidět
 - Barva desek na stropě je v `deskyB`, každý druh má svou, bez barvy je přesně podle textury
 - Uložení pohledu do obrázku PNG je v `web/main.js` (`foto`, `vyfot`): obrázek se skládá z dílů velkých jako plátno, kvalita je 2x, 4x nebo 8x. Nejvyšší bezpečnou nabídne stránka sama (`bezpecne`), co prohlížeč nezvládne, je zašedlé (`unese`)
@@ -33,6 +33,6 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - Samostatné modely s odkazy a technickými listy jsou ve složce `oblasti/scena/3d-modely`
 - `nahledy/` schválený náhled lampy, schéma kabelů, postava pod světlem
 
-`data.py` a `oslo.py` berou textury z `oblasti/scena/model/textury-schvalene` a trámy z `oblasti/scena/model/textury/T1.npz` až `T4.npz`, které vyrobí `oblasti/scena/model/skripty/tramy.py`. Pro samotnou úpravu stránky potřeba nejsou.
+`data.py` a `oslo.py` berou textury z `oblasti/scena/textury/textury-schvalene` a trámy z `oblasti/scena/textury/textury/T1.npz` až `T4.npz`, které vyrobí `oblasti/scena/textury/skripty/tramy.py`. Pro samotnou úpravu stránky potřeba nejsou.
 
 Polohy lamp, sudu, stolku, výčepu a nábytku jsou odhad podle vzoru.

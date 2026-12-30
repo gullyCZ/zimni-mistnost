@@ -1,6 +1,6 @@
 import cv2,numpy as np,base64,json
 from scipy.ndimage import gaussian_filter as G
-P='../';D={}
+P='../textury/';D={}
 def jpg(i,q):return 'data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',i,[cv2.IMWRITE_JPEG_QUALITY,q])[1]).decode()
 def T(n,w,q=80):
     i=cv2.imread(P+'textury-schvalene/'+n+'.jpg');h=round(i.shape[0]*w/i.shape[1]);return jpg(cv2.resize(i,(w,h),interpolation=cv2.INTER_AREA),q)
