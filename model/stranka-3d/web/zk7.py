@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
     g.goto('file://'+__import__('os').getcwd()+'/mistnost-svetla.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)')
-    V=lambda:g.evaluate("[...document.querySelectorAll('#panel .k')].filter(k=>!k.hidden).map(k=>k.querySelector('.hl').textContent+(k.querySelector('.telo').hidden?'':' +'))")
+    V=lambda:g.evaluate("[...document.querySelectorAll('#panel .k:not(#konf)')].filter(k=>!k.hidden).map(k=>k.querySelector('.hl').textContent+(k.querySelector('.telo').hidden?'':' +'))")
     print('start',V());g.mouse.move(700,400);g.wait_for_timeout(300);g.screenshot(path='web/v1.png')
     for t in('žid','zid','své','sve','st','nabytek','xyz',''):g.fill('#hledej',t);print(repr(t),V(),'nic' if g.is_visible('#nic') else '')
     g.click('.k[data-id=zidle] .hl');print('sbaleno klikem',V())

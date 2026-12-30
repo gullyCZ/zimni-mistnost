@@ -1,7 +1,10 @@
 /* Výčepní zařízení uživatele podle jeho fotky a kótovaného výkresu, v mm. x = šířka (střed 0), y = hloubka (0 = čelo skříně, vpředu záporné), z = od desky stolku.
    Skříň 181 x 311 x 334, s madlem 376, s odkapávačem hloubka 458, hubice 228 nad deskou. Značka ani samolepka na modelu nejsou. */
 import * as THREE from 'three';
+import {spojka,SPOJ} from './spojka.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+/* rychlospojky na zadní straně podle fotky Lindr Pygmy: vlevo pivo, vpravo vzduch (při pohledu zepředu). x od středu, z nad deskou, y = odkud začíná hadice a kde končí spojka */
+export const SPOJKY={x:60,z:45,sed:311+SPOJ.dno-SPOJ.telo+5,konec:311+SPOJ.konec-SPOJ.telo+5};
 export const MIRY={sirka:18.1,hloubka:45.8,skrin:31.1,vyska:33.4,madlo:37.6,paka:40.6,hubice:22.8};
 export function vycep(env){
  const G=new THREE.Group(),st=(c,r,m,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,envMap:env,envMapIntensity:1.3,...o});
@@ -39,4 +42,5 @@ export function vycep(env){
  lathe([[8.2,336],[9.5,340],[11.5,350],[14.6,366],[16.6,382],[16.8,390],[15.2,398],[11.5,403.2],[6,405.6],[0,406]],0,-77,0,CERNA);
  {const v=(y,z)=>new THREE.Vector3(0,y,z),c=new THREE.CatmullRomCurve3([v(-70,304),v(-73,290),v(-79,268),v(-84,246),v(-87.5,228)]);add(new THREE.TubeGeometry(c,40,6.6,28),CHROM);
   const a=c.getPointAt(.52),b=c.getPointAt(1),d=b.clone().sub(a),o=add(cyl(8.3,7.8,d.length(),32),CHROM);o.position.copy(a.clone().add(b).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),d.normalize());const i=add(cyl(6,6,.6,28),TMA);i.position.copy(b).add(d.clone().multiplyScalar(.2));i.quaternion.copy(o.quaternion)}
+ for(const[d,x]of[['pivo',-SPOJKY.x],['plyn',SPOJKY.x]]){const g=spojka(G,d,true);g.position.set(x,311-SPOJ.telo+5,SPOJKY.z);g.rotation.x=-Math.PI/2;g.updateMatrixWorld(true);for(const o of[...g.children])G.attach(o);G.remove(g)}
  G.scale.setScalar(.001);return G}

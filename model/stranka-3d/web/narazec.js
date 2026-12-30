@@ -1,6 +1,7 @@
 /* Plochý naražeč (nasouvá se na hrdlo sudu ze strany). Jediná změřená míra: 110 mm od spodního okraje kužele po horní závit, ostatní je odhad z fotky.
    mm; z = 0 je spodní okraj kužele, tedy vršek hrdla sudu; x = směr páky, y = dozadu */
 import * as THREE from 'three';
+import {spojka,hadice,SPOJ} from './spojka.js';
 export const MIRY={zavit:11,paka:13.2,pakaStrana:8.4,plyn:7,kuzel:8.3};
 /* ateliérové okolí: svislé světlé a tmavé pásy, aby nerez vypadal jako na předloze */
 export function studio(R){
@@ -48,18 +49,17 @@ export function narazec(env){
  {const c=new THREE.CatmullRomCurve3(HP.map(([x,z])=>new V(x,0,z)),true,'centripetal');add(new THREE.TubeGeometry(c,200,.34,6,true),CH)}
  /* guma přes konce lišt */
  {const u=new THREE.Group();G.add(u);u.position.set(-16.6,0,68.2);u.rotation.y=-.55;{const ob=(x0,x1,z0,z1,q)=>{const o=[];for(const[cx,cz,a]of[[x1-q,z1-q,0],[x0+q,z1-q,1],[x0+q,z0+q,2],[x1-q,z0+q,3]])for(let i=0;i<=6;i++){const t=PI/2*(a+i/6);o.push([cx+q*Math.cos(t),cz+q*Math.sin(t)])}return o};deska(ob(-3.6,1.8,-6.8,6.8,2.4),46.5,0,C,2.4,u)}for(const y of[-21,21])deska([[-3,-5.6],[4,-5.9],[6.2,-4],[6.2,3],[4,4.8],[-3,5.6]],3.8,y,C,1.6,u)}
- /* vývod na plyn: jde do strany proti páce, mírně nahoru; matice a hadičník */
+ /* vývod na plyn: jde do strany proti páce, mírně nahoru; závit 5/8 a na něm rychlospojka jako v sadách Lindr */
  const smer=new V(-.95,.17,.26).normalize(),PL=new THREE.Group();PL.quaternion.setFromUnitVectors(new V(0,0,1),smer);PL.position.set(0,0,35);G.add(PL);
- const sest=(R,z0,z1,m,par,b=1.3)=>{const s=new THREE.Shape(Array.from({length:6},(_,i)=>new THREE.Vector2(R*Math.cos(i*PI/3+.3),R*Math.sin(i*PI/3+.3)))),o=add(new THREE.ExtrudeGeometry(s,{depth:z1-z0-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:4}),m,par);o.position.z=z0+b;return o};
- val(9.2,8,38,N,PL);val(10,33,37.4,L,PL);sest(14.6,37.6,50,M,PL);val(9.2,49.6,50.6,L,PL,48,.4);
- {const t=[[4.4,50]];for(let i=0;i<4;i++){const z=56+i*3.6;t.push([3.9,z],[4.5,z+.5],[4,z+3.4])}t.push([3.9,70.6],[3.4,71.4],[2.4,71.4],[2.4,60],[0,60]);lat(t,L,48,PL)}lat([[2.35,71],[2.35,62],[0,62]],TM,32,PL);
+ val(9.2,8,38,N,PL);val(10,33,37.4,L,PL);{const t=[[0,37.4],[11.2,37.4]];for(let i=0;i<6;i++){const z=38+i*1.82;t.push([10.4,z],[11.45,z+.62],[11.45,z+.92],[10.4,z+1.6])}t.push([10.4,49.4],[9.8,50],[4.4,50],[4.4,44],[0,44]);lat(t,N,96,PL)}
+ {const g=spojka(PL,'plyn');g.position.z=50-SPOJ.sed;const h=spojka(G,'pivo');h.position.z=110-SPOJ.sed}
  /* zátka zpětného ventilu na boku */
  {const o=val(7.4,0,4,ZT,new THREE.Group(),56,1.2),g=o.parent;g.quaternion.setFromUnitVectors(new V(0,0,1),new V(-.42,-.907,0));g.position.set(-15.5,-9.5,34);G.add(g);const q=val(8.6,-9,1.2,N,g,56,1)}
- /* hadice: samostatná vrstva, jde skrýt */
+ /* hadice: samostatná vrstva, jde skrýt. Zasunuté na doraz do spojek */
  const HG=new THREE.Group();G.add(HG);const PE=new THREE.MeshPhysicalMaterial({color:0xe9ecec,roughness:.35,envMap:env,envMapIntensity:.8,transparent:true,opacity:.86}),MO=new THREE.MeshStandardMaterial({color:0x2b5f9e,roughness:.4,envMap:env,envMapIntensity:.8});
- sest(15.4,101.5,116,M,HG);val(9,115.6,118,L,HG,48,.6);
- const had=(b,r,m,par)=>add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(b.map(q=>new V(...q)),false,'centripetal'),90,r,24,false),m,par);
- had([[0,0,117.5],[0,0,130],[-2,0,146],[-12,2,166],[-32,5,180],[-58,8,186]],6.4,PE,HG);
- const PH=new THREE.Group();PH.quaternion.copy(PL.quaternion);PH.position.copy(PL.position);HG.add(PH);had([[0,0,56],[0,0,72],[0,0,86],[2,1,104],[10,2,120]],5.6,MO,PH);val(6.9,58,65,L,PH,40,.5);
+ const had=(b,d,m,par)=>{const o=hadice(new THREE.CatmullRomCurve3(b.map(q=>new V(...q)),false,'centripetal'),d,m,90);o.userData.kus=d;par.add(o);return o};
+ const zp=110-SPOJ.sed+SPOJ.dno,zv=50-SPOJ.sed+SPOJ.dno;
+ had([[0,0,zp],[0,0,zp+8],[0,0,zp+18],[0,0,zp+26],[-2,0,zp+38],[-12,2,zp+58],[-32,5,zp+72],[-58,8,zp+78]],'pivo',PE,HG);
+ const PH=new THREE.Group();PH.quaternion.copy(PL.quaternion);PH.position.copy(PL.position);HG.add(PH);had([[0,0,zv],[0,0,zv+8],[0,0,zv+18],[0,0,zv+26],[2,1,zv+42],[10,2,zv+58]],'plyn',MO,PH);
  G.userData.hadice=HG;HG.visible=false;
  G.scale.setScalar(.001);return G}
