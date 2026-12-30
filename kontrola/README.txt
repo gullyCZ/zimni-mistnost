@@ -1,1 +1,0 @@
-Revize: pět vodítek podle projekce skutečného středu V2 a Z1-Z4, vodítka 2 a 6 beze změny. Šest skupin panelu, průběžné vyhledávání s obnovou sbalení. Zachovány všechny ovládací prvky, zdroje, geometrický model a ostatní vrstvy. Rozlišení 8K ověřeno; simulovaný DOM, native Canvas, test vyhledávání v simulovaném stromu. Živý prohlížeč nedostupný.
