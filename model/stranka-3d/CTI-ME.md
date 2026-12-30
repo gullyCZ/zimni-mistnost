@@ -1,11 +1,11 @@
-# 3D stránka místnosti – rozpracované soubory (29. 12. 2026)
+# 3D stránka místnosti – rozpracované soubory (30. 12. 2026)
 Hotová stránka je `mistnost-svetla.html`, stačí ji otevřít v prohlížeči.
 
 ## Sestavení (spouštět z téhle složky)
 ```
 cd web && npm ci && cd ..
 python3 web/build.py        # web/main.js + data.js + chlap.js -> mistnost-svetla.html
-python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk30
+python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk35
 ```
 ## Co je co
 - `web/main.js` stránka: pole `lampy` (poloha, výška, baňka, žárovka), `clovek` (postava), `strop`
@@ -20,13 +20,16 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - Nábytek: `lavice.py`, `stul.py` a `zidle.py` vyrobí tvar a dřevo (společné funkce v `drevo_nabytek.py`), `pec.py`, `pec-stul.py` a `pec-zidle.py` v Blenderu (`bpy`) dopočítají stíny a `web/lavice-data.py`, `web/stul-data.py` a `web/zidle-data.py` z toho složí `web/lavice.js`, `web/stul.js` a `web/zidle.js`
 - Stolek pod výčep: `stolek.py` tvar a dřevo, `pec-stolek.py` stíny, `pec-stolek-mistnost.py` stín na dlažbě, `web/stolek-data.py` z toho složí `web/stolek.js`
 - `web/sud.js`, `web/narazec.js`, `web/vycep.js` a `web/mrizka.js` sud, naražeč, výčep a větrací mřížka, tvar je přímo v kódu
+- `web/strop.js` strop ze čtyř polí prken mezi trámy
+- `web/spojka.js` rychlospojka a dutá hadice na pivo a na vzduch, používá ji výčep i naražeč; vedení hadic je v `web/main.js` (`trasa`, `vedHadice`)
 - Kamna: `web/kamna.js`, `web/drevo.js`, `web/ohen.js`, `web/plameny.js`, `web/plamen-barva.js`, `web/polena-tvar.js` a `web/polena-poloha.js` jsou stejné soubory jako v `3d-modely/kamna/zdroj`, změnu udělej na obou místech
-- Pilíř s trubkou: `web/pilir.js` je stejný jako v `3d-modely/pilir/zdroj`, `web/pilir-data.js` vyrábí `web/pilir-data.py` (textury pilíře a zadní zdi)
+- Pilíř s trubkou: `web/pilir.js` a `web/pilir-zarez.js` (tvar vybrání pro trám T4) jsou stejné jako v `3d-modely/pilir/zdroj`, `web/pilir-data.js` vyrábí `web/pilir-data.py` (textury pilíře a zadní zdi)
 - Zadní zeď: texturu `model/textury-schvalene/zed-zadni.jpg` vyrobil `model/skripty/zadni-zed.py`, zatím je bez dveří
 - Kamera je v `web/main.js` (`hlidej`, `popojed`, `volno`): kolečko jede tam, kam se kamera dívá, a zastaví se 10 cm před vším, co je vidět
 - Barva desek na stropě je v `deskyB`, každý druh má svou, bez barvy je přesně podle textury
 - Uložení pohledu do obrázku PNG je v `web/main.js` (`foto`, `vyfot`): obrázek se skládá z dílů velkých jako plátno, kvalita je 2x, 4x nebo 8x. Nejvyšší bezpečnou nabídne stránka sama (`bezpecne`), co prohlížeč nezvládne, je zašedlé (`unese`)
-- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů, `zk23` odpojení naražeče od sudu, `zk24` větrací mřížka a srovnání pohledu, `zk25` tři světla na každé zdi, `zk26` sekce panelu, společná barva dřeva a kapátko, `zk27` kamera uvnitř místnosti a záběr, `zk28` kamna, pilíř a zadní zeď, `zk29` kolečko a kamera u předmětů, `zk30` uložení pohledu do obrázku (potřebuje `numpy` a `Pillow`). `zk26` až `zk29` běží bez vykreslování a na konci udělají přes `web/obrazek.py` jeden kontrolní obrázek ve 4K, `zk30` ho uloží přímo novým tlačítkem. `zk3` je starší, z doby před sbalovacím panelem.
+- Uložení a načtení celého nastavení (soubor JSON) je v `web/main.js` (`KONF`, `slozKonf`, `nactiKonf`): každý řádek `KONF` je jedna hodnota. **Nový předmět nebo ovladač v panelu se musí přidat i tam**, starší soubory pak dostanou jeho výchozí hodnotu. Místo kamery se neukládá, jen záběr
+- Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů, `zk23` odpojení naražeče od sudu, `zk24` větrací mřížka a srovnání pohledu, `zk25` tři světla na každé zdi, `zk26` sekce panelu, společná barva dřeva a kapátko, `zk27` kamera uvnitř místnosti a záběr, `zk28` kamna, pilíř a zadní zeď, `zk29` kolečko a kamera u předmětů, `zk30` uložení pohledu do obrázku (potřebuje `numpy` a `Pillow`), `zk31` uložení a načtení nastavení. `zk26` až `zk29` a `zk31` běží bez vykreslování a na konci udělají přes `web/obrazek.py` jeden kontrolní obrázek ve 4K, `zk30` ho uloží přímo novým tlačítkem. `zk3` je starší, z doby před sbalovacím panelem, `zk32` strop ve čtyřech polích a tloušťka zdí a dlažby, `zk33` uzavřený pilíř s vybráním pro trám a otvorem pro trubku, `zk34` kapsy pro trámy ve zdech, `zk35` hadice a rychlospojky.
 - Samostatné modely s odkazy a technickými listy jsou ve složce `3d-modely` v kořeni repozitáře
 - `nahledy/` schválený náhled lampy, schéma kabelů, postava pod světlem
 
