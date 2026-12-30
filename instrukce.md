@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 16 (30. 12. 2026)
+Verze instrukcí: 17 (30. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -40,7 +40,7 @@ Verze instrukcí: 16 (30. 12. 2026)
 
 ## Dokumentace
 - Každá věc je zapsaná jen na jednom místě, jinde se na ni jen odkazuje.
-- Každá definice a každé pravidlo má kotvu a stejný kód: `def-` je definice, `pra-` pravidlo, třeba `def-scena`.
+- Dokumentace se řídí společnými pravidly https://github.com/gullyCZ/Claude-instrukce-projektu/blob/main/dokumentace/pravidla-tvorby-dokumentace.md. Před každou prací na dokumentaci si je celá načti.
 
 ## Rozměry
 - Rozměry v prototypu jsou odhad. Kabely, nákupy a finální pozice řeš až podle skutečných měr a odhady vždy označ.
