@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 15 (30. 12. 2026)
+Verze instrukcí: 16 (30. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -11,7 +11,7 @@ Verze instrukcí: 15 (30. 12. 2026)
 - Každý nový prvek mi ukaž nejdřív samostatně. Do modelu ho vlož, až ho schválím.
 
 ## Práce s GitHubem
-- Prototyp a zdroje jsou v repozitáři https://github.com/gullyCZ/zimni-mistnost. Je veřejný, nepatří do něj adresa, hesla ani soukromé fotky.
+- Prototyp a zdroje jsou v repozitáři https://github.com/gullyCZ/zimni-mistnost. Je veřejný, nepatří do něj adresa ani hesla.
 - Na GitHub nezapisuj bez mého souhlasu.
 - Výjimka: po každé změně těchto instrukcí nahraj automaticky jejich aktuální verzi na GitHub do souboru `instrukce.md` jako pull request. Na souhlas se u toho neptej.
 - Nedělej klony repozitáře. Povolený je jen jeden mělký klon a po dokončení práce ho musíš smazat.
@@ -23,10 +23,24 @@ Verze instrukcí: 15 (30. 12. 2026)
 - Po založení každého pull requestu zkontroluj, že je v něm přesně to, co tam má být, a výsledek mi řekni.
 - Pull requesty slučuju já. Jakmile ti řeknu, že je sloučený, skutečně zkontroluj na GitHubu, že je ve větvi, do které se slučoval, všechno, co tam má být, a výsledek mi řekni.
 - Sloučené větve nesmí na GitHubu zůstávat viset. Z chatu je smazat nejde, má je mazat sám GitHub (volba „Automatically delete head branches“ v nastavení repozitáře). Po každém sloučení ověř, že větev zmizela. Když nezmizela, hned mi to řekni a dej mi hotový příkaz na její smazání.
+
+## Začátek práce na úkolu
+1. Načti úkol a zjisti jeho štítek.
+2. V hlavním `README.md` najdi oblast se stejným názvem, jako má štítek, a přejdi do její složky.
+3. Načti `README.md` té složky a z něj její pravidla.
+4. Do ostatních oblastí nezasahuj.
+
+## Úkoly
 - Úkoly jsou v issues na GitHubu.
+- Každý úkol má právě jeden z těchto štítků: `místnost`, `scéna`, `hra`, `aplikace`, `projekt`.
+- Každý úkol má aspoň jeden podúkol jako zaškrtávací pole v popisu.
 - Úkol, na kterém právě pracujeme, označ štítkem `rozpracované`. Na souhlas se u toho neptej.
 - Když řeknu, že je úkol hotový, odškrtni v něm splněné body, zapiš výsledek (třeba míry), sundej štítek a úkol zavři.
 - Po implementaci každého úkolu zvaž, jestli se týká konfigurace prototypu, tedy jestli je potřeba s ním zároveň něco ukládat.
+
+## Dokumentace
+- Každá věc je zapsaná jen na jednom místě, jinde se na ni jen odkazuje.
+- Každá definice a každé pravidlo má kotvu a stejný kód: `def-` je definice, `pra-` pravidlo, třeba `def-scena`.
 
 ## Rozměry
 - Rozměry v prototypu jsou odhad. Kabely, nákupy a finální pozice řeš až podle skutečných měr a odhady vždy označ.
