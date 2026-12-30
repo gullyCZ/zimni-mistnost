@@ -3,3 +3,4 @@ web/out.js
 web/*.png
 web/*.jpg
 chlap/
+__pycache__/

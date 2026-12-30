@@ -2,7 +2,7 @@
 import sys,math,bpy,numpy as np
 from mathutils import Vector as V
 A=dict(pohled='3d',out='x.png',mezera='3',banka='1',zarovka='a60',px='1100',sm='96');A.update(a.split('=') for a in sys.argv[1:] if '=' in a)
-M='../'
+M='../textury/'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene
 Y0=2.0; TOP=2.22-float(A['mezera'])/100; Z0=TOP-.265     # výšky od dnešní podlahy, m
 AX=160                                                    # osa lampy od zdi, mm (280 - 240/2)
