@@ -6,7 +6,7 @@ from obrazek import obrazek
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);er=[];chyby=[]
     def otevri():
-        g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce',accept_downloads=True);g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000);g.evaluate('()=>{window.__umi=[typeof window.showSaveFilePicker,isSecureContext];window.showSaveFilePicker=undefined}')      # okno prohlížeče ve zkoušce otevřít nejde, soubor se proto stahuje; okno se zkouší zvlášť
+        g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce',accept_downloads=True);g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000);g.evaluate('()=>{window.__umi=[typeof window.showSaveFilePicker,isSecureContext];window.showSaveFilePicker=undefined}')      # okno prohlížeče ve zkoušce otevřít nejde, soubor se proto stahuje; okno se zkouší zvlášť
         g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}');return g
     def ok(n,a):
         print('OK ' if a else 'CHYBA',n,flush=True)

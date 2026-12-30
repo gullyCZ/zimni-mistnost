@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright as P
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    g.goto('file://'+__import__('os').getcwd()+'/mistnost-svetla.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)');g.fill('#hledej','postava');g.wait_for_timeout(300)
+    g.goto('file://'+__import__('os').getcwd()+'/index.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)');g.fill('#hledej','postava');g.wait_for_timeout(300)
     S=lambda:(g.input_value('#vyr'),g.input_value('#vyn'),g.inner_text('#vyinfo'),g.evaluate('__t.mer().postava'),g.inner_text('#cinfo'))
     print(S())
     for v in('150','205','210','400','10','184'):

@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright as P
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    g.goto('file://'+__import__('os').getcwd()+'/mistnost-svetla.html');g.wait_for_timeout(11000);g.evaluate('__t.clovek.videt=false;__t.vse()')
+    g.goto('file://'+__import__('os').getcwd()+'/index.html');g.wait_for_timeout(11000);g.evaluate('__t.clovek.videt=false;__t.vse()')
     B=lambda x,y,z:g.evaluate(f'__t.bod({x},{y},{z})');O=lambda:g.evaluate("[...document.querySelectorAll('.k:not(#konf)')].filter(k=>!k.querySelector('.telo').hidden).map(k=>k.dataset.id)")
     g.evaluate('__t.K.position.set(1.75,1.35,-2.45)');g.evaluate('__t.oci(2.42,3.72,.45)');g.wait_for_timeout(500);g.locator('#p').screenshot(path='web/w1.png')
     q=B(2.445,3.725,.04+.519+.05);g.mouse.click(*q);g.wait_for_timeout(400);print('klik na narazec',O(),g.inner_text('#ninfo'))

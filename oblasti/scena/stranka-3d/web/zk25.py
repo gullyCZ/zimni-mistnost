@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.mouse.move(5,5)
+    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.mouse.move(5,5)
     def ok(n,a):print('OK ' if a else 'CHYBA',n);assert a,n
     F=lambda n:(g.wait_for_timeout(600),g.locator('#p').screenshot(path=f'web/{n}.png'))
     L=lambda:g.evaluate("__t.lampy.map(l=>[l.id,l.zed,l.od,l.top,l.banka,l.zarovka,l.videt])")

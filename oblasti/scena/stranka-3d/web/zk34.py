@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os,sys
 sys.path.insert(0,'web')
 from obrazek import obrazek
-F=sys.argv[1] if len(sys.argv)>1 else 'mistnost-svetla.html';V=sys.argv[2] if len(sys.argv)>2 else 'web/zk34'
+F=sys.argv[1] if len(sys.argv)>1 else 'index.html';V=sys.argv[2] if len(sys.argv)>2 else 'web/zk34'
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);er=[]
     g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+os.getcwd()+'/'+F);g.wait_for_function('window.__t',timeout=120000)

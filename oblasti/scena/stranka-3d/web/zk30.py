@@ -6,7 +6,7 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce',accept_downloads=True);er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000)
+    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000)
     E=g.evaluate;E('()=>{window.__kresli=__t.R.render;window.__n=0;__t.R.render=(s,k)=>{window.__n++;s.updateMatrixWorld();k.updateMatrixWorld()}}')
     chyby=[]
     def ok(n,a):
@@ -27,7 +27,7 @@ with P() as p:
     # celá obrazovka: ve 4K se osminásobek do prohlížeče nevejde, je zašedlý a nabídne se nižší
     E("()=>{__t.foto.zvolil=false;document.querySelector('.s').classList.add('plna')}");g.set_viewport_size({'width':3840,'height':2160});g.wait_for_timeout(300);g.click('#foto');z=zvol();ok(f'plátno {rozm()}: {z}',z==[[2,False,False],[4,True,False],[8,False,True]]);g.keyboard.press('Escape');ok('Escape zavřel jen nabídku, celá obrazovka zůstala',E("document.querySelector('.s').classList.contains('plna')"))
     # mobil
-    m=b.new_context(viewport={'width':390,'height':844},device_scale_factor=3,has_touch=True,is_mobile=True,reduced_motion='reduce').new_page();m.goto('file://'+os.getcwd()+'/mistnost-svetla.html');m.wait_for_function('window.__t',timeout=120000);m.evaluate('()=>{__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}');m.tap('#foto')
+    m=b.new_context(viewport={'width':390,'height':844},device_scale_factor=3,has_touch=True,is_mobile=True,reduced_motion='reduce').new_page();m.goto('file://'+os.getcwd()+'/index.html');m.wait_for_function('window.__t',timeout=120000);m.evaluate('()=>{__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}');m.tap('#foto')
     q=m.evaluate("()=>{const b=document.querySelector('#kvalita [aria-pressed=true]'),r=document.querySelector('#fotom').getBoundingClientRect();return[+b.dataset.nas,b.textContent,r.left>=0&&r.right<=innerWidth,matchMedia('(pointer:coarse)').matches]}");ok(f'mobil: výchozí {q}',q[0]<8 and q[2] and q[3]);m.context.close()
     # skutečný obrázek 3840 x 2160 z okna 1920 x 1080
     g.set_viewport_size({'width':1920,'height':1080});g.wait_for_timeout(300);E("()=>{const o=__t.KMG.userData.ohen;let c=performance.now()/1000+1;__t.R.render=window.__kresli;for(let i=0;i<60;i++){c+=1/20;o.cas(c,__t.R)}o.cas=()=>{};__t.R.render(__t.S,__t.K)}")

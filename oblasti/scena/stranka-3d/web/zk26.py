@@ -4,7 +4,7 @@ import os,json
 from obrazek import obrazek
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}')      # místo kreslení se jen srovnají polohy
+    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}')      # místo kreslení se jen srovnají polohy
     def ok(n,a):print('OK ' if a else 'CHYBA',n);assert a,n
     B=lambda:g.evaluate('__t.DREVO.map(q=>q.barva)');I=lambda:g.inner_text('#binfo');T=lambda:g.evaluate('__t.tramyB.barva');SUR='#ebd1a7'
     SEK=lambda:g.evaluate("[...document.querySelectorAll('.sek')].filter(q=>!q.hidden).map(q=>[q.querySelector('.sn').textContent,[...q.querySelectorAll('.k')].filter(k=>!k.hidden).map(k=>k.querySelector('.hl')?.textContent||k.id)])")
