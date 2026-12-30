@@ -6,4 +6,4 @@ Projekt místnosti pro zimní posezení v rustikálním hospodském stylu.
 - [Scéna](dokumentace/scena/README.md)
 - [Hra](dokumentace/hra/README.md)
 - [Aplikace](dokumentace/aplikace/README.md)
-- [Instrukce pro AI](CLAUDE.md)
+- [Instrukce pro AI](instrukce.md)

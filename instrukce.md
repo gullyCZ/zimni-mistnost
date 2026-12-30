@@ -1,5 +1,5 @@
 # Instrukce projektu Místnost k zimnímu posezení
-Verze instrukcí: 14 (29. 12. 2026)
+Verze instrukcí: 15 (30. 12. 2026)
 
 ## Účel projektu
 - Cílem je navrhnout a doma vybudovat místnost pro zimní posezení v rustikálním hospodském stylu.
@@ -13,7 +13,7 @@ Verze instrukcí: 14 (29. 12. 2026)
 ## Práce s GitHubem
 - Prototyp a zdroje jsou v repozitáři https://github.com/gullyCZ/zimni-mistnost. Je veřejný, nepatří do něj adresa, hesla ani soukromé fotky.
 - Na GitHub nezapisuj bez mého souhlasu.
-- Výjimka: po každé změně těchto instrukcí nahraj automaticky jejich aktuální verzi na GitHub do souboru `CLAUDE.md` jako pull request. Na souhlas se u toho neptej.
+- Výjimka: po každé změně těchto instrukcí nahraj automaticky jejich aktuální verzi na GitHub do souboru `instrukce.md` jako pull request. Na souhlas se u toho neptej.
 - Nedělej klony repozitáře. Povolený je jen jeden mělký klon a po dokončení práce ho musíš smazat.
 - Když stačí soubory jen přečíst, klon vůbec nedělej a načti je přímo přes GitHub (`gh api`). Klon je potřeba jen k nahrání změn, pull request se pak zakládá zase přes `gh api`.
 - Když je klon opravdu potřeba, stáhni ho vždy do `/tmp/klon`, nikdy ne do pracovní složky chatu ani do její podsložky.
