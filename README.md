@@ -5,15 +5,15 @@ Projekt místnosti pro zimní posezení v rustikálním hospodském stylu.
 <a name="def-mistnost"></a>
 ## Místnost
 - Definice (`def-mistnost`): Místnost je reálný prostor pro zimní posezení.
-- Složka: [mistnost/dokumentace](mistnost/dokumentace/README.md)
+- Složka: [oblasti/mistnost/dokumentace](oblasti/mistnost/dokumentace/README.md)
 
 <a name="def-scena"></a>
 ## Scéna
 - Definice (`def-scena`): Scéna je věrný digitální obraz [místnosti](#def-mistnost).
-- Složka: [scena/dokumentace](scena/dokumentace/README.md)
+- Složka: [oblasti/scena/dokumentace](oblasti/scena/dokumentace/README.md)
 
 ## Hra
-- Složka: [hra/dokumentace](hra/dokumentace/README.md)
+- Složka: [oblasti/hra/dokumentace](oblasti/hra/dokumentace/README.md)
 
 ## Aplikace
-- Složka: [aplikace/dokumentace](aplikace/dokumentace/README.md)
+- Složka: [oblasti/aplikace/dokumentace](oblasti/aplikace/dokumentace/README.md)

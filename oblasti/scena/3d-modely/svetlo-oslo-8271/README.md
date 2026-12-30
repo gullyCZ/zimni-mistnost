@@ -11,4 +11,4 @@
 - [Kótovaný výkres](../../model/stranka-3d/oslo-8271-vykres.png)
 
 ## Soubory
-Lampa vznikla dřív než tahle složka. Model pro stránku je přímo v kódu `scena/model/stranka-3d/web/main.js`, model pro Blender v `scena/model/stranka-3d/oslo.py` a náhledy v `scena/model/stranka-3d/nahledy`.
+Lampa vznikla dřív než tahle složka. Model pro stránku je přímo v kódu `oblasti/scena/model/stranka-3d/web/main.js`, model pro Blender v `oblasti/scena/model/stranka-3d/oslo.py` a náhledy v `oblasti/scena/model/stranka-3d/nahledy`.
