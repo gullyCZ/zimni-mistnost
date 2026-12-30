@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_timeout(12000);F=lambda n:(g.mouse.move(5,5),g.wait_for_timeout(500),g.locator('#p').screenshot(path=f'web/{n}.png'))
+    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_timeout(12000);F=lambda n:(g.mouse.move(5,5),g.wait_for_timeout(500),g.locator('#p').screenshot(path=f'web/{n}.png'))
     print('hadice po otevreni',g.evaluate('[__t.naraz.hadice,__t.HG.visible]'));g.evaluate('__t.clovek.videt=false;__t.vse()');g.click('[data-p=vycep]');g.click('[aria-controls=telo-vycep]')
     M='''()=>{const t=__t,T=t.THREE,b=new T.Box3();t.VG.updateMatrixWorld(true);for(const o of t.VG.children)if(!o.userData.stin)b.expandByObject(o,true);const h=new T.Box3();for(const o of t.HG.children)h.expandByObject(o,true);return{u:t.vycep.uhel,xy:[t.vycep.x,t.vycep.y],naDesce:[b.min.x*100-t.stolek.x,t.stolek.x+80-b.max.x*100,-b.max.z*100-t.stolek.y,t.stolek.y+60+b.min.z*100].map(v=>+v.toFixed(1)),hadY:+(-h.min.z*100).toFixed(1)}}'''
     for i,u in enumerate((-50,0,50,-25)):g.locator('#pur').fill(str(u));print(g.evaluate(M));F(f'w{i+1}')

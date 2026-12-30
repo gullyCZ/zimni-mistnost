@@ -4,7 +4,7 @@ import os,random,math
 from obrazek import obrazek
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type in('error','warning') and 'GPU stall' not in m.text else 0)
-    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1500)
+    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1500)
     # místo kreslení se jen srovnají polohy a počítá se, kolikrát by se místnost překreslila
     g.evaluate('()=>{window.__n=0;window.__kresli=__t.R.render;__t.R.render=(s,k)=>{if(s===__t.S)__n++;s.updateMatrixWorld();k.updateMatrixWorld()}}')
     def ok(n,a):print('OK ' if a else 'CHYBA',n);assert a,n

@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os,urllib.parse,re
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/mistnost-svetla.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('__t.vid(__t.clovek,true)')
+    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('__t.vid(__t.clovek,true)')
     B=lambda x,y,z:tuple(g.evaluate(f'__t.bod({x},{y},{z}+.04)'));C=lambda:urllib.parse.unquote(g.evaluate("document.querySelector('#p').style.cursor"));K=lambda:g.evaluate('__t.K.position.toArray()');R=lambda:g.evaluate("document.querySelector('#p').style.cursor");skryj=[]
     def druh():
         c=C()

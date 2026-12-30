@@ -1,10 +1,10 @@
 # 3D stránka místnosti – rozpracované soubory (30. 12. 2026)
-Hotová stránka je `mistnost-svetla.html`, stačí ji otevřít v prohlížeči.
+Hotová stránka je `index.html`, stačí ji otevřít v prohlížeči.
 
 ## Sestavení (spouštět z téhle složky)
 ```
 cd web && npm ci && cd ..
-python3 web/build.py        # web/main.js + data.js + chlap.js -> mistnost-svetla.html
+python3 web/build.py        # web/main.js + data.js + chlap.js -> index.html
 python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk35
 ```
 ## Co je co
