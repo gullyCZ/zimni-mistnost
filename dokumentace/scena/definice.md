@@ -1,3 +1,3 @@
-# Definice a pravidla hry
+# Definice scény
 
 Zatím tu žádné nejsou.

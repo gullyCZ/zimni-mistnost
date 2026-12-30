@@ -1,3 +1,4 @@
 # Hra
 
-- [Definice a pravidla](definice-a-pravidla.md)
+- [Definice](definice.md)
+- [Pravidla](pravidla.md)
