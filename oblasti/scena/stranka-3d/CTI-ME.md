@@ -8,6 +8,9 @@ cd web && npm ci && cd ..
 python3 web/build.py        # web/main.js + data.js + chlap.js -> index.html
 python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk35
 ```
+- Když se změnou nemá na stránce nic změnit, musí `index.html` po sestavení vyjít bajt po bajtu stejný.
+- Chování se zkouší bez vykreslování, jen se přepočítají polohy: `__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}`.
+
 <a id="k06d0f2"></a>
 ## Co je co
 - `web/main.js` stránka: pole `lampy` (poloha, výška, baňka, žárovka), `clovek` (postava), `strop`
