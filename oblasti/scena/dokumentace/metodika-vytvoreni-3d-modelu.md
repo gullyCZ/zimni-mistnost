@@ -1,38 +1,90 @@
 # Metodika vytvoření 3D modelu
-Vytvoření 3D modelu zahrnuje jeho výrobu a schválení náhledu. Vzorem je [Rabalux 8271 Oslo](/oblasti/scena/3d-modely/svetla/rabalux-8271-oslo/README.md).
+Vytvoření [modelu](/oblasti/scena/dokumentace/definice.md#k5ab579) zahrnuje:
+1. Shromáždění fotek, naměřených rozměrů a technických listů.
+2. Určení [ID](#kdbc0e2) a založení [složky](#k5b3296).
+3. [Výrobu modelu](#k549af8) v GLB.
+4. Doplnění [metadat](#kc88b1c).
+5. Výrobu náhledu a obrázku z GLB.
+6. Sepsání [README](#kc2d5dd).
+7. [Schválení](#k10ba05).
+
+<a id="kab3817"></a>
+## Zdroj informací o GLB
+- Všechno o GLB se čerpá ze [specifikace glTF 2.0](https://gullycz.github.io/zimni-mistnost/oblasti/scena/dokumentace/glTF-2.0.html).
+- Všechno o rozšíření se čerpá z jeho dokumentu, na který vede odkaz v [tabulce](#tbl-4564a4).
+- Claude čte specifikaci i dokumenty rozšíření přímo z repozitáře přes `gh api`, ne z webu. Specifikace je v souboru `oblasti/scena/dokumentace/glTF-2.0.html`.
+- Co v nich není, si Claude nedomýšlí. Oznámí uživateli, že to nenašel, a vyžádá si připojení k jinému zdroji.
 
 <a id="kdbc0e2"></a>
 ## ID modelu
-- Každý model má jedinečné ID, stejné jako název jeho složky.
-- Model nese ID v sobě a na dotaz ho vrátí.
+Každý model má jedinečné ID shodné s názvem jeho složky.
 
 <a id="k5b3296"></a>
 ## Složka modelu
 ```
 <id>/
 ├── README.md
-├── <id>.glb       model pro Blender
+├── <id>.glb       model
 ├── nahled.html    náhled k otáčení
 ├── nahled.png     obrázek
-└── zdroj/
-    ├── <id>.js    model, stejný jako ve scéně
-    ├── page.js    stránka náhledu
-    ├── build.py   sestaví náhled
-    └── export.js  vyrobí model pro Blender
+└── zdroj/         z čeho se GLB vyrábí
+```
+
+<a id="k549af8"></a>
+## Výroba
+- GLB je jediný zdroj modelu, náhled i scéna ho načítají.
+- Model používá jen [možnosti GLB](#k869dd1) z tabulky.
+- Rozměry odpovídají podkladům v místnosti, chybějící se odhadnou a zapíšou do [metadat](#kc88b1c).
+
+<a id="k869dd1"></a>
+## Možnosti GLB
+
+<a id="tbl-4564a4"></a>
+**Čím se co v modelu dělá**
+
+| Potřeba | Možnost GLB |
+|---|---|
+| Rozměry | metry |
+| Orientace | nahoru +Y, předek k +Z |
+| Celý model | jedna scéna s jedním kořenovým uzlem |
+| Díl | vlastní uzel, počátek pohyblivého dílu je v ose pohybu |
+| Umístění dílu | `translation`, `rotation`, `scale` |
+| Opakovaný díl | jedna síť ve více uzlech |
+| Pohyb dílu | animace uzlu z jedné krajní polohy do druhé |
+| Změna tvaru | morph targets |
+| Ohýbání těla | skin |
+| Díl na začátku skrytý | [`KHR_node_visibility`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_node_visibility/README.md) |
+| Povrch | `pbrMetallicRoughness` |
+| Kresba | `baseColorTexture` |
+| Reliéf | `normalTexture` |
+| Stíny v koutech | `occlusionTexture` |
+| Svítící povrch | `emissiveFactor`, `emissiveTexture`, [`KHR_materials_emissive_strength`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_materials_emissive_strength/README.md) |
+| Opakování a posun textury | sampler, [`KHR_texture_transform`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_texture_transform/README.md) |
+| Otvory v textuře | `alphaMode` `MASK` |
+| Oboustranný povrch | `doubleSided` |
+| Sklo | [`KHR_materials_transmission`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_materials_transmission/README.md), [`KHR_materials_ior`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_materials_ior/README.md) |
+| Lak | [`KHR_materials_clearcoat`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_materials_clearcoat/README.md) |
+| Kartáčovaný kov | [`KHR_materials_anisotropy`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_materials_anisotropy/README.md) |
+| Látka | [`KHR_materials_sheen`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_materials_sheen/README.md) |
+| Zdroj světla | [`KHR_lights_punctual`](/oblasti/scena/dokumentace/glTF-rozsireni/KHR_lights_punctual/README.md) |
+| Obrázky textur | PNG nebo JPEG uložené v GLB |
+| Metadata | `extras` |
+
+<a id="kc88b1c"></a>
+## Metadata
+Metadata jsou objekt `model` v `extras` kořenového uzlu:
+```json
+{ "model": { "id": "<id>", "odhady_cm": { "<rozměr>": <hodnota> } } }
 ```
 
 <a id="kc2d5dd"></a>
 ## README modelu
 - **Obrázek:** náhled modelu hned pod nadpisem
 - **Místnost:** odkaz na objekt v místnosti
-- **Rozměry (cm):** odhady jsou označené
-- **Soubory:** odkazy na model pro stránku, model pro Blender, náhled a zdroj
-
-<a id="k549af8"></a>
-## Výroba
-- Model se vyrobí samostatně podle fotek a naměřených rozměrů.
+- **Rozměry:** odkaz na podklady v místnosti
+- **Soubory:** odkazy na model, náhled a zdroj
 
 <a id="k10ba05"></a>
 ## Schválení
-- Uživateli se předloží náhled samotného modelu ještě mimo scénu ke schválení.
+- Uživateli se předloží náhled samotného modelu mimo scénu.
 - Model je hotový, až ho uživatel schválí. Potom se zapíše do [seznamu modelů](/oblasti/scena/3d-modely/README.md#tbl-962dad).
