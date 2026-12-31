@@ -100,9 +100,6 @@ Kolik koupit a jak řezat, je v [soupisce dlaždic](pokladac/soupiska-dlazdic.pd
 ### Světla
 Šest nástěnných světel Rabalux Oslo 8271, tři na levé a tři na pravé zdi. Koupená nejsou. Polohy se doladí na konci.
 
-- **Výrobek:** [Rabalux 8271 Oslo na dekolamp.cz](https://www.dekolamp.cz/rabalux-8271-oslo-nastenne-svitidlo-e27-ip44.html)
-- **Technický výkres:** [Technický výkres světla](/oblasti/mistnost/rabalux-8271-oslo/technicky-vykres.png)
-
 <a id="tbl-b07cab"></a>
 **Vzdálenost světel od zadní zdi, na obou zdech stejná**
 
