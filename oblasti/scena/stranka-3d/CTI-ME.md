@@ -26,6 +26,7 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - `web/sud.js`, `web/narazec.js`, `web/vycep.js` a `web/mrizka.js` sud, naražeč, výčep a větrací mřížka, tvar je přímo v kódu
 - `web/strop.js` strop ze čtyř polí prken mezi trámy
 - `web/spojka.js` rychlospojka a dutá hadice na pivo a na vzduch, používá ji výčep i naražeč; vedení hadic je v `web/main.js` (`trasa`, `vedHadice`)
+- Světlo Rabalux 8271 Oslo: `web/rabalux-8271-oslo.js` je stejný soubor jako v `oblasti/scena/3d-modely/svetla/rabalux-8271-oslo/zdroj`, změnu udělej na obou místech
 - Kamna: `web/kamna.js`, `web/drevo.js`, `web/ohen.js`, `web/plameny.js`, `web/plamen-barva.js`, `web/polena-tvar.js` a `web/polena-poloha.js` jsou stejné soubory jako v `oblasti/scena/3d-modely/kamna/zdroj`, změnu udělej na obou místech
 - Pilíř s trubkou: `web/pilir.js` a `web/pilir-zarez.js` (tvar vybrání pro trám T4) jsou stejné jako v `oblasti/scena/3d-modely/pilir/zdroj`, `web/pilir-data.js` vyrábí `web/pilir-data.py` (textury pilíře a zadní zdi)
 - Zadní zeď: texturu `oblasti/scena/textury/textury-schvalene/zed-zadni.jpg` vyrobil `oblasti/scena/textury/skripty/zadni-zed.py`, zatím je bez dveří
