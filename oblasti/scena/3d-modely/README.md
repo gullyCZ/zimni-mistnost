@@ -12,7 +12,6 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Sud 50 litrů](sud/) | Schválený, je ve 3D stránce |
 | [Naražeč](narazec/) | Schválený, ve 3D stránce sedí na sudu, po vytažení sudu visí pod stolkem |
 | [Rabalux 8271 Oslo](svetla/rabalux-8271-oslo/) | Schválené |
-| [Rozvodná krabice](krabice/) | Schválená, ve 3D stránce zatím není |
 | [Vypínač](vypinac/) | Schválený, ve 3D stránce zatím není |
 | [Zásuvka](zasuvka/) | Schválená, ve 3D stránce zatím není |
 | [Větrací mřížka](mrizka/) | Schválená, ve 3D stránce je na čelní stěně |
