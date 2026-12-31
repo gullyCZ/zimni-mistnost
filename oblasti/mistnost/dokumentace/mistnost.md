@@ -80,14 +80,12 @@ Schválené jsou obě varianty, která se koupí, není rozhodnuté. Latě ani i
 
 **Staré dřevo**
 - [Staré dřevo, perodrážka 20 mm, mix šířek](https://palubky-online.cz/stare-drevo-perodrazka-20mm-x-mix-sirka-smrkborovice-ab-trida), délka 3,8 m, šířky 10, 12 a 15 cm (příklad z výkresu).
-- Cena 1 590 Kč/m² s DPH (ke dni 31. 12. 2026).
-- Spotřeba asi 9,7 m² (odhad), doporučeno koupit 11 m², tedy 17 490 Kč (ke dni 31. 12. 2026).
+- Spotřeba asi 9,7 m² (odhad), doporučeno koupit 11 m².
 - Ověřit v obchodě, jestli se do m² počítá i pero.
 
 **Palubky Tatran**
 - 12,5 x 96 x 3000 mm, třída BC, krycí šířka 88 mm, v balení 10 kusů.
 - 46 řad, nejméně 36 kusů (odhad), doporučeno koupit 5 balení, tedy 50 kusů.
-- Cenu zatím neznáme.
 
 <a id="ke0f390"></a>
 ### Dlažba
