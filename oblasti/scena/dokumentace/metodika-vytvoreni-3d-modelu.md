@@ -1,12 +1,33 @@
 # Metodika vytvoření 3D modelu
 Vytvoření [modelu](/oblasti/scena/dokumentace/definice.md#k5ab579) zahrnuje:
-1. Shromáždění fotek, naměřených rozměrů a technických listů.
-2. Určení [ID](#kdbc0e2) a založení [složky](#k5b3296).
-3. [Výrobu modelu](#k549af8) v GLB.
-4. Doplnění [metadat](#kc88b1c).
-5. Výrobu náhledu a obrázku z GLB.
-6. Sepsání [README](#kc2d5dd).
-7. [Schválení](#k10ba05).
+
+**Část A: Plán**
+1. **Podklady**
+   - a) Shromáždit fotky, naměřené rozměry a technické listy.
+2. **ID a složka**
+   - a) Určit ID podle oddílu [ID modelu](#kdbc0e2).
+   - b) Založit složku podle oddílu [Složka modelu](#k5b3296).
+3. **Projití nanečisto**
+   - a) Projít slovně kroky 5 až 8 a u každého říct, kde se práce může zaseknout.
+4. **Schválení plánu**
+
+**Část B: Realizace**
+
+5. **Geometrie** podle oddílu [Výroba](#k549af8)
+   - a) Vytvořit tvar a díly podle podkladů.
+   - b) Co v podkladech chybí, odhadnout.
+   - c) Všechno odhadnuté označit jako odhad.
+6. **Materiály** podle oddílu [Možnosti GLB](#k869dd1)
+   - a) Vytvořit povrch podle fotky.
+7. **Uložení do GLB**
+   - a) Uložit sítě a textury.
+   - b) Doplnit metadata podle oddílu [Metadata](#kc88b1c).
+   - c) Zkontrolovat soubor podle oddílu [Validátor](#k6a1cdf).
+8. **Kontrola a předání**
+   - a) Vyrobit z GLB náhled a obrázek.
+   - b) Sepsat README podle oddílu [README modelu](#kc2d5dd).
+   - c) Předložit model podle oddílu [Schválení](#k10ba05).
+   - d) Po schválení zapsat na GitHub.
 
 <a id="kab3817"></a>
 ## Zdroj informací o GLB
@@ -87,6 +108,10 @@ Metadata jsou objekt `model` v `extras` kořenového uzlu:
 ```json
 { "model": { "id": "<id>", "odhady_cm": { "<rozměr>": <hodnota> } } }
 ```
+
+<a id="k6a1cdf"></a>
+## Validátor
+Soubor GLB se kontroluje [validátorem od Khronosu](https://github.com/KhronosGroup/glTF-Validator), balíček `gltf-validator`.
 
 <a id="kc2d5dd"></a>
 ## README modelu
