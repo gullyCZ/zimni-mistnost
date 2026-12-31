@@ -20,7 +20,7 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - `web/data.js` textury zdí, stropů, trámů a kovu; vyrábí ho `web/data.py` (jen když se změní textury)
 - `web/chlap.js` postava; vyrábí ho `web/chlap.py` z `chlap.zip` rozbaleného do složky `chlap/`
 - `chlap.zip` (původní postava z MakeHumanu, 184 cm naboso, 188 cm v botách a s vlasy) tu není, má ho uživatel. Potřeba je jen pro nové spuštění `chlap.py`.
-- `oslo.py` model lampy Oslo 8271 pro Blender (`bpy`), `html.py` a `list.py` z něj skládají náhledy; `schema.py` schéma kabelů
+- `oslo.py` model lampy Oslo 8271 pro Blender (`bpy`), `html.py` a `list.py` z něj skládají náhledy
 - Nábytek: `lavice.py`, `stul.py` a `zidle.py` vyrobí tvar a dřevo (společné funkce v `drevo_nabytek.py`), `pec.py`, `pec-stul.py` a `pec-zidle.py` v Blenderu (`bpy`) dopočítají stíny a `web/lavice-data.py`, `web/stul-data.py` a `web/zidle-data.py` z toho složí `web/lavice.js`, `web/stul.js` a `web/zidle.js`
 - Stolek pod výčep: `stolek.py` tvar a dřevo, `pec-stolek.py` stíny, `pec-stolek-mistnost.py` stín na dlažbě, `web/stolek-data.py` z toho složí `web/stolek.js`
 - `web/sud.js`, `web/narazec.js`, `web/vycep.js` a `web/mrizka.js` sud, naražeč, výčep a větrací mřížka, tvar je přímo v kódu
@@ -37,7 +37,7 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - V panelu dostane objekt vlastní skupinu
 - Zkoušky: `zk7` panel, hledání a celá obrazovka, `zk8` tažení židlí, `zk9` strop a trámy, `zk10` sud, `zk11` výška postavy, `zk12` zaškrtávátka skupin, `zk13` naražeč, `zk14` kolize postavy, `zk15` dvojklik na výchozí hodnotu, `zk16` stolek a výčep, `zk17` barva trámů a reset skupiny, `zk18` a `zk19` natáčení výčepu, `zk20` a `zk21` společné kolize, `zk22` kurzory a tažení předmětů, `zk23` odpojení naražeče od sudu, `zk24` větrací mřížka a srovnání pohledu, `zk25` tři světla na každé zdi, `zk26` sekce panelu, společná barva dřeva a kapátko, `zk27` kamera uvnitř místnosti a záběr, `zk28` kamna, pilíř a zadní zeď, `zk29` kolečko a kamera u předmětů, `zk30` uložení pohledu do obrázku (potřebuje `numpy` a `Pillow`), `zk31` uložení a načtení nastavení. `zk26` až `zk29` a `zk31` běží bez vykreslování a na konci udělají přes `web/obrazek.py` jeden kontrolní obrázek ve 4K, `zk30` ho uloží přímo novým tlačítkem. `zk3` je starší, z doby před sbalovacím panelem, `zk32` strop ve čtyřech polích a tloušťka zdí a dlažby, `zk33` uzavřený pilíř s vybráním pro trám a otvorem pro trubku, `zk34` kapsy pro trámy ve zdech, `zk35` hadice a rychlospojky.
 - Samostatné modely s odkazy a technickými listy jsou ve složce `oblasti/scena/3d-modely`
-- `nahledy/` schválený náhled lampy, schéma kabelů, postava pod světlem
+- `nahledy/` schválený náhled lampy, postava pod světlem
 
 `data.py` a `oslo.py` berou textury z `oblasti/scena/textury/textury-schvalene` a trámy z `oblasti/scena/textury/textury/T1.npz` až `T4.npz`, které vyrobí `oblasti/scena/textury/skripty/tramy.py`. Pro samotnou úpravu stránky potřeba nejsou.
 
