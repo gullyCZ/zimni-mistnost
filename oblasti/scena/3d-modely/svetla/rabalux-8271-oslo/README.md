@@ -2,7 +2,7 @@
 ![Rabalux 8271 Oslo](nahled.png)
 
 - **Místnost:** [Světla](/oblasti/mistnost/dokumentace/mistnost.md#kade2ff)
-- **Rozměry (cm):** výška 26,5, od zdi 28, průměr klobouku 24
+- **Rozměry:** [technický výkres](/oblasti/mistnost/rabalux-8271-oslo/technicky-vykres.png)
 
 <a id="k62a8e5"></a>
 ## Soubory:
