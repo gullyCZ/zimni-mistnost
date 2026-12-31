@@ -16,4 +16,4 @@ Vytvoření objektu scény zahrnuje výrobu jeho 3D modelu, schválení náhledu
 ## Vložení do scény
 - Objekt se přidá do scény a scéna se sestaví podle [popisu sestavení](/oblasti/scena/stranka-3d/CTI-ME.md#kd72673).
 - V panelu dostane vlastní skupinu a jeho nastavení se ukládá do konfigurace.
-- Do složky objektu se přidá `README.md` se stavem, rozměry a odkazy na výrobek. Objekt se zapíše do [seznamu modelů](/oblasti/scena/3d-modely/README.md#tbl-962dad).
+- Do složky objektu se přidá `README.md` podle vzoru [Rabalux 8271 Oslo](/oblasti/scena/3d-modely/svetla/rabalux-8271-oslo/README.md). Objekt se zapíše do [seznamu modelů](/oblasti/scena/3d-modely/README.md#tbl-962dad).
