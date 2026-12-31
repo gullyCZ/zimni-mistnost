@@ -4,6 +4,7 @@
 
 <a id="k62a8e5"></a>
 ## Soubory:
-- **Model pro stránku:** `oblasti/scena/stranka-3d/web/main.js`
-- **Model pro Blender:** `oblasti/scena/stranka-3d/oslo.py`
-- **Náhledy:** `oblasti/scena/stranka-3d/nahledy`
+- **Model pro stránku:** [rabalux-8271-oslo.js](/oblasti/scena/stranka-3d/web/rabalux-8271-oslo.js)
+- **Model pro Blender:** [rabalux-8271-oslo.glb](rabalux-8271-oslo.glb)
+- **Náhledy:** [k otáčení](https://gullycz.github.io/zimni-mistnost/oblasti/scena/3d-modely/svetla/rabalux-8271-oslo/nahled.html), [obrázek](nahled.png)
+- **Zdroj:** [zdroj](zdroj)
