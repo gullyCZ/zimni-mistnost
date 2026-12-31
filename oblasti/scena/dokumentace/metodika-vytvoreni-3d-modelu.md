@@ -12,8 +12,18 @@ Vytvoření [modelu](/oblasti/scena/dokumentace/definice.md#k5ab579) zahrnuje:
 ## Zdroj informací o GLB
 - Všechno o GLB se čerpá ze [specifikace glTF 2.0](https://gullycz.github.io/zimni-mistnost/oblasti/scena/dokumentace/glTF-2.0.html).
 - Všechno o rozšíření se čerpá z jeho dokumentu, na který vede odkaz v [tabulce](#tbl-4564a4).
-- Claude čte specifikaci i dokumenty rozšíření přímo z repozitáře přes `gh api`, ne z webu. Specifikace je v souboru `oblasti/scena/dokumentace/glTF-2.0.html`.
-- Co v nich není, si Claude nedomýšlí. Oznámí uživateli, že to nenašel, a vyžádá si připojení k jinému zdroji.
+- Jak stavět model úsporně, se čerpá z [návodu Khronosu](/oblasti/scena/dokumentace/RealtimeAssetCreationGuidelines.md).
+- Claude čte specifikaci, dokumenty rozšíření i návod přímo z repozitáře přes `gh api`, ne z webu. Specifikace je v souboru `oblasti/scena/dokumentace/glTF-2.0.html`.
+- Co v nich není, si Claude nedomýšlí a [hledá to jinde](#k96ac9f).
+
+<a id="k96ac9f"></a>
+## Co metodika neřeší
+Když metodika na něco nemá postup:
+1. Claude ho hledá v relevantních zdrojích. Relevantní zdroj je ten, kdo za danou věc odpovídá: autor standardu, výrobce nástroje nebo věci a podklady z místnosti.
+2. Když ho nenajde, zeptá se uživatele.
+3. Teprve potom navrhne vlastní řešení, které dodržuje tuhle metodiku.
+
+Vždy se vybírá řešení, které je nejblíž skutečnosti, a zdůvodnění se zapíše do [README modelu](#kc2d5dd). Postup, který uživatel schválí, se doplní do metodiky, aby platil i pro další modely.
 
 <a id="kdbc0e2"></a>
 ## ID modelu
@@ -34,6 +44,7 @@ Každý model má jedinečné ID shodné s názvem jeho složky.
 ## Výroba
 - GLB je jediný zdroj modelu, náhled i scéna ho načítají.
 - Model používá jen [možnosti GLB](#k869dd1) z tabulky.
+- Model má jen tolik geometrie, kolik je potřeba, aby vypadal skutečně. Drobné detaily se dělají reliéfem v textuře.
 - Rozměry odpovídají podkladům v místnosti, chybějící se odhadnou a zapíšou do [metadat](#kc88b1c).
 
 <a id="k869dd1"></a>
@@ -82,9 +93,11 @@ Metadata jsou objekt `model` v `extras` kořenového uzlu:
 - **Obrázek:** náhled modelu hned pod nadpisem
 - **Místnost:** odkaz na objekt v místnosti
 - **Rozměry:** odkaz na podklady v místnosti
+- **Rozhodnutí:** zdůvodnění zvolených řešení
 - **Soubory:** odkazy na model, náhled a zdroj
 
 <a id="k10ba05"></a>
 ## Schválení
 - Uživateli se předloží náhled samotného modelu mimo scénu.
+- Uživatel posoudí vzhled i to, jestli mu náhled běží plynule.
 - Model je hotový, až ho uživatel schválí. Potom se zapíše do [seznamu modelů](/oblasti/scena/3d-modely/README.md#tbl-962dad).
