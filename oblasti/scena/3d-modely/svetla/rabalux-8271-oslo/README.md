@@ -1,6 +1,5 @@
 # Rabalux 8271 Oslo
-- **Stav:** Schválené
-- **Rozměry (cm):** výška 26,5, od zdi 28, průměr klobouku 24, závit E27
+- **Rozměry (cm):** výška 26,5, od zdi 28, průměr klobouku 24
 
 <a id="kbcbc51"></a>
 ## Technický výkres:
