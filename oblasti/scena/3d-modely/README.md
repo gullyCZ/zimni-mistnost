@@ -11,7 +11,7 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Výčep Lindr Pygmy](vycep/) | Schválený, ve 3D stránce stojí na stolku |
 | [Sud 50 litrů](sud/) | Schválený, je ve 3D stránce |
 | [Naražeč](narazec/) | Schválený, ve 3D stránce sedí na sudu, po vytažení sudu visí pod stolkem |
-| [Nástěnné světlo Oslo 8271](svetlo-oslo-8271/) | Schválené, ve 3D stránce jich je šest |
+| [Rabalux 8271 Oslo](svetla/rabalux-8271-oslo/) | Schválené |
 | [Rozvodná krabice](krabice/) | Schválená, ve 3D stránce zatím není |
 | [Vypínač](vypinac/) | Schválený, ve 3D stránce zatím není |
 | [Zásuvka](zasuvka/) | Schválená, ve 3D stránce zatím není |
