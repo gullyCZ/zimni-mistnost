@@ -51,9 +51,11 @@ def normaly(s):
     N=M[j];return N/np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-12)
 # ---- baňka: polovina šířky obrysu na fotce (obrazové body)
 OBRYS=[(4.5,0),(5,12),(10,36),(15,48.5),(20,58),(30,73),(40,84.5),(50,97.5),(60,113),(80,168),(100,213.5),(120,246),(140,271.5),(160,292),(180,308.5),(200,323),(240,346),(280,360),(320,368.5),(360,371.5),(400,368),(440,360.5),(520,344.5),(600,329),(680,313.5),(760,298.5),(840,284),(920,269),(1000,253.5),(1080,237),(1160,220),(1200,210),(1240,191.5),(1258,178),(1270,165),(1277,155),(1284,147.5),(1292,143)]
+POTISK=(-43.5,-65.)                                        # výška pásu s potiskem
 def banka():
     q=np.array(OBRYS,float);r,y=q[:,1]*SH,Y(q[:,0]);t=np.r_[0,np.cumsum(np.hypot(np.diff(r),np.diff(y)))];cr,cy=CubicSpline(t,r),CubicSpline(t,y);u=np.linspace(0,t[-1],3000);R,H=np.maximum(cr(u),0),cy(u)
-    R*=32/R.max();uh=np.unwrap(np.arctan2(np.gradient(H),np.gradient(R)));w=np.r_[0,np.cumsum(np.abs(np.diff(uh))*9+np.diff(u)*.16)];k=np.interp(np.linspace(0,w[-1],57),w,np.arange(3000));return rotace([(np.interp(i,range(3000),R),np.interp(i,range(3000),H))for i in k],72)
+    R*=32/R.max();uh=np.unwrap(np.arctan2(np.gradient(H),np.gradient(R)));w=np.r_[0,np.cumsum(np.abs(np.diff(uh))*9+np.diff(u)*.16)];k=np.interp(np.linspace(0,w[-1],57),w,np.arange(3000));s=rotace([(np.interp(i,range(3000),R),np.interp(i,range(3000),H))for i in k],72)
+    s.U[:,1]=(POTISK[0]-s.P[:,1])/(POTISK[0]-POTISK[1]);return s   # textura potisku kryje jen svůj pás, jinde se opakuje její čistý okraj
 # ---- skleněná nožka: rozšířené hrdlo, válec, stisknutá část a trubička; [obrazový řádek, poloměr do šířky, poloměr do hloubky] v mm
 NOZKA=[(1289,12.2,12.2),(1286,10.8,10.8),(1280,8.6,8.6),(1270,6.7,6.7),(1255,5.9,5.9),(1235,5.7,5.7),(1120,5.7,5.7),(1000,5.7,5.7),(980,5.6,5.4),(963,5.1,4.4),(945,4.6,3.2),(928,4.4,2.5),(919,4.45,2.5),(910,4.55,2.5),(901,4.68,2.65),(892,4.75,2.75),(882,4.75,2.75),(872,4.7,2.75),(864,4.55,2.65),(858,4.3,2.5),(850,3.3,2.2),(846,2.3,1.95),(842,1.78,1.78),(835,1.72,1.72),(600,1.72,1.72),(290,1.72,1.72),(278,1.66,1.66),(271,1.35,1.35),(267.5,.8,.8),(266.5,0,0)]
 def nozka():
@@ -119,7 +121,7 @@ def uvazy():
             z.append(trubka([c-e*.9+[0,.9*(1 if d in(-1/3,1/3)else -1),0],np.r_[0,c[1]+1.2,0]+e*3.2,np.r_[0,c[1]+1.3,0]+e*1.72],.07,seg=4,konce=False))
     return spoj(*z)
 def dily():
-    d,iz=dratky();return{'Banka':(banka(),'sklo'),'Nozka':(nozka(),'nozka'),'Izolace vodicu':(iz,'nozka'),'Patice':(patice(),'mosaz'),'Vnitrek patice':(vnitrek(),'vnitrek'),'Izolator':(izolator(),'plast'),'Kontakt':(kontakt(),'cin'),
+    d,iz=dratky();return{'Banka':(banka(),'sklo'),'Nozka':(nozka(),'nozka'),'Izolace vodicu':(iz,'nozka'),'Patice':(patice(),'mosaz'),'Vnitrek patice':(vnitrek(),'vnitrek'),'Izolator':(izolator(),'plast'),'Kontakt':(kontakt(),'kontakt'),
         'LED pasek':(spirala(),'pasek'),'Dratky':(d,'drat'),'Uvazy':(uvazy(),'drat'),'Medeny drat':(med(),'med'),'Buzirka':(buzirka(),'plast')}
 if __name__=='__main__':
     for n,(s,m)in dily().items():print(f'{n:16s}{m:9s}{len(s.P):6d} bodů {len(s.T):6d} trojúhelníků',s.P.min(0).round(2),s.P.max(0).round(2))

@@ -35,5 +35,7 @@
  "medeny_drat_prumer": 0.048,
  "uvazy_drat_prumer": 0.014,
  "buzirka_prumer": 0.136,
- "zdroj_svetla_od_spicky_patice": 9.7
+ "zdroj_svetla_od_spicky_patice": 9.7,
+ "potisk_zacatek_od_spicky_patice": 4.6,
+ "potisk_konec_od_spicky_patice": 6.2
 }
