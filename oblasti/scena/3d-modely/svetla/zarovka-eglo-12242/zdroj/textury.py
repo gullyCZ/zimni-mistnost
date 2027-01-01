@@ -1,7 +1,7 @@
 """Nakreslí textury patice a LED pásku a uloží sítě pro sestav.mjs. Použití: python3 textury.py <pracovní složka>"""
 import sys,json,numpy as np
 from scipy.ndimage import gaussian_filter
-from PIL import Image
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from tvar import *
 OUT=sys.argv[1];rng=np.random.default_rng(12242);D=dily();lin=lambda c:(np.array(c)/255.)**2.2
 def uloz(A,f,srgb=False):Image.fromarray((np.clip(A**(1/2.2) if srgb else A,0,1)*255+.5).astype('u1')).save(f'{OUT}/{f}',quality=92,subsampling=0,optimize=True)
@@ -17,5 +17,28 @@ h,w=256,512;v=(np.arange(h)+.5)/h;t=D['LED pasek'][0];pr=np.unique(t.U[:,1]);W=n
 zel,ora=lin((202,196,152)),lin((232,166,118));k=np.clip((v-.5)/.012+.5,0,1)[:,None,None];C=(ora*(1-k)+zel*k)*np.ones((h,w,1));s=np.exp(-((v-.5)/.014)**2)[:,None,None]
 C=C*(1-.35*s)*(1-.2*(1-ven[:,None,None]))*(1+.025*sum_(h,w,3,8)[...,None]);uloz(C,'pasek-barva.jpg',True)
 E=(.42+.58*ven)[:,None,None]*(1-.45*s)*(np.array([1,1,1.])*np.ones((h,w,1)));uloz(E,'pasek-svit.jpg',True)
+# potisk na skle: kreslí se jako na fotce rozsvicena.webp, tedy paticí dolů, a nakonec se otočí o 180 stupňů
+# vodorovně úhel kolem baňky (0 vepředu), svisle vzdálenost od špičky kontaktu v mm; průsvitná barva jen ztmaví sklo
+W,V=4096,645;R0=21.8;mm=W/(2*pi*R0);PX=lambda u:(u+180)/360*W;PY=lambda q:(-POTISK[1]-q)*mm
+o=Image.new('L',(W,V),0);k=ImageDraw.Draw(o);pismo=lambda v:ImageFont.load_default(v*mm)
+for r,napis in[(61.6,'ST64 220-240V~50/60Hz'),(59.9,'E27 4.9W 44mA 360lm'),(58.2,'2200-6500K 12242'),(56.5,'128649 22204c'),(54.8,'Eglo Leuchten GmbH'),(53.1,'Heiligkreuz 22,'),(51.4,'6136 Pill/Austria')]:k.text((PX(-163),PY(r)),napis,fill=185,font=pismo(1.45),anchor='lm')
+# trojúhelník u adresy: body jsou odečtené z fotky a srovnané do rovnostranného trojúhelníku, s je podíl šířky a v podíl výšky; význam znaku není ověřený
+TV=4.2*mm;tr=lambda s,v:(PX(-125.5)+(s-.5)*TV*1.1547,PY(49.1)-v*TV);cara=lambda b,w,f=185:k.line([tr(*p)for p in b],fill=f,width=w,joint='curve')
+cara([(0,0),(1,0),(.5,1),(0,0),(1,0)],4)
+sx,sy=tr(.525,.325);r=.32*TV;k.ellipse((sx-r,sy-r,sx+r,sy+r),outline=185,width=4)
+cara([(.281,.556),(.528,.347),(.705,.152)],4);cara([(.66,.53),(.528,.347),(.346,.149)],4)
+k.arc((sx-.8*r,sy-.8*r,sx+.8*r,sy+.8*r),215,325,fill=185,width=5);cara([(.778,.59),(.737,.37)],12)
+# značka CE podle nařízení (ES) č. 765/2008, příloha II: výška 20 dílů, oblouky o poloměrech 10 a 7, středy C a E 17 dílů od sebe
+c_=Image.new('L',(1120,800),0);q=ImageDraw.Draw(c_);K_=40
+for x0 in(10,27):
+    q.ellipse([(x0-10)*K_,0,(x0+10)*K_-1,799],fill=255);q.ellipse([(x0-7)*K_,3*K_,(x0+7)*K_-1,17*K_-1],fill=0);q.rectangle([(x0+1)*K_,0,1120,800],fill=0)
+q.rectangle([19.8*K_,8.5*K_,26*K_-1,11.5*K_-1],fill=255)
+h=4.7*mm;c_=c_.resize((round(h*1.4),round(h)),Image.LANCZOS).point(lambda x:x*235//255);o.paste(c_,(round(PX(122)),round(PY(55)-h/2)))
+ob=lambda u,q,a,b,f=235:k.rounded_rectangle((PX(u)-a*mm,PY(q)-b*mm,PX(u)+a*mm,PY(q)+b*mm),min(a,b)*.5*mm,fill=f)
+for r,napis in(48.6,'certified'),(47,'product'):k.text((PX(14),PY(r)),napis,fill=185,font=pismo(1.5),anchor='lm')
+ob(117.5,55,.25,2.35)   # svislá čára vedle značky CE, je na fotce
+h_=(np.asarray(o.filter(ImageFilter.GaussianBlur(.8)).resize((W,512),Image.LANCZOS))/255.)[...,None];h_[:6]=h_[-6:]=0
+T=np.array([1,1,1.])*(1-h_)+lin((168,157,147))*h_;T=np.roll(T[::-1,::-1],W//2,1)
+Image.fromarray((np.clip(T,0,1)**(1/2.2)*255+.5).astype('u1')).quantize(64,dither=Image.Dither.NONE).convert('RGB').save(OUT+'/potisk.png',optimize=True)
 json.dump({n:{'m':m,'p':(s.P/1000).round(7).ravel().tolist(),'n':s.N.round(5).ravel().tolist(),'u':s.U.round(5).ravel().tolist(),'t':s.T.ravel().tolist()}for n,(s,m)in D.items()},open(OUT+'/site.json','w'))
 print(sum(len(s.T)for s,_ in D.values()),'trojúhelníků, pásek',round(t.delka),'mm')
