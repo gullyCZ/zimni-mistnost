@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_timeout(12000);g.evaluate('__t.vid(__t.clovek,true)')
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=180000);g.wait_for_timeout(1500);g.evaluate('__t.vid(__t.clovek,true)')
     S=lambda:g.evaluate('(()=>{const t=__t;return{st:[t.stolek.x,t.stolek.y],sud:[t.sud.x,t.sud.y],vyc:[t.vycep.x,t.vycep.y],had:t.HG.visible,post:[t.clovek.x,t.clovek.y]}})()');I=lambda i:g.evaluate(f"document.querySelector('{i}').textContent")
     F=lambda n:(g.wait_for_timeout(500),g.locator('#p').screenshot(path=f'web/{n}.png'))
     print(S(),I('#tinfo'),I('#pinfo'),I('#kinfo'));F('w1')

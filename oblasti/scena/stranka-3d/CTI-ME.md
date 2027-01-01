@@ -19,6 +19,7 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - `web/start.js` načte knihovnu Rapier a modely z GLB a pak stránku; `web/kolize.js` společné kolize: každý předmět je těleso složené ze skutečných dílů modelu, pohyb se zastaví o první překážku. Nový předmět se přidá v `web/main.js` mezi tělesa (`telo({...})`)
 - Rapier (`@dimforge/rapier3d-compat`) je pod licencí Apache-2.0
 - `web/build.py` HTML, styly a složení do jednoho souboru
+- Číslo verze stránky je `VERZE` v `web/build.py` a ukazuje se vpravo pod obrazem. S každou změnou stránky se zvýší o jedna a změní se datum
 - `web/data.js` textury zdí, stropů a trámů; vyrábí ho `web/data.py` (jen když se změní textury)
 - `web/chlap.js` postava; vyrábí ho `web/chlap.py` z `chlap.zip` rozbaleného do složky `chlap/`
 - `chlap.zip` (původní postava z MakeHumanu, 184 cm naboso, 188 cm v botách a s vlasy) tu není, má ho uživatel. Potřeba je jen pro nové spuštění `chlap.py`.
@@ -29,6 +30,7 @@ python3 web/zk7.py          # zkoušky v prohlížeči (Playwright): zk7 až zk3
 - `web/spojka.js` rychlospojka a dutá hadice na pivo a na vzduch, používá ji výčep i naražeč; vedení hadic je v `web/main.js` (`trasa`, `vedHadice`)
 - Modely z GLB načítá `web/modely.js`, další se přidá do `CESTY`. Zatím jsou to světlo Rabalux 8271 Oslo a žárovka EGLO 12242, na místo je dává `web/main.js` (`NAZED`, `DOOBJIMKY`) a výšky si měří na nich (`OK`)
 - Sklo z GLB kreslí `sklo` v `web/modely.js` ve dvou vrstvách, aby se místnost nemusela kreslit dvakrát
+- Načítací obrazovka je v `web/build.py` (`#nacitani`), zmizí, až jsou v `web/main.js` načtené všechny obrázky (`nac`). Nový obrázek se proto musí načítat přes `nac`. Ukazují se na ní i chybové hlášky (`#chyba`)
 - Kamna: `web/kamna.js`, `web/drevo.js`, `web/ohen.js`, `web/plameny.js`, `web/plamen-barva.js`, `web/polena-tvar.js` a `web/polena-poloha.js` jsou stejné soubory jako v `oblasti/scena/3d-modely/kamna/zdroj`, změnu udělej na obou místech
 - Pilíř s trubkou: `web/pilir.js` a `web/pilir-zarez.js` (tvar vybrání pro trám T4) jsou stejné jako v `oblasti/scena/3d-modely/pilir/zdroj`, `web/pilir-data.js` vyrábí `web/pilir-data.py` (textury pilíře a zadní zdi)
 - Zadní zeď: texturu `oblasti/scena/textury/textury-schvalene/zed-zadni.jpg` vyrobil `oblasti/scena/textury/skripty/zadni-zed.py`, zatím je bez dveří
