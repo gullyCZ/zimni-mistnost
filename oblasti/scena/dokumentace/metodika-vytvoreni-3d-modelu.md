@@ -24,7 +24,7 @@ Vytvoření [modelu](/oblasti/scena/dokumentace/definice.md#k5ab579) zahrnuje:
    - b) Doplnit metadata podle oddílu [Metadata](#kc88b1c).
    - c) Zkontrolovat soubor podle oddílu [Validátor](#k6a1cdf).
 8. **Kontrola a předání**
-   - a) Vyrobit z GLB náhled a obrázek. I v náhledu platí pravidlo [kolizí](/oblasti/scena/dokumentace/pravidla.md#k44a448), a to pro kameru, všechny díly i pomůcky náhledu.
+   - a) Vyrobit z GLB náhled a obrázek. I v náhledu platí pravidlo [kolizí](/oblasti/aplikace/dokumentace/pravidla.md#k44a448), a to pro kameru, všechny díly i pomůcky náhledu.
    - b) Vyzkoušet kolize: poslat každý pohyblivý díl schválně do ostatních a ověřit, že se zastaví na dotyku.
    - c) Sepsat README podle oddílu [README modelu](#kc2d5dd).
    - d) Předložit model podle oddílu [Schválení](#k10ba05).
