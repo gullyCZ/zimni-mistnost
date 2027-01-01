@@ -1,4 +1,4 @@
-# Vyrobí celý model a náhled. Předtím v téhle složce: npm install, pip install numpy scipy Pillow
+# Vyrobí celý model a náhled. Předtím v téhle složce: npm install, pip install numpy scipy Pillow resvg_py
 import subprocess,tempfile,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)));ID='zarovka-eglo-12242';b=lambda *a:subprocess.run(a,check=True)
 with tempfile.TemporaryDirectory() as t:

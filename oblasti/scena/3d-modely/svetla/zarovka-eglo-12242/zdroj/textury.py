@@ -1,7 +1,7 @@
 """Nakreslí textury patice a LED pásku a uloží sítě pro sestav.mjs. Použití: python3 textury.py <pracovní složka>"""
-import sys,json,numpy as np
+import sys,json,io,numpy as np,resvg_py
 from scipy.ndimage import gaussian_filter
-from PIL import Image,ImageDraw,ImageFont,ImageFilter
+from PIL import Image,ImageChops,ImageDraw,ImageFont,ImageFilter
 from tvar import *
 OUT=sys.argv[1];rng=np.random.default_rng(12242);D=dily();lin=lambda c:(np.array(c)/255.)**2.2
 def uloz(A,f,srgb=False):Image.fromarray((np.clip(A**(1/2.2) if srgb else A,0,1)*255+.5).astype('u1')).save(f'{OUT}/{f}',quality=92,subsampling=0,optimize=True)
@@ -37,6 +37,13 @@ h=4.7*mm;c_=c_.resize((round(h*1.4),round(h)),Image.LANCZOS).point(lambda x:x*23
 ob=lambda u,q,a,b,f=235:k.rounded_rectangle((PX(u)-a*mm,PY(q)-b*mm,PX(u)+a*mm,PY(q)+b*mm),min(a,b)*.5*mm,fill=f)
 for r,napis in(48.6,'certified'),(47,'product'):k.text((PX(14),PY(r)),napis,fill=185,font=pismo(1.5),anchor='lm')
 ob(117.5,55,.25,2.35)   # svislá čára vedle značky CE, je na fotce
+# loga Zigbee a Bluetooth z původních SVG: tvar se nemění, jen dostane stejný odstín jako značka CE; převodník nezná jednotku pt v záhlaví SVG, proto se vynechá; u je úhel středu, q výška středu, v výška loga v mm
+polomer=lambda q:np.interp(-q,Y([b[0]for b in OBRYS]),[b[1]*SH for b in OBRYS])
+def logo(soubor,u,q,v,maska):
+    a=np.asarray(Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=open(soubor).read().replace('pt"','"'),height=1000)))).convert('RGBA'),float)/255;m=Image.fromarray((maska(a)*235+.5).astype('u1'))
+    h=v*mm;m=m.resize((round(h*m.width/m.height*R0/polomer(q)),round(h)),Image.LANCZOS);l=Image.new('L',(W,V),0);l.paste(m,(round(PX(u)-m.width/2),round(PY(q)-m.height/2)));o.paste(ImageChops.lighter(o,l))
+logo('zigbee.svg',9,50.8,4.4,lambda a:a[...,3])
+logo('bluetooth.svg',131,60.1,4.9,lambda a:a[...,3]*np.clip((1-a[...,0])/(1-10/255),0,1))   # bílý znak uvnitř je čisté sklo
 h_=(np.asarray(o.filter(ImageFilter.GaussianBlur(.8)).resize((W,512),Image.LANCZOS))/255.)[...,None];h_[:6]=h_[-6:]=0
 T=np.array([1,1,1.])*(1-h_)+lin((168,157,147))*h_;T=np.roll(T[::-1,::-1],W//2,1)
 Image.fromarray((np.clip(T,0,1)**(1/2.2)*255+.5).astype('u1')).quantize(64,dither=Image.Dither.NONE).convert('RGB').save(OUT+'/potisk.png',optimize=True)
