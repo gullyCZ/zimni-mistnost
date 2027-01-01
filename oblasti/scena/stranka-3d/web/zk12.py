@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright as P
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)')
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=180000);g.wait_for_timeout(1500);g.evaluate('__t.vid(__t.clovek,true)')
     V=lambda:g.evaluate("({svetla:__t.lampy.map(l=>+l.videt).join(''),zidle:__t.zidle.map(l=>+l.videt+':'+l.y).join(' '),tramy:__t.tramy.map(l=>+l.videt).join(''),ost:[__t.clovek,__t.lavice,__t.stul,__t.sud].map(o=>+o.videt).join(''),chk:[...document.querySelectorAll('.zap input')].map(c=>+c.checked).join('')})")
     Z=lambda i:(g.click(f'.k[data-id={i}] .zap'),g.wait_for_timeout(250))
     print('zacatek',V());g.screenshot(path='web/w1.png')

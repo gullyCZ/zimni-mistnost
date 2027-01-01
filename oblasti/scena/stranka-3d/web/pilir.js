@@ -10,9 +10,10 @@ export const P={licna:243,zed:280,hloubka:50,vyska:236,tramDole:218,tramSirka:16
  pruduch:{a:15,x:269.75,y:25.5,dno:5}};
 export const ANTRACIT='#5a5b5d';                                // stejný odstín jako lak kamen (kamna.js)
 const JAS=[1.45,1.95];                                          // aby cihly v náhledu měly stejný odstín jako schválená zeď
-/* zdi = čáry zdí, u kterých pilíř stojí (cm): zadni(x) a prava(y). V náhledu jsou rovné, v místnosti trochu šikmo */
-export function pilir(D,env,kresli,zdi={zadni:()=>0,prava:()=>P.zed}){
- const G=new THREE.Group();G.scale.setScalar(.01);const TL=new THREE.TextureLoader();
+/* nac = kdo hlídá, že jsou obrázky načtené (THREE.LoadingManager), není povinný.
+   zdi = čáry zdí, u kterých pilíř stojí (cm): zadni(x) a prava(y). V náhledu jsou rovné, v místnosti trochu šikmo */
+export function pilir(D,env,kresli,zdi={zadni:()=>0,prava:()=>P.zed},nac){
+ const G=new THREE.Group();G.scale.setScalar(.01);const TL=new THREE.TextureLoader(nac);
  const tex=u=>{const t=TL.load(u,kresli);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
  const bin=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
  const add=(g,m,n)=>{const o=new THREE.Mesh(g,m);o.name=n;o.castShadow=o.receiveShadow=true;G.add(o);return o};

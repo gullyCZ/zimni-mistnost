@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright as P
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)')
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=180000);g.wait_for_timeout(1500);g.evaluate('__t.vid(__t.clovek,true)')
     V=lambda:g.evaluate("[...document.querySelectorAll('#panel .k:not(#konf)')].filter(k=>!k.hidden).map(k=>k.querySelector('.hl').textContent+(k.querySelector('.telo').hidden?'':' +'))")
     print('start',V());g.mouse.move(700,400);g.wait_for_timeout(300);g.screenshot(path='web/v1.png')
     for t in('žid','zid','své','sve','st','nabytek','xyz',''):g.fill('#hledej',t);print(repr(t),V(),'nic' if g.is_visible('#nic') else '')
@@ -15,6 +15,6 @@ with P() as p:
     R=lambda:g.evaluate("(()=>{const c=document.querySelector('#p');return [c.clientWidth,c.clientHeight,!!document.fullscreenElement,document.querySelector('.s').classList.contains('plna')]})()")
     g.click('#cela');g.wait_for_timeout(1200);print('cela',R());g.mouse.move(800,300);g.wait_for_timeout(300);g.screenshot(path='web/v3.png')
     print('exit API',g.evaluate("Promise.race([document.exitFullscreen().then(()=>'ok',e=>''+e),new Promise(r=>setTimeout(()=>r('ceka'),3000))])"),R())
-    g.close();g=b.new_page(viewport={'width':1600,'height':900});g.on('pageerror',lambda e:er.append(str(e)));g.add_init_script("Element.prototype.requestFullscreen=function(){return Promise.reject(new Error('x'))}");g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_timeout(9000)
+    g.close();g=b.new_page(viewport={'width':1600,'height':900});g.on('pageerror',lambda e:er.append(str(e)));g.add_init_script("Element.prototype.requestFullscreen=function(){return Promise.reject(new Error('x'))}");g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=180000);g.wait_for_timeout(1500)
     g.hover('#p');g.click('#cela');g.wait_for_timeout(500);print('bez API',R());g.keyboard.press('Escape');g.wait_for_timeout(500);print('Esc',R());g.click('#cela');g.wait_for_timeout(400);g.click('#cela');g.wait_for_timeout(400);print('ikonou',R())
     g.set_viewport_size({'width':390,'height':844});g.wait_for_timeout(500);print(g.evaluate('document.documentElement.scrollWidth'));g.screenshot(path='web/v4.png');print(er)
