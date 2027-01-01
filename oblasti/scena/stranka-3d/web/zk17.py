@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os,cv2,numpy as np,json
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_timeout(12000);F=lambda n:(g.mouse.move(5,5),g.wait_for_timeout(500),g.locator('#p').screenshot(path=f'web/{n}.png'));ST=lambda:json.loads(g.evaluate('__t.stav()'));s0=ST();F('w1');BEZ=lambda q:{k:v for k,v in q.items() if k!='postava'}          # posunutý nábytek smí postavu odstrčit
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_timeout(12000);F=lambda n:(g.mouse.move(5,5),g.wait_for_timeout(500),g.locator('#p').screenshot(path=f'web/{n}.png'));ST=lambda:json.loads(g.evaluate('__t.stav()'));s0=ST();F('w1');BEZ=lambda q:{k:v for k,v in q.items() if k!='postava'}          # posunutý nábytek smí postavu odstrčit
     g.click('[aria-controls=telo-strop]')
     for i,h in enumerate(('#ebd1a7','#bd7a42','#5c6f4c')):g.click(f'[data-e="{h}"]');F(f'w{i+2}')
     g.evaluate("(()=>{const e=document.querySelector('#rv');e.value='#335577';e.dispatchEvent(new Event('input'))})()");print('vlastni',ST()['strop'][5]);g.click('[data-e="#ebd1a7"]')

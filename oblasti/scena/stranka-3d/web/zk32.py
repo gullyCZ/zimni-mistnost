@@ -6,7 +6,7 @@ from obrazek import obrazek
 F=sys.argv[1] if len(sys.argv)>1 else 'index.html';V=sys.argv[2] if len(sys.argv)>2 else 'web/zk32'
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);er=[]
-    g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+os.getcwd()+'/'+F);g.wait_for_function('window.__t',timeout=120000)
+    g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');g.on('pageerror',lambda e:er.append(str(e)));g.goto('http://localhost:8000/oblasti/scena/stranka-3d/'+F);g.wait_for_function('window.__t',timeout=120000)
     if 'pred' not in F:
         g.evaluate("()=>{__t.render0=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}")
         o=g.evaluate("""()=>{const t=__t,M=t.strop().parent,v=[],vyber=(o,n)=>{const g=o.geometry;v.push({n,p:[...g.attributes.position.array].map(x=>x*100),i:[...g.index.array]})};

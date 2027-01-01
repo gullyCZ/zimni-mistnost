@@ -4,7 +4,7 @@ import os,json
 from obrazek import obrazek
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}')      # místo kreslení se jen srovnají polohy
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}')      # místo kreslení se jen srovnají polohy
     def ok(n,a):print('OK ' if a else 'CHYBA',n);assert a,n
     B=lambda:g.evaluate('__t.DREVO.map(q=>q.barva)');I=lambda:g.inner_text('#binfo');T=lambda:g.evaluate('__t.tramyB.barva');SUR='#ebd1a7'
     SEK=lambda:g.evaluate("[...document.querySelectorAll('.sek')].filter(q=>!q.hidden).map(q=>[q.querySelector('.sn').textContent,[...q.querySelectorAll('.k')].filter(k=>!k.hidden).map(k=>k.querySelector('.hl')?.textContent||k.id)])")
@@ -56,7 +56,7 @@ with P() as p:
     g.fill('#hledej','barva dreva');q=najdi('lampa',5);kap();g.mouse.click(*q);la=B();ok(f'lampa: {la[0]} | {I()}',len(set(la))==1 and la[0] not in(SUR,sd[0]))
     print('ms na jedno zjištění',round(g.evaluate("()=>{const a=performance.now();for(let i=0;i<10;i++)__t.podKapatkem({clientX:300+i*40,clientY:400});return(performance.now()-a)/10}"),1))
     # odkud ne
-    g.click('.k[data-id=barva] .res');g.evaluate("for(const l of __t.lampy){l.zarovka='cira';l.banka=true}__t.clovek.videt=true;__t.vse()");z=B()
+    g.click('.k[data-id=barva] .res');g.evaluate("for(const l of __t.lampy){l.zarovka='zadna';l.banka=true}__t.clovek.videt=true;__t.vse()");z=B()
     for co in('banka','vycep','sud','mrizka','postava','zed','podlaha'):
         q=najdi(co,5);assert q,co;kap() if not zap() else 0;g.mouse.click(*q);ok(f'{co} odmítnuto: {I()}',B()==z and zap() and 'barvu vzít nejde' in I())
     g.evaluate("for(const l of __t.lampy){l.zarovka='eglo';l.banka=false}__t.vse()");q=najdi('zarovka',3);g.mouse.click(*q);ok(f'žárovka odmítnuta: {I()}',B()==z and zap() and 'žárovky' in I())
@@ -67,6 +67,15 @@ with P() as p:
     for co in('kamna','pilir'):
         q=najdi(co);g.mouse.click(*q);ok(f'{co} odmítnuto: {I()}',B()==z and zap() and 'barvu vzít nejde' in I())
     g.evaluate('__t.celek()');g.wait_for_timeout(200)
+    # EGLO a baňka k sobě nejdou: nic se nezmění a ukáže se proč
+    g.keyboard.press('Escape');g.fill('#hledej','svetla');g.wait_for_timeout(200);L=lambda:g.evaluate("(({banka,zarovka})=>[banka,zarovka])(__t.lampy[__t.vyber()[0]-1])");N=lambda:g.inner_text('#nejde')
+    g.evaluate("for(const l of __t.lampy){l.zarovka='eglo';l.banka=false}__t.vse()");ok('ve výběru je jen EGLO a žádná, hláška není vidět',g.locator('#zarovka button').all_inner_texts()==['EGLO 12242','Žádná'] and N()=='')
+    g.click('[data-b="1"]');ok(f'baňka s EGLO: {N()}',L()==[False,'eglo'] and N()=='Baňka nejde nasadit, žárovka EGLO je na ni moc dlouhá. Nejdřív u žárovky vyber Žádná.')
+    g.click('[data-z=zadna]');ok('po změně žárovky hláška zmizí',L()==[False,'zadna'] and N()=='');g.click('[data-b="1"]');ok('bez žárovky se baňka nasadí',L()==[True,'zadna'] and N()=='')
+    g.click('[data-z=eglo]');ok(f'EGLO pod baňku: {N()}',L()==[True,'zadna'] and N()=='Žárovka EGLO nejde nasadit, pod baňku se nevejde. Nejdřív baňku sundej.')
+    i=g.evaluate('__t.vyber()[0]');g.click(f'#vyber [data-l="{i%6}"]');ok('u jiného světla hláška není',N()=='');g.click(f'#vyber [data-l="{i-1}"]');ok('a po návratu se neukáže znovu',N()=='')
+    g.click('[data-z=eglo]');g.evaluate("__t.jed(__t.lampy[__t.vyber()[0]-1],{top:200})");ok('po posunutí světla hláška zmizí',N()=='');g.click('[data-b="0"]');g.click('[data-z=eglo]');ok('po sundání baňky se EGLO nasadí',L()==[False,'eglo'] and N()=='');g.click('.k[data-id=svetla] .res');g.fill('#hledej','barva dreva');g.wait_for_timeout(200)
+    kap() if not zap() else 0
     # s kapátkem se nic neposune, tažením se jen otáčí pohled
     q=najdi('stul');a=g.evaluate('__t.stav()');k=g.evaluate('__t.K.position.toArray()');cur=g.evaluate("document.querySelector('#p').style.cursor");g.mouse.move(*q);g.mouse.down();g.mouse.move(q[0]+90,q[1]+10,steps=6);g.mouse.up();g.wait_for_timeout(200)
     ok('tažení s kapátkem otočí pohled, stůl stojí a barva se nezmění',g.evaluate('__t.stav()')==a and g.evaluate('__t.K.position.toArray()')!=k and zap());ok('kurzor kapátka','url(' in cur)

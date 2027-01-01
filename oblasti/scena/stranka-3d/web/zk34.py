@@ -6,7 +6,7 @@ from obrazek import obrazek
 F=sys.argv[1] if len(sys.argv)>1 else 'index.html';V=sys.argv[2] if len(sys.argv)>2 else 'web/zk34'
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);er=[]
-    g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+os.getcwd()+'/'+F);g.wait_for_function('window.__t',timeout=120000)
+    g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');g.on('pageerror',lambda e:er.append(str(e)));g.goto('http://localhost:8000/oblasti/scena/stranka-3d/'+F);g.wait_for_function('window.__t',timeout=120000)
     if 'pred' not in F:
         r=g.evaluate("""()=>__t.strop().parent.children.filter(o=>o.isMesh).map(m=>{const h=new Map(),id=new Map(),p=m.geometry.attributes.position.array,ix=m.geometry.index?m.geometry.index.array:[...Array(p.length/3).keys()];let o=0;
            const k=i=>{const s=[0,1,2].map(q=>Math.round(p[3*i+q]*200000)).join();if(!id.has(s))id.set(s,id.size);return id.get(s)};

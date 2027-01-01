@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os,random
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)')
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_timeout(11000);g.evaluate('__t.vid(__t.clovek,true)')
     for k in g.query_selector_all('#panel .k .hl'):
         if k.get_attribute('aria-expanded')!='true':k.click()
     zm={'v':180,'o':170,'vy':200,'x':110,'y':60,'l':40,'sx':50,'sy':101,'zy':125,'zx':25,'tx':180,'ty':330,'px':50,'py':12,'pu':-20,'kx':225,'ky':348}

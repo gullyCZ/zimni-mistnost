@@ -1,5 +1,4 @@
 import cv2,numpy as np,base64,json
-from scipy.ndimage import gaussian_filter as G
 P='../textury/';D={}
 def jpg(i,q):return 'data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',i,[cv2.IMWRITE_JPEG_QUALITY,q])[1]).decode()
 def T(n,w,q=80):
@@ -13,13 +12,4 @@ for k in(1,2,3,4):
     sh=np.clip(.80+.20*np.clip(-n[...,2],0,1)+.16*np.clip(1-np.abs(-n[...,2]-.68)/.32,0,1),.6,1.15)
     a=np.unique(np.r_[np.arange(0,Ny,8),Ny-1]);b=np.unique(np.r_[np.arange(0,Ns,4),Ns-1]);x=np.ix_(a,b);e=lambda q,t:base64.b64encode(q.astype(t).tobytes()).decode()
     D[f'b{k}']=dict(ny=len(a),ns=len(b),X=e(X[x]*500,'<i2'),Z=e(Z[x]*500,'<i2'),y=e(y[a]*50,'<i2'),s=e(s[b]*30000,'<i2'),sh=e(sh[x]*200,'u1'))
-# patina kovu: vodorovně kartáčovaná, opakovatelná
-r=np.random.default_rng(8);N=1024
-def sum_(sy,sx):
-    q=G(r.standard_normal((N,N)),(sy,sx),mode='wrap');return (q-q.mean())/q.std()
-v=.55*sum_(.8,26)+.45*sum_(1.8,60)+.35*sum_(1,6)+.6*sum_(40,40)
-def pat(pr):
-    t=np.clip((v-pr)/1.9+.0,0,1)[...,None];c0,c1,c2=[np.array(c) for c in((.050,.029,.019),(.12,.068,.038),(.36,.21,.10))]
-    c=np.where(t<.42,c0+(c1-c0)*t/.42,c1+(c2-c1)*(t-.42)/.58);c=np.where(c<=.0031308,12.92*c,1.055*c**(1/2.4)-.055);return jpg((c[...,::-1]*255).astype('u1'),88)
-tex['kov']=pat(-.35);tex['hrana']=pat(-1.25)
 D['tex']=tex;open('web/data.js','w').write('export default '+json.dumps(D));print(sum(map(len,tex.values()))//1024,'kB',{k:len(v)//1024 for k,v in tex.items()})
