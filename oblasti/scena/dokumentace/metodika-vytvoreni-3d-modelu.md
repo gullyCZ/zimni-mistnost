@@ -24,7 +24,7 @@ Vytvoření [modelu](/oblasti/scena/dokumentace/definice.md#k5ab579) zahrnuje:
    - b) Doplnit metadata podle oddílu [Metadata](#kc88b1c).
    - c) Zkontrolovat soubor podle oddílu [Validátor](#k6a1cdf).
 8. **Kontrola a předání**
-   - a) Vyrobit z GLB náhled a obrázek.
+   - a) Vyrobit z GLB náhled a obrázek. I v náhledu platí pravidlo [kolizí](/oblasti/scena/dokumentace/pravidla.md#k44a448).
    - b) Sepsat README podle oddílu [README modelu](#kc2d5dd).
    - c) Předložit model podle oddílu [Schválení](#k10ba05).
    - d) Po schválení zapsat na GitHub.
