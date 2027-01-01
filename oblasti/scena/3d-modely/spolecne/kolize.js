@@ -1,4 +1,4 @@
-/* Kolize podle pravidla scény (/oblasti/scena/dokumentace/pravidla.md#k44a448), společné pro všechny náhledy.
+/* Kolize podle společného pravidla (/oblasti/aplikace/dokumentace/pravidla.md#k44a448), společné pro všechny náhledy.
    Díl má jako kolizní síť svoji renderovanou síť, kamera je koule. Díly i kamera se smějí jen dotýkat; pohyb se před proniknutím zastaví.
    Použití: const k=kolize(THREE); k.pridej(sit,()=>jeVidet); k.draha(nastav,odkud,kam,krok); k.koule(bod,polomer) */
 export function kolize(THREE){
