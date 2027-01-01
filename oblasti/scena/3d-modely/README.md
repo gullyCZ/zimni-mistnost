@@ -1,5 +1,5 @@
 # 3D modely
-Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, rozměry, odkazy na výrobek a technické listy.
+Každý [model](/oblasti/scena/dokumentace/definice.md#k5ab579) má vlastní [složku](/oblasti/scena/dokumentace/metodika-vytvoreni-3d-modelu.md#k5b3296) a jeho [jediný zdroj](/oblasti/scena/dokumentace/metodika-vytvoreni-3d-modelu.md#k549af8) je GLB.
 
 <a id="tbl-962dad"></a>
 | Model | Stav |
@@ -21,5 +21,6 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Klika Cobra Hamburg BB90](dvere/klika-cobra-hamburg-bb90/) | Schválená, ve 3D stránce zatím není |
 
 - Celá místnost je v `oblasti/scena/stranka-3d/index.html` a otevírá se [na webu](https://gullycz.github.io/zimni-mistnost/oblasti/scena/stranka-3d/).
-- Soubory `.glb` vyrobil `export/export.js` a `export/export.py` ze stejných dat, jaká používá stránka. Před spuštěním k nim zkopíruj `lavice.js`, `stul.js`, `zidle.js`, `stolek.js`, `vycep.js`, `sud.js` a `narazec.js` z `oblasti/scena/stranka-3d/web`, pak `npm install`, `npx esbuild export.js --bundle --outfile=out.js` a prázdnou stránku `i.html`, která načte `out.js`.
-- Soubory `.glb` kamen a pilíře vyrobil jejich vlastní `zdroj/export.js`, potom je zmenšil `export/zmensi.py`.
+- Starší modely mají GLB jen jako export z JavaScriptu, dokud se nevyrobí znovu podle [metodiky](/oblasti/scena/dokumentace/metodika-vytvoreni-3d-modelu.md):
+  - Lavici, stůl, židli, stolek, výčep, sud a naražeč vyrobil `export/export.js` a `export/export.py`. Před spuštěním k nim zkopíruj `lavice.js`, `stul.js`, `zidle.js`, `stolek.js`, `vycep.js`, `sud.js` a `narazec.js` z `oblasti/scena/stranka-3d/web`, pak `npm install`, `npx esbuild export.js --bundle --outfile=out.js` a prázdnou stránku `i.html`, která načte `out.js`.
+  - Kamna, pilíř, mřížku, vypínač a zásuvku vyrobil jejich vlastní `zdroj/export.js`, kamna a pilíř potom zmenšil `export/zmensi.py`.
