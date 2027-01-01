@@ -1,0 +1,11 @@
+{
+  "name": "klika-cobra-hamburg-bb90",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "three": "0.188.0"
+  }
+}

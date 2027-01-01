@@ -18,6 +18,7 @@ Každý schválený prvek místnosti má vlastní složku: 3D model, náhled, ro
 | [Větrací mřížka](mrizka/) | Schválená, ve 3D stránce je na čelní stěně |
 | [Krbová kamna BLIST B10 EKO](kamna/) | Schválená, jsou ve 3D stránce |
 | [Pilíř s trubkou](pilir/) | Schválený, je ve 3D stránce |
+| [Klika Cobra Hamburg BB90](dvere/klika-cobra-hamburg-bb90/) | Schválená, ve 3D stránce zatím není |
 
 - Celá místnost je v `oblasti/scena/stranka-3d/index.html` a otevírá se [na webu](https://gullycz.github.io/zimni-mistnost/oblasti/scena/stranka-3d/).
 - Soubory `.glb` vyrobil `export/export.js` a `export/export.py` ze stejných dat, jaká používá stránka. Před spuštěním k nim zkopíruj `lavice.js`, `stul.js`, `zidle.js`, `stolek.js`, `vycep.js`, `sud.js` a `narazec.js` z `oblasti/scena/stranka-3d/web`, pak `npm install`, `npx esbuild export.js --bundle --outfile=out.js` a prázdnou stránku `i.html`, která načte `out.js`.
