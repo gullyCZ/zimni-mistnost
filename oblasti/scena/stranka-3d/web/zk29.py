@@ -4,7 +4,7 @@ import os,random,math,time
 from obrazek import obrazek
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000)
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000)
     g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}')
     chyby=[]
     def ok(n,a):

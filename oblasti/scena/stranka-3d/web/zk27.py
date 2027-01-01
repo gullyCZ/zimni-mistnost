@@ -4,7 +4,7 @@ import os,random,math
 from obrazek import obrazek
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce');er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}')
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}')
     def ok(n,a):print('OK ' if a else 'CHYBA',n);assert a,n
     KDE=lambda:g.evaluate('__t.kde()');FOV=lambda:g.evaluate('__t.K.fov')
     def uvnitr(q,e=.002):x,y,z=q[:3];return .15-e<=x<=2.80+.04*y/4.03-.15+e and .15-e<=y<=3.88+e and .19-e<=z<=2.17+e

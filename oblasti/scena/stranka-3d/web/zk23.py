@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import os
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1600,'height':900});er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else 0)
-    g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('__t.vid(__t.clovek,false)')
+    g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=60000);g.wait_for_timeout(1500);g.evaluate('__t.vid(__t.clovek,false)')
     def ok(n,a):print('OK ' if a else 'CHYBA',n);assert a,n
     # kde je naražeč (cm, výška nad dlažbou), jestli hadice začínají přesně na něm a jak jsou dlouhé po místo za deskou
     S=lambda:g.evaluate('''()=>{const t=__t,n=t.NG.position,d=t.HG.children.map(m=>{const k=m.geometry.parameters.path.points,c=(q,a)=>Math.hypot(q.x-a[0],q.y-a[1],q.z-a[2])*100,L=m.geometry.parameters.path,N=600,b=L.getPoints(N);let s=0;const y=Math.max(...k.map(q=>q.y));for(let i=1;i<=N;i++){if(b[i].z>.04+.789)break;s+=b[i].distanceTo(b[i-1])*100}return[+c(k[0],[n.x,n.y,n.z]).toFixed(1),+s.toFixed(1)]});

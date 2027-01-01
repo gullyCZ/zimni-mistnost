@@ -6,7 +6,7 @@ from obrazek import obrazek
 with P() as p:
     b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);er=[];chyby=[]
     def otevri():
-        g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce',accept_downloads=True);g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+os.getcwd()+'/index.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000);g.evaluate('()=>{window.__umi=[typeof window.showSaveFilePicker,isSecureContext];window.showSaveFilePicker=undefined}')      # okno prohlížeče ve zkoušce otevřít nejde, soubor se proto stahuje; okno se zkouší zvlášť
+        g=b.new_page(viewport={'width':1600,'height':900},reduced_motion='reduce',accept_downloads=True);g.on('pageerror',lambda e:er.append(str(e)));g.goto('http://localhost:8000/oblasti/scena/stranka-3d/index.html');g.wait_for_function('window.__t',timeout=120000);g.wait_for_timeout(1000);g.evaluate('()=>{window.__umi=[typeof window.showSaveFilePicker,isSecureContext];window.showSaveFilePicker=undefined}')      # okno prohlížeče ve zkoušce otevřít nejde, soubor se proto stahuje; okno se zkouší zvlášť
         g.evaluate('()=>{window.__kresli=__t.R.render;__t.R.render=(s,k)=>{s.updateMatrixWorld();k.updateMatrixWorld()}}');return g
     def ok(n,a):
         print('OK ' if a else 'CHYBA',n,flush=True)
@@ -33,7 +33,7 @@ with P() as p:
     # změní se úplně všechno, co jde v panelu nastavit
     g.evaluate("""()=>{const t=__t;
       t.vid(t.clovek,true);t.jed(t.clovek,{v:170});t.jed(t.clovek,{x:215,y:120});
-      t.lampy.forEach((l,i)=>{t.jed(l,{od:l.od+(i%3===2?-9:7)});t.jed(l,{top:195-i});l.zarovka=['cira','mlecna','zadna','cira','eglo','mlecna'][i];l.banka=i%2===0&&l.zarovka!=='eglo'});t.vid(t.lampy[1],false);
+      t.lampy.forEach((l,i)=>{t.jed(l,{od:l.od+(i%3===2?-9:7)});t.jed(l,{top:195-i});l.zarovka=['zadna','eglo','zadna','eglo','zadna','eglo'][i];l.banka=i%4===0});t.vid(t.lampy[1],false);
       t.jed(t.lavice,{od:20});t.lavice.barva='#112233';t.jed(t.stul,{x:44});t.jed(t.stul,{od:108});t.stul.barva='#223344';
       t.jed(t.zidle[3],{y:300});t.jed(t.zidle[0],{y:120});t.jed(t.zidle[2],{ven:22});t.jed(t.zidle[1],{ven:3});t.vid(t.zidle[1],false);
       t.jed(t.sud,{x:180,y:300});t.jed(t.stolek,{x:190});t.stolek.barva='#334455';t.jed(t.vycep,{chx:12,chy:9});t.jed(t.vycep,{uhel:33});
@@ -58,7 +58,7 @@ with P() as p:
     ok(f"po zapnutí skrytých skupin je vidět totéž: světla {[l['videt'] for l in ST(h)['svetla']]}, židle {[q['videt'] for q in ST(h)['zidle'][:4]]}",ST(h)==ST(g) and [l['videt'] for l in ST(h)['svetla']]==[True,False,True,True,True,True])
     # každá hodnota zvlášť: v souboru se změní jen ona a po načtení se změní právě ta
     q=h.evaluate('''v=>{const t=__t,z=[];for(const r of t.KONF){t.nactiKonf(v);const d=JSON.parse(v),c=r.cesta.split('.'),p=c.pop(),o=c.reduce((q,n)=>q[n],d),a=o[p],pred=t.KONF.map(q=>q.o[q.k]);let ok=false;
-      for(const n of typeof a==='boolean'?[!a]:typeof a==='number'?(r.cesta==='postava.natoceni'?[90]:[a-1,a+1]):a[0]==='#'?['#123456']:({zaber:['normalni'],zarovka:['cira'],druh:['drevo'],barva:['#123456']}[p])){o[p]=n;t.nactiKonf(JSON.stringify(d));const po=t.KONF.map(q=>q.o[q.k]);if(r.o[r.k]===n&&po.every((x,i)=>x===pred[i]||t.KONF[i]===r))ok=true}
+      for(const n of typeof a==='boolean'?[!a]:typeof a==='number'?(r.cesta==='postava.natoceni'?[90]:[a-1,a+1]):a[0]==='#'?['#123456']:({zaber:['normalni'],zarovka:['zadna'],druh:['drevo'],barva:['#123456']}[p])){o[p]=n;t.nactiKonf(JSON.stringify(d));const po=t.KONF.map(q=>q.o[q.k]);if(r.o[r.k]===n&&po.every((x,i)=>x===pred[i]||t.KONF[i]===r))ok=true}
       if(!ok)z.push(r.cesta)}t.nactiKonf(v);return[t.KONF.length,z]}''',t0);ok(f'každá z {q[0]} hodnot se ukládá a načítá zvlášť; baňka se k EGLO nenasadí ani ze souboru: {q[1]}',q[1]==[f'svetla.{i}.banka' for i in range(1,7)]);nacti(h,t,n)
     # špatné soubory nic nezmění
     pred=ST(h);ji=lambda f:(lambda d:(f(d),json.dumps(d))[1])(json.loads(t))
@@ -66,6 +66,8 @@ with P() as p:
         z=nacti(h,s);ok(f'{jm}: {z}',z.endswith('Nic se nezměnilo.') and ST(h)==pred)
     # výchozí soubor vrátí všechno zpátky
     nacti(h,t0,n0);ok('výchozí soubor vrátí výchozí stav',ST(h)==s0 and ZB(h)=='Široký')
+    # starší soubor s čirou nebo mléčnou žárovkou: načte se EGLO bez baňky
+    z=nacti(h,ji(lambda d:[d['svetla'][k].update(zarovka=v,banka=b) for k,v,b in(('1','cira',True),('2','mlecna',True),('3','cira',False),('4','zadna',True))]));q=[(l['zarovka'],l['banka']) for l in ST(h)['svetla']];ok(f'čirá a mléčná ze staršího souboru: {q[:4]}',q[:4]==[('eglo',False)]*3+[('zadna',True)]);nacti(h,t0,n0)
     # starší soubor bez některých předmětů, hodnoty mimo meze a předmět navíc
     z=nacti(h,ji(lambda d:[d.pop('mrizka'),d.pop('kamna'),d['stul'].update(x=9999),d.update(gauc={'x':1})]));q=ST(h);print('  ',z);ok('co v souboru chybí, je výchozí',q['mrizka']==s0['mrizka'] and q['kamna']==s0['kamna']);ok(f"hodnota mimo meze se srovná: stůl {q['stul'][0]['x']}",q['stul'][0]['x']==204)
     # předmět, který v souboru chybí, má výchozí místo obsazené: stolek i s výčepem uhne, stůl ze souboru zůstane
