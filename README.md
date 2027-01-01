@@ -9,7 +9,7 @@ Projekt místnosti pro zimní posezení v rustikálním hospodském stylu.
 
 <a id="k5cc33f"></a>
 ## Scéna
-- Definice: Scéna je věrný digitální obraz [místnosti](#k56c424).
+- Definice: Scéna je věrné [3D zobrazení](/oblasti/aplikace/dokumentace/definice.md#k5ec015) [místnosti](#k56c424).
 - Složka: [oblasti/scena/dokumentace](oblasti/scena/dokumentace/README.md)
 
 <a id="ka1f13f"></a>
