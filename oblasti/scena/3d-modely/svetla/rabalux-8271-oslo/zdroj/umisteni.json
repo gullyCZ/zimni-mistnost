@@ -1,7 +1,7 @@
 {
  "matice": [
   {
-   "jmeno": "Matice leva",
+   "jmeno": "Matice levá",
    "t": [
     -0.043,
     0,
@@ -15,7 +15,7 @@
    ]
   },
   {
-   "jmeno": "Matice prava",
+   "jmeno": "Matice pravá",
    "t": [
     0.043,
     0,
@@ -45,7 +45,7 @@
  ],
  "sroubek": [
   {
-   "jmeno": "Sroubek 1",
+   "jmeno": "Šroubek 1",
    "t": [
     -0.025981,
     -0.0935,
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "jmeno": "Sroubek 2",
+   "jmeno": "Šroubek 2",
    "t": [
     0.025981,
     -0.0935,
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "jmeno": "Sroubek 3",
+   "jmeno": "Šroubek 3",
    "t": [
     0.0,
     -0.0935,
