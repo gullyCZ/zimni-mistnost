@@ -1,7 +1,7 @@
 /* Lišta s ovládáním pod náhledem, společná pro všechny náhledy: rámečky s názvem, v nich tlačítka. Prázdný rámeček se neukáže. Dole jsou obsahy rámečků, které jsou všude stejné: pohledy, síť a nářadí.
-   Použití: const L=lista(prvek,[{nazev:'Pohled',tlacitka:[{text,akce,stisk}]}]); text může být i funkce, stisk:()=>jestli je zmáčknuté; L.obnov() přepíše texty a zmáčknutí podle stavu, po kliknutí se volá samo */
+   Použití: const L=lista(prvek,[{nazev:'Pohled',tlacitka:[{text,akce,stisk}]}]); text může být i funkce, stisk:()=>jestli je zmáčknuté, nejde:true = nedostupné, zašedlé; L.obnov() přepíše texty a zmáčknutí podle stavu, po kliknutí se volá samo */
 const VZHLED=`.lista{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px}.lista fieldset{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;margin:0;padding:4px 12px 12px;border:1px solid #7b6250;border-radius:8px}.lista legend{padding:0 6px;color:#d2bfad}
-.lista button{min-height:42px;padding:6px 13px;border-radius:8px;border:1px solid #7b6250;background:transparent;color:inherit;font:inherit;cursor:pointer}.lista button[aria-pressed=true]{background:#d79a55;color:#1b1410;border-color:#d79a55;font-weight:600}.lista button:focus-visible{outline:3px solid #fff}
+.lista button{min-height:42px;padding:6px 13px;border-radius:8px;border:1px solid #7b6250;background:transparent;color:inherit;font:inherit;cursor:pointer}.lista button[aria-pressed=true]{background:#d79a55;color:#1b1410;border-color:#d79a55;font-weight:600}.lista button:disabled{opacity:.4;cursor:default}.lista button:focus-visible{outline:3px solid #fff}
 .lista .nastroj{width:56px;height:56px;padding:4px;touch-action:none;cursor:grab}.lista .nastroj[aria-pressed=true] svg{opacity:.25}.nastroj svg,.vruce svg{width:100%;height:100%;display:block;pointer-events:none}
 .vruce{position:fixed;z-index:8;width:64px;height:64px;pointer-events:none;transform:translate(-50%,-45%)}.nastroj .zavrena,.vruce .zavrena,.vruce.drzi .otevrena{display:none}.vruce.drzi .zavrena{display:inline}
 .bublina{position:fixed;z-index:9;padding:6px 11px;border-radius:8px;background:#1b1410;color:#fff;border:1px solid #d79a55;font-weight:600;pointer-events:none;white-space:nowrap}`;
@@ -10,15 +10,15 @@ if(!document.getElementById('lista-vzhled')){const s=document.createElement('sty
 prvek.classList.add('lista');const vse=[];
 const obnov=()=>{for(const[t,b]of vse){if(!t.ikona)b.textContent=typeof t.text==='function'?t.text():t.text;if(t.stisk)b.setAttribute('aria-pressed',t.stisk())}};
 for(const{nazev,tlacitka}of skupiny){if(!tlacitka.length)continue;const f=document.createElement('fieldset'),l=document.createElement('legend');l.textContent=nazev;f.append(l);
- for(const t of tlacitka){const b=document.createElement('button');b.type='button';if(t.ikona){b.className='nastroj';b.innerHTML=t.ikona}if(t.pripoj)t.pripoj(b,obnov);else b.addEventListener('click',()=>{t.akce();obnov()});vse.push([t,b]);f.append(b)}
+ for(const t of tlacitka){const b=document.createElement('button');b.type='button';if(t.ikona){b.className='nastroj';b.innerHTML=t.ikona}b.disabled=!!t.nejde;if(t.pripoj)t.pripoj(b,obnov);else b.addEventListener('click',()=>{t.akce();obnov()});vse.push([t,b]);f.append(b)}
  prvek.append(f)}
 obnov();return{obnov}}
 
 /* Pohledy na celý model, na každý model ze stejných směrů: [otočení, výška] ve stupních, 0 je zepředu. Model je uprostřed obrazu a je vidět celý.
-   Použití: pohledy(THREE,{K,pohled,narazi,dily:()=>[sítě, které mají být vidět],krome:['Zezadu']}) vrátí tlačítka, první je výchozí pohled */
-const SMERY={'Šikmo':[-40,5],'Zepředu':[0,0],'Zezadu':[180,0],'Z boku':[-90,0],'Shora':[-30,50],'Zespodu':[-30,-50]},ZAPLNI=.88;
-export function pohledy(THREE,{K,pohled,narazi,dily,krome=[]}){const V=THREE.Vector3,q=new V();
-return Object.keys(SMERY).filter(n=>!krome.includes(n)).map(text=>({text,akce(){const[a,b]=SMERY[text].map(u=>u*Math.PI/180),d=new V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)),x=new V(Math.cos(a),0,-Math.sin(a)),y=d.clone().cross(x),h=Math.tan(K.fov*Math.PI/360)*ZAPLNI,osy=[[x,h*K.aspect],[y,h]].map(([o,k])=>({o,k,lo:1e9,hi:-1e9}));let blizko=-1e9,daleko=1e9;
+   Použití: pohledy(THREE,{K,pohled,narazi,dily:()=>[sítě, které mají být vidět],nejde:['Zezadu']}) vrátí tlačítka všech pohledů, první je výchozí */
+const SMERY={'Zepředu':[0,0],'Zezadu':[180,0],'Zleva':[-90,0],'Zprava':[90,0],'Šikmo zleva':[-40,5],'Šikmo zprava':[40,5],'Shora':[-30,50],'Zespodu':[-30,-50]},ZAPLNI=.88;
+export function pohledy(THREE,{K,pohled,narazi,dily,nejde=[]}){const V=THREE.Vector3,q=new V();
+return Object.keys(SMERY).map(text=>({text,nejde:nejde.includes(text),akce(){const[a,b]=SMERY[text].map(u=>u*Math.PI/180),d=new V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)),x=new V(Math.cos(a),0,-Math.sin(a)),y=d.clone().cross(x),h=Math.tan(K.fov*Math.PI/360)*ZAPLNI,osy=[[x,h*K.aspect],[y,h]].map(([o,k])=>({o,k,lo:1e9,hi:-1e9}));let blizko=-1e9,daleko=1e9;
  /* každý bod modelu musí být uvnitř jehlanu záběru: z krajních bodů vyjde poloha kamery do stran i vzdálenost */
  for(const s of dily()){s.updateWorldMatrix(true,false);const p=s.geometry.attributes.position;for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i).applyMatrix4(s.matrixWorld);const e=q.dot(d);blizko=Math.max(blizko,e);daleko=Math.min(daleko,e);for(const u of osy){const w=q.dot(u.o);u.hi=Math.max(u.hi,w+e*u.k);u.lo=Math.min(u.lo,w-e*u.k)}}}
  let t=Math.max(...osy.map(u=>(u.hi-u.lo)/2/u.k));const z=new V();for(const u of osy)z.addScaledVector(u.o,(u.hi+u.lo)/2);const p=()=>z.clone().addScaledVector(d,t);while(t<blizko+3&&narazi(p()))t+=.005;
