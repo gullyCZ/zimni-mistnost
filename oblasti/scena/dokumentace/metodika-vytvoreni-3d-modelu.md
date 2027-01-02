@@ -80,7 +80,7 @@ Každý model má jedinečné ID shodné s názvem jeho složky.
 | Rozměry | metry |
 | Orientace | nahoru +Y, předek k +Z |
 | Celý model | jedna scéna s jedním kořenovým uzlem |
-| Díl | vlastní uzel, počátek pohyblivého dílu je v ose pohybu |
+| Díl | vlastní uzel s českým názvem, počátek pohyblivého dílu je v ose pohybu |
 | Umístění dílu | `translation`, `rotation`, `scale` |
 | Opakovaný díl | jedna síť ve více uzlech |
 | Pohyb dílu | animace uzlu z jedné krajní polohy do druhé |
