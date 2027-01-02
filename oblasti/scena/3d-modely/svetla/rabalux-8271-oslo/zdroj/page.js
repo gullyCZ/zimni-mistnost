@@ -16,17 +16,17 @@ const S=new THREE.Scene(),KOL=kolize(THREE),hlaska=t=>{const e=$('#hlaska');e.te
 svetlo(THREE,RoomEnvironment,R,S,{stred:[0,-.08,.12],rozsah:.3});
 // zeď se při kreslení odsune o zlomek hloubky dozadu, aby přes ni byla vidět síť, která na ní leží
 const zed=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshLambertMaterial({color:0xbdb7ae,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:4}));zed.receiveShadow=true;S.add(zed);
-// podlaha sítě je 3 cm pod světlem, aby baňka při sundávání měla kam sjet, a sahá až za sundanou baňku
-const PODLAHA=-.235,SIT=sit(THREE,S,KOL,{stred:[-.085,PODLAHA,.225],ctverec:.01,pocet:45,volno:()=>volno()});
+// podlaha sítě je 3 cm pod světlem, aby baňka při sundávání měla kam sjet, a sahá až před sundanou baňku
+const PODLAHA=-.235,SIT=sit(THREE,S,KOL,{stred:[0,PODLAHA,.25],ctverec:.01,pocet:50,volno:()=>volno()});
 const narazi=(p,r)=>{SIT.postav(p);return p.z<r||KOL.koule(p,r)},PLAN=planek($('#planek'),{cislo:1,smery:SMERY,stred:[0,-.0725,.14],velikost:.14,narazi:(p,r)=>SIT.bez(()=>KOL.koule(p,r))});
 const {K,pohled,velikost,stav,volno}=kamera(THREE,{platno:c,narazi,site:()=>[zed,...KOL.dily.map(d=>d.o)],zmena:()=>{SIT.postav(K.position);PLAN.ukaz(K.position,stav());hlaska('');kresli()}});
 let w=0;function kresli(){if(!w){w=1;requestAnimationFrame(()=>{w=0;R.render(S,K)})}}
-/* Sundání baňky: 0 nasazená, 1 pootočená o šestinu otáčky, výřezy v lemu jsou u úchytek, 2 sjetá pod klobouk, 3 vlevo vedle světla, kde ji nezakrývá klobouk, 4 postavená na lemu dnem vzhůru, protože dno má vypouklé.
+/* Sundání baňky: 0 nasazená, 1 pootočená o šestinu otáčky, výřezy v lemu jsou u úchytek, 2 sjetá pod klobouk, 3 vpředu před světlem, kde ji klobouk nezakrývá z žádné strany, 4 postavená na lemu dnem vzhůru, protože dno má vypouklé.
    Pohyb je jen v náhledu, v modelu animace není */
-const OTOC=Math.PI/3,SJED=.018,VEDLE=-.22,CAS=[.8,.5,1,1.3],KROK=.01,plyn=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let banka=null,B=null,kde=0;
-const osaY=new THREE.Vector3(0,1,0),osaZ=new THREE.Vector3(0,0,1),q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),bod=new THREE.Vector3();
+const OTOC=Math.PI/3,SJED=.018,PRED=.22,CAS=[.8,.5,1,1.3],KROK=.01,plyn=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let banka=null,B=null,kde=0;
+const osaY=new THREE.Vector3(0,1,0),osaX=new THREE.Vector3(1,0,0),q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),bod=new THREE.Vector3();
 function umisti(s){kde=s;const[a,b,d,e]=[0,1,2,3].map(i=>plyn(s-i)),u=e*Math.PI,pul=v=>B.r*Math.abs(Math.sin(v))+B.h*Math.abs(Math.cos(v)),dole=B.s.y-SJED,mezera=dole-pul(0)-PODLAHA;
- banka.quaternion.multiplyQuaternions(q1.setFromAxisAngle(osaZ,u),q2.setFromAxisAngle(osaY,a*OTOC));bod.set(B.s.x+d*VEDLE,e?PODLAHA+pul(u)+mezera*(1-e):B.s.y-b*SJED,B.s.z);
+ banka.quaternion.multiplyQuaternions(q1.setFromAxisAngle(osaX,u),q2.setFromAxisAngle(osaY,a*OTOC));bod.set(B.s.x,e?PODLAHA+pul(u)+mezera*(1-e):B.s.y-b*SJED,B.s.z+d*PRED);
  banka.position.copy(B.s).negate().applyQuaternion(banka.quaternion).add(bod);banka.updateMatrixWorld(true)}
 const kameraStoji=()=>KOL.koule(K.position,KOULE);
 /* dojede po dráze, kam až to jde, vrátí, co stálo v cestě */
@@ -44,6 +44,6 @@ new ResizeObserver(()=>{const W=c.clientWidth,H=c.clientHeight;if(W&&H){R.setSiz
  PLAN.celek('Světlo',rozmer(new THREE.Box3().setFromObject(g.scene,true)));
  const N=naradi(THREE,{platno:c,K,nastroje:['rukavice'],dily:()=>DILY,co:sundavani});
  vyber(THREE,{platno:c,K,dily:()=>DILY,zmena:o=>{if(N.drzi())return;if(!o)return PLAN.dil();o.geometry.computeBoundingBox();PLAN.dil(o.userData.name,rozmer(o.geometry.boundingBox))}});
- const PO=pohledy(THREE,{K,pohled,narazi:p=>narazi(p,KOULE),dily:()=>DILY,krome:['Zezadu']});
+ const PO=pohledy(THREE,{K,pohled,narazi:p=>narazi(p,KOULE),dily:()=>DILY,nejde:['Zezadu']});
  lista($('#lista'),[{nazev:'Pohled',tlacitka:PO},{nazev:'Síť',tlacitka:sitove({SIT,PLAN,popis:'Čtverec sítě: 1 × 1 cm',hlaska,kresli,smi:()=>!N.bezi()})},{nazev:'Nářadí',tlacitka:N.tlacitka}]);
  PO[0].akce();await R.compileAsync(S,K);R.render(S,K);window.__hotovo=true;window.__t={DILY,R,S,K,KOL,SIT,PLAN,N,stav,pohled,umisti,dojed,kde:()=>kde,banka}})().catch(e=>{chyba('Model se nepodařilo načíst.');console.error(e)});
