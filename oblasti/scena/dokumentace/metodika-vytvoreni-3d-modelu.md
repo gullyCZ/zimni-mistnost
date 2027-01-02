@@ -125,5 +125,6 @@ Soubor GLB se kontroluje [validátorem od Khronosu](https://github.com/KhronosGr
 <a id="k10ba05"></a>
 ## Schválení
 - Uživateli se předloží náhled samotného modelu mimo scénu.
+- Každý předložený náhled i obrázek má vlastní rámeček a v něm své číslo a šipky, odkud na model svítí denní a okolní světlo.
 - Uživatel posoudí vzhled i to, jestli mu náhled běží plynule.
 - Model je hotový, až ho uživatel schválí. Potom se zapíše do [seznamu modelů](/oblasti/scena/3d-modely/README.md#tbl-962dad).
