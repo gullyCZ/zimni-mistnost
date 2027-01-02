@@ -27,11 +27,14 @@ const M={
  med:mat('Med',lin([214,150,118]),1,.35),
  pasek:mat('LED pasek',[1,1,1],0,.42).setBaseColorTexture(obr('pasek barva','pasek-barva.jpg')).setEmissiveTexture(obr('pasek svit','pasek-svit.jpg')).setEmissiveFactor(SVIT).setExtension('KHR_materials_emissive_strength',E.KHR_materials_emissive_strength.createEmissiveStrength().setEmissiveStrength(40))};
 for(const m of Object.values(M))for(const i of[m.getBaseColorTextureInfo(),m.getMetallicRoughnessTextureInfo(),m.getOcclusionTextureInfo(),m.getEmissiveTextureInfo()])i?.setMinFilter(9987).setMagFilter(9729).setWrapS(10497).setWrapT(33071);
-for(const[n,q]of Object.entries(S)){
+// názvy dílů v modelu, náhled je vypisuje v panelu
+const NAZVY={Banka:'Baňka',Nozka:'Nožka','Izolace vodicu':'Izolace vodičů','Vnitrek patice':'Vnitřek patice',Izolator:'Izolátor','LED pasek':'LED pásek',Dratky:'Drátky',Uvazy:'Úvazy','Medeny drat':'Měděný drát',Buzirka:'Bužírka'};
+for(const[k,q]of Object.entries(S)){
+ const n=NAZVY[k]??k;
  const a=(t,x)=>d.createAccessor().setType(t).setArray(x).setBuffer(buf),p=d.createPrimitive().setMaterial(M[q.m]).setIndices(a('SCALAR',Uint16Array.from(q.t))).setAttribute('POSITION',a('VEC3',Float32Array.from(q.p))).setAttribute('NORMAL',a('VEC3',Float32Array.from(q.n)));
  if(['mosaz','pasek','sklo'].includes(q.m))p.setAttribute('TEXCOORD_0',a('VEC2',Float32Array.from(q.u)));
  koren.addChild(d.createNode(n).setMesh(d.createMesh(n).addPrimitive(p)));
 }
 // zdroj světla uprostřed spirály: 360 lm do všech stran je 360 / 4π kandel
-koren.addChild(d.createNode('Svetlo').setTranslation([0,-.097,0]).setExtension('KHR_lights_punctual',E.KHR_lights_punctual.createLight('Svetlo').setType('point').setColor(SVETLO).setIntensity(+(360/(4*Math.PI)).toFixed(3))));
+koren.addChild(d.createNode('Světlo').setTranslation([0,-.097,0]).setExtension('KHR_lights_punctual',E.KHR_lights_punctual.createLight('Světlo').setType('point').setColor(SVETLO).setIntensity(+(360/(4*Math.PI)).toFixed(3))));
 fs.writeFileSync(OUT,await new NodeIO().registerExtensions(ROZ).writeBinary(d));console.log(OUT,fs.statSync(OUT).size,'barva světla',SVETLO,'svit pásku',SVIT);
