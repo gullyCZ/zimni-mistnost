@@ -125,6 +125,7 @@ Soubor GLB se kontroluje [validátorem od Khronosu](https://github.com/KhronosGr
 <a id="k10ba05"></a>
 ## Schválení
 - Uživateli se předloží náhled samotného modelu mimo scénu.
+- Soubor s náhledem poslaný do chatu se jmenuje `<id>-nahled.html`.
 - Každý předložený náhled i obrázek má vlastní rámeček a v něm své číslo a šipky, odkud na model svítí denní a okolní světlo.
 - Náhled má vždy tlačítka všech společných pohledů, výchozí je Zepředu. Nedostupné tlačítko je zašedlé.
 - Uživatel posoudí vzhled i to, jestli mu náhled běží plynule.
