@@ -11,3 +11,7 @@ Model je [glTF asset](https://gullycz.github.io/zimni-mistnost/oblasti/scena/dok
 <a id="k9fb310"></a>
 ## Náhled
 Náhled je [3D zobrazení](/oblasti/aplikace/dokumentace/definice.md#k5ec015) k posouzení [modelu](#k5ab579).
+
+<a id="k2995ec"></a>
+## Čtvercová síť
+Čtvercová síť je pomůcka [náhledu](#k9fb310), podle které se pozná velikost [modelu](#k5ab579).

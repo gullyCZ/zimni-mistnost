@@ -127,6 +127,13 @@ Soubor GLB se kontroluje [validátorem od Khronosu](https://github.com/KhronosGr
 - Uživateli se předloží náhled samotného modelu mimo scénu.
 - Soubor s náhledem poslaný do chatu se jmenuje `<id>-nahled.html`.
 - Každý předložený náhled i obrázek má vlastní rámeček a v něm své číslo a šipky, odkud na model svítí denní a okolní světlo.
-- Náhled má vždy tlačítka všech společných pohledů, výchozí je Zepředu. Nedostupné tlačítko je zašedlé.
+- Náhled má vždy tlačítka všech společných pohledů a nástrojů, výchozí pohled je Zepředu.
+- Každý společný pohled ukáže všechny díly, ať jsou kdekoli.
+- Každý náhled má [čtvercovou síť](/oblasti/scena/dokumentace/definice.md#k2995ec), kterou jde zobrazit. Objekty jdou posouvat jen v jejím prostoru, i když není zobrazená.
+- Každý náhled má tlačítko Výchozí stav, které vrátí celý náhled do stavu po otevření.
+- Nástrojem Posun se tažením hýbe dílem a vším, co je s ním spojené, v rovině obrazu. Bez něj se tažením nehýbe ničím.
+- Sundaný díl přeskočí těsně k celku a nasadí se po stejné dráze, po které se z něj uvolnil.
+- Při sundávání a nasazování kamera ustoupí ve směru pohledu tak, aby byly vidět sundané díly i místo, kam patří. Po složení se vrátí, pokud s ní uživatel mezitím nepohnul.
+- Když úkon nejde provést, všechno zůstane, jak bylo, a náhled napíše proč.
 - Uživatel posoudí vzhled i to, jestli mu náhled běží plynule.
 - Model je hotový, až ho uživatel schválí. Potom se zapíše do [seznamu modelů](/oblasti/scena/3d-modely/README.md#tbl-962dad).

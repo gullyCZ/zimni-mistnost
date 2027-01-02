@@ -13,7 +13,14 @@ Kolizní síť je nedílnou součástí objektu, vzniká i zaniká s ním.
 - Kolečkem myši se kamera posouvá ve směru pohledu dopředu i zpět.
 - Tažením pravým tlačítkem se kamera posouvá do stran, nahoru a dolů.
 - Tažením levým tlačítkem za objekt, který se může hýbat, se pohybuje objektem, jinak se otáčí kamera.
-- Kliknutím se díl vybere, s nářadím v ruce se s ním provede úkon, ke kterému nářadí slouží.
+- Kliknutím se díl vybere, s nástrojem v ruce se s ním provede úkon, ke kterému nástroj slouží.
+- Kurzor je otevřená ruka, s nástrojem v ruce obrázek nástroje.
+- Při otáčení kamery je kurzorem kruhová šipka, při jejím posunu zavřená ruka.
+- Nad objektem, který se může hýbat, jsou kurzorem šipky ve směrech, kterými se hýbat může.
+
+<a id="k134174"></a>
+## Tlačítka
+Nedostupné tlačítko je zašedlé a při najetí řekne v bublině proč.
 
 <a id="k8a2ab9"></a>
 ## Vykreslování
